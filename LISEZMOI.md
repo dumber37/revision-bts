@@ -7,6 +7,8 @@ En ligne : https://dumber37.github.io/revision-bts/ (installable sur téléphone
   Composants interactifs utilisables dans le HTML d'une fiche : voir l'en-tête de `composants.js`.
   Une liste `<ol class="etapes">` devient une frise et alimente « Remettre dans l'ordre » (sauf avec `data-libre`).
   Les blocs `<div class="cartes">` alimentent les cartes mémo et le memory.
+- `cejm1.js`, `management1.js`, `drcv1.js` (et leurs `-entrainement.js`) : les cours de 1re année (fiches, diaporamas, QCM, trous, lexique). Les 5 fiches de `adoc.js` (blocs de compétences, MCO 1) sont aussi marquées `annee: 1`. `cejm1-entrainement.js` contient aussi l’entraînement de la fiche CEJM « phygital » (année 2). Une fiche ou un diaporama marqué `annee: 1` s'affiche dans la partie « Année 1 » de sa matière, le reste dans « Année 2 ».
+  Tout document de cours ajouté donne : fiches + diaporama (WebP + PDF dans `visuels/<matiere>/`) + audio Siwis et Tom.
 - `qcm.js` : banques de QCM par fiche (bonne réponse en premier).
 - `entrainement.js` : l'essentiel en 1 minute, les textes à trous et la chasse à l'erreur, par fiche.
 - `formules.js` : la page « Formules à retenir » (fil rouge Sport'Tours).

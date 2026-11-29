@@ -4,7 +4,7 @@
 
 R.fiche({
   id: 'adoc-offre',
-  matiere: 'adoc',
+  annee: 1, matiere: 'adoc',
   titre: 'Élaborer et adapter l’offre de produits et de services',
   resume: 'Analyser la demande, analyser l’offre existante, construire et adapter l’offre en 4 axes.',
   date: '2026-11-20',
@@ -60,7 +60,7 @@ R.fiche({
 
 R.fiche({
   id: 'adoc-organiser',
-  matiere: 'adoc',
+  annee: 1, matiere: 'adoc',
   titre: 'Organiser l’espace commercial',
   resume: 'Agencer, garantir la disponibilité, maintenir un espace attractif, respecter l’enseigne et la réglementation.',
   date: '2026-11-20',
@@ -105,7 +105,7 @@ R.fiche({
 
 R.fiche({
   id: 'adoc-performances',
-  matiere: 'adoc',
+  annee: 1, matiere: 'adoc',
   titre: 'Développer les performances de l’espace commercial',
   resume: 'Mettre en valeur les produits, optimiser l’implantation, animations et opérations promotionnelles.',
   date: '2026-11-20',
@@ -142,7 +142,7 @@ R.fiche({
 
 R.fiche({
   id: 'adoc-communication',
-  matiere: 'adoc',
+  annee: 1, matiere: 'adoc',
   titre: 'Concevoir et mettre en place la communication commerciale',
   resume: 'Communication sur le lieu de vente, communication externe, réseaux sociaux et outils numériques.',
   date: '2026-11-20',
@@ -182,7 +182,7 @@ R.fiche({
 
 R.fiche({
   id: 'adoc-evaluer',
-  matiere: 'adoc',
+  annee: 1, matiere: 'adoc',
   titre: 'Évaluer l’action commerciale',
   resume: 'Analyser l’impact des actions menées, proposer des axes d’amélioration, indicateurs utiles.',
   date: '2026-11-20',
@@ -222,7 +222,7 @@ R.fiche({
 
 // Les fiches de compétences du prof, découpées en diapos.
 R.diaporama({
-  matiere: 'adoc', groupe: 'Élaborer et adapter l’offre', prefixe: 'offre', pdf: 'visuels/adoc/adoc-offre.pdf',
+  annee: 1, matiere: 'adoc', groupe: 'Élaborer et adapter l’offre', prefixe: 'offre', pdf: 'visuels/adoc/adoc-offre.pdf',
   pages: [
     ['Élaborer et adapter l’offre', 'adoc-offre'],
     ['1. Analyser la demande', 'adoc-offre'],
@@ -234,7 +234,7 @@ R.diaporama({
   ]
 });
 R.diaporama({
-  matiere: 'adoc', groupe: 'Organiser l’espace commercial', prefixe: 'organiser', pdf: 'visuels/adoc/adoc-organiser.pdf',
+  annee: 1, matiere: 'adoc', groupe: 'Organiser l’espace commercial', prefixe: 'organiser', pdf: 'visuels/adoc/adoc-organiser.pdf',
   pages: [
     ['Organiser l’espace commercial', 'adoc-organiser'],
     ['Les 5 savoir-faire', 'adoc-organiser'],
@@ -248,7 +248,7 @@ R.diaporama({
   ]
 });
 R.diaporama({
-  matiere: 'adoc', groupe: 'Développer les performances', prefixe: 'performances', pdf: 'visuels/adoc/adoc-performances.pdf',
+  annee: 1, matiere: 'adoc', groupe: 'Développer les performances', prefixe: 'performances', pdf: 'visuels/adoc/adoc-performances.pdf',
   pages: [
     ['Développer les performances de l’espace commercial', 'adoc-performances'],
     ['Les savoir-faire', 'adoc-performances'],
@@ -263,7 +263,7 @@ R.diaporama({
   ]
 });
 R.diaporama({
-  matiere: 'adoc', groupe: 'Communication commerciale', prefixe: 'communication', pdf: 'visuels/adoc/adoc-communication.pdf',
+  annee: 1, matiere: 'adoc', groupe: 'Communication commerciale', prefixe: 'communication', pdf: 'visuels/adoc/adoc-communication.pdf',
   pages: [
     ['Concevoir et mettre en place la communication', 'adoc-communication'],
     ['Les 3 savoir-faire', 'adoc-communication'],
@@ -274,7 +274,7 @@ R.diaporama({
   ]
 });
 R.diaporama({
-  matiere: 'adoc', groupe: 'Évaluer l’action commerciale', prefixe: 'evaluer', pdf: 'visuels/adoc/adoc-evaluer.pdf',
+  annee: 1, matiere: 'adoc', groupe: 'Évaluer l’action commerciale', prefixe: 'evaluer', pdf: 'visuels/adoc/adoc-evaluer.pdf',
   pages: [
     ['Évaluer l’action commerciale', 'adoc-evaluer'],
     ['Les 2 savoir-faire', 'adoc-evaluer'],

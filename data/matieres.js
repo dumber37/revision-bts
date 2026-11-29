@@ -21,7 +21,7 @@ var R = {
     d.pages.forEach(function (p, i) {
       var nom = p[2] || d.prefixe + '-' + (i < 9 ? '0' : '') + (i + 1);
       self.visuels.push({
-        matiere: d.matiere, groupe: d.groupe, pdf: d.pdf,
+        matiere: d.matiere, groupe: d.groupe, pdf: d.pdf, annee: d.annee || 2,
         src: 'visuels/' + d.matiere + '/' + nom + '.webp',
         mini: 'visuels/' + d.matiere + '/mini/' + nom + '.webp', // miniature 400 px
         legende: p[0], fiche: p[1]

@@ -181,3 +181,73 @@ R.diaporama({
     ['À toi de jouer', 'plateformes']
   ]
 });
+
+R.fiche({
+  id: 'phygital',
+  matiere: 'cejm',
+  titre: 'Le commerce face au numérique : phygital et omnicanal',
+  resume: 'Les 10 notions clés (transformation digitale, plateformisation, phygital, pure player, omnicanal, click and collect, marketplace, désintermédiation, réintermédiation), puis la situation : un magasin indépendant face à Amazon passe au phygital et fidélise ses clients.',
+  date: '2026-11-28',
+  contenu: `
+    <div class="situation"><b>La situation</b> Un magasin indépendant perd ses clients au profit d’Amazon. Que faire ? Passer au <b>phygital</b> : un site marchand, le retrait en magasin et le conseil personnalisé que le géant du web ne sait pas offrir.</div>
+
+    <h2>Les 10 notions à maîtriser</h2>
+    <div class="cartes">
+      <div><b>Transformation digitale</b><p>Intégrer le numérique dans tout le fonctionnement : production, vente, relation client, organisation.</p></div>
+      <div><b>Modèle économique réinventé</b><p>Changer la façon de créer, livrer et capter la valeur : nouvelles sources de revenus.</p></div>
+      <div><b>Plateformisation</b><p>Devenir une plateforme qui met en relation offreurs et demandeurs, sans forcément produire. Ex. Uber, Airbnb.</p></div>
+      <div><b>Phygital</b><p>Physique + digital : une expérience fluide entre le magasin et les outils numériques.</p></div>
+      <div><b>Pure player</b><p>Vend uniquement sur Internet, sans magasin. Ex. Amazon à ses débuts, Veepee.</p></div>
+      <div><b>Omnicanal</b><p>Tous les canaux (magasin, site, appli, réseaux) reliés : le client passe de l’un à l’autre sans rupture.</p></div>
+      <div><b>Click and collect</b><p>Commander et payer en ligne, retirer en magasin.</p></div>
+      <div><b>Marketplace</b><p>Plateforme qui héberge des vendeurs tiers et prend une commission, sans posséder le stock.</p></div>
+      <div><b>Désintermédiation</b><p>Supprimer des intermédiaires : le producteur vend directement au consommateur.</p></div>
+      <div><b>Réintermédiation</b><p>De nouveaux intermédiaires numériques arrivent : plateformes, comparateurs. Ex. Amazon.</p></div>
+    </div>
+    <div class="attention"><b>Ne confonds pas</b> <b>Multicanal</b> : plusieurs canaux qui fonctionnent chacun de leur côté. <b>Omnicanal</b> : les canaux sont reliés (même stock, même compte client, mêmes prix). Le <b>phygital</b> est la version concrète de l’omnicanal en magasin.</div>
+
+    <h2>Le plan de passage au phygital</h2>
+    <ol class="etapes">
+      <li><b>Diagnostiquer l’offre</b><p>Quels produits mettre en ligne d’abord ? Les best-sellers et ceux à forte marge.</p></li>
+      <li><b>Choisir un outil simple</b><p>Shopify, PrestaShop ou WooCommerce, plutôt qu’un site sur mesure coûteux.</p></li>
+      <li><b>Construire le site</b><p>Tout le catalogue, des fiches produits soignées (photos, description, avis), paiement sécurisé, espace client.</p></li>
+      <li><b>Livrer de deux façons</b><p>À domicile et en click and collect : le magasin devient un atout face à Amazon.</p></li>
+      <li><b>Organiser l’arrière</b><p>Un stock partagé magasin-site pour éviter les ruptures, une zone de retrait, la gestion des retours.</p></li>
+      <li><b>Former et déployer pas à pas</b><p>Former l’équipe aux commandes en ligne, tester, ajuster, puis généraliser.</p></li>
+    </ol>
+    <div class="exemple"><b>Pour gagner en visibilité</b> Référencer quelques produits sur une marketplace (Amazon, Cdiscount) en plus du site, et animer les réseaux sociaux.</div>
+
+    <h2>L’arme du magasin : le conseil</h2>
+    <div class="cartes">
+      <div><b>Le dire</b><p>Mettre en avant le conseil et le SAV humains, ce qu’Amazon n’offre pas.</p></div>
+      <div><b>L’assurer</b><p>Former les vendeurs à l’expertise produit.</p></div>
+      <div><b>Le réserver</b><p>Prise de rendez-vous en ligne : essayage, démonstration, retouche.</p></div>
+      <div><b>Le prolonger</b><p>Carte de fidélité et suivi après l’achat.</p></div>
+    </div>
+
+    <h2>Fidéliser : l’exemple d’un magasin de chaussures</h2>
+    <p><b>Le diagnostic</b> : on rachète des chaussures rarement, personne ne recontacte le client, il ne voit pas les nouveautés, rien ne le pousse à revenir ici plutôt qu’ailleurs, et sa pointure n’est pas mémorisée.</p>
+    <table>
+      <tr><th>Action</th><th>Comment</th><th>Indicateur de suivi</th></tr>
+      <tr><td>Carte de fidélité</td><td>Un point par paire, une récompense à la 3e (kit d’entretien, remise)</td><td>Fréquence d’achat avant / après, clients actifs</td></tr>
+      <tr><td>Relance au bon moment</td><td>Un SMS 10 à 12 mois après l’achat, quand la paire s’use : −10 % pendant 15 jours</td><td>Clients revenus ÷ messages envoyés</td></tr>
+      <tr><td>Événement en magasin</td><td>Avant-première de collection, atelier entretien du cuir, ventes privées</td><td>Participants et panier moyen du jour</td></tr>
+    </table>
+    <p>Pour garder le contact sans budget publicitaire : Instagram, Facebook, une liste WhatsApp ou SMS. Indicateur global : la part des clients qui achètent au moins 2 paires dans l’année.</p>
+    <details class="correction"><summary>Question d’examen : en quoi le phygital permet-il à un indépendant de résister à un pure player ?</summary>
+      <p>Le phygital lui permet de vendre en ligne comme le pure player (site, click and collect) tout en gardant ce que celui-ci n’a pas : un lieu physique, le <b>conseil personnalisé</b>, l’essayage et un SAV humain. Le click and collect fait venir le client en magasin, où le vendeur peut le conseiller, lui proposer des produits complémentaires et le fidéliser.</p>
+    </details>
+    <div class="retenir">Face au numérique, le commerce physique ne disparaît pas : il devient <b>phygital</b>. Le site attire, le magasin conseille, la fidélisation fait revenir.</div>
+  `
+});
+
+R.diaporama({
+  matiere: 'cejm', groupe: 'Le commerce face au numérique : phygital et omnicanal', prefixe: 'phygital', pdf: 'visuels/cejm/cejm-phygital.pdf',
+  pages: [
+    ['Le commerce passe au phygital', 'phygital'],
+    ['Les 10 notions clés', 'phygital'],
+    ['Multicanal, omnicanal, phygital', 'phygital'],
+    ['Le plan de passage au phygital', 'phygital'],
+    ['Fidéliser : le magasin de chaussures', 'phygital']
+  ]
+});

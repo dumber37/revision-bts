@@ -150,20 +150,29 @@
     var fiches = fichesDe(m.id), visuels = visuelsDe(m.id);
 
     var corps;
+    // Une matière qui a des contenus de 1re année : deux parties, « Année 2 » (cette année) puis « Année 1 ».
+    function parAnnee(liste, rendu) {
+      var a1 = liste.filter(function (x) { return x.annee === 1; }), a2 = liste.filter(function (x) { return x.annee !== 1; });
+      if (!a1.length) return rendu(liste);
+      return (a2.length ? '<h2 class="annee-titre"><b>Année 2</b><span>cette année</span></h2>' + rendu(a2) : '') +
+        '<h2 class="annee-titre"><b>Année 1</b><span>l’an dernier</span></h2>' + rendu(a1);
+    }
     if (onglet === 'visuels') {
       // Regroupés par document d'origine, dans l'ordre d'ajout.
-      var groupes = [];
-      visuels.forEach(function (v) {
-        var g = groupes.filter(function (x) { return x.nom === (v.groupe || ''); })[0];
-        if (!g) groupes.push(g = { nom: v.groupe || '', pdf: v.pdf, items: [] });
-        g.items.push(v);
-      });
       corps = visuels.length
-        ? groupes.map(function (g) {
-            return (g.nom ? '<div class="groupe-visuels"><h2>' + esc(g.nom) + '</h2>' +
-                liensPdf(g.pdf) + '</div>' : '') +
-              lecteur(g.items);
-          }).join('')
+        ? parAnnee(visuels, function (items) {
+            var groupes = [];
+            items.forEach(function (v) {
+              var g = groupes.filter(function (x) { return x.nom === (v.groupe || ''); })[0];
+              if (!g) groupes.push(g = { nom: v.groupe || '', pdf: v.pdf, items: [] });
+              g.items.push(v);
+            });
+            return groupes.map(function (g) {
+              return (g.nom ? '<div class="groupe-visuels"><h2>' + esc(g.nom) + '</h2>' +
+                  liensPdf(g.pdf) + '</div>' : '') +
+                lecteur(g.items);
+            }).join('');
+          })
         : '<p class="vide">Pas encore de visuel pour cette matière.</p>';
       // QCM de fin : questions de toutes les fiches de la matière, mélangées.
       if (Jeu.questionsMatiere(m.id).length) corps += '<div id="qcm"></div>';
@@ -173,7 +182,7 @@
       corps = fiches.length ? Composants.carte(m, fiches) : '<p class="vide">Pas encore de fiche pour cette matière.</p>';
     } else {
       corps = fiches.length
-        ? '<div class="liste-fiches">' + fiches.map(carteFiche).join('') + '</div>'
+        ? parAnnee(fiches, function (l) { return '<div class="liste-fiches">' + l.map(carteFiche).join('') + '</div>'; })
         : '<p class="vide">Pas encore de fiche pour cette matière.</p>';
     }
 

@@ -965,7 +965,7 @@ body.avec-lecteur .toasts { bottom: 86px; }
 /* Cartes à retourner */
 .cartes { margin: 12px 0; }
 .cartes-outils { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .88rem; color: var(--doux); }
-.cartes-grille { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 135px), 1fr)); }
+.cartes-grille { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
 .carte { padding: 0; border: 0; background: none; cursor: pointer; perspective: 800px; text-align: center; }
 .carte-in {
   display: grid; grid-template-columns: minmax(0, 1fr); min-height: 90px; height: 100%;
@@ -973,7 +973,7 @@ body.avec-lecteur .toasts { bottom: 86px; }
 }
 .carte.retournee .carte-in { transform: rotateY(180deg); }
 .face {
-  grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; display: flex; align-items: center; justify-content: center;
+  grid-area: 1 / 1; min-width: 0; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; display: flex; align-items: center; justify-content: center;
   padding: 12px; border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
 .recto { background: var(--nuit); color: var(--nuit-texte); font-weight: 700; font-size: 1.05rem; }
@@ -1290,3 +1290,8 @@ body.avec-lecteur .toasts { bottom: 86px; }
 :root[data-theme="dark"] .sem-ep, :root[data-theme="dark"] .plan-date.faible { color: #f08a6c; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sem-ep, :root:not([data-theme="light"]) .plan-date.faible { color: #f08a6c; } }
 .plan-date.brut { text-transform: none; }
+
+/* Parties « Année 2 » et « Année 1 » d'une matière */
+.annee-titre { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--bord); font-size: 1.25rem; }
+.annee-titre b { color: var(--texte); }
+.annee-titre span { font-size: .85rem; font-weight: 500; color: var(--doux); }
