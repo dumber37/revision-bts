@@ -2,7 +2,7 @@
 // - Pages, scripts et styles : réseau d'abord (on a toujours la dernière version), cache si hors-ligne.
 // - Images et PDF : cache d'abord (ils ne changent pas), réseau sinon.
 // La version n’est écrite qu’ici : node scripts/publier.js l’augmente et met à jour index.html et la liste COEUR.
-var VERSION = 54;
+var VERSION = 55;
 var CACHE = 'revision-bts-v' + VERSION;
 var V = '?v=' + VERSION;
 // COEUR (généré par scripts/publier.js)
