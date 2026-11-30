@@ -14,7 +14,7 @@ En ligne : https://dumber37.github.io/revision-bts/ (installable sur téléphone
 - `formules.js` : la page « Formules à retenir » (fil rouge Sport'Tours).
 - `cultureg.js` (+ `cultureg-entrainement.js`, qui contient aussi l’entraînement de `anglais1.js`) : la matière Culture G (E1), thème « le vrai du faux ».
 - `anglais.js` : la matière Anglais (E2) ; le vocabulaire est en cartes, recto anglais, verso français. Pas d’udio pour l’instant (voix françaises).
-- `entrainement.js` contient aussi le lexique (`R.lexique`) ; `cas.js` : les études de cas ; `audio.js` : durées des fiches audio.
+- `entrainement.js` contient aussi le lexique (`R.lexique`) ; `cas.js` : les études de cas ; `sujets.js` : sujets complets type E5 et E6 (champs `sujet`, `duree` et `bareme` par question, à cocher) ; `audio.js` : durées des fiches audio.
 
 ## Audio
 `audio/<id-fiche>.mp3` (voix Piper « Siwis », par défaut) et `audio/tom/<id-fiche>.mp3` (voix « Tom ») : chaque fiche lue par une voix neuronale (générée hors-ligne, MP3 48 kbit/s).

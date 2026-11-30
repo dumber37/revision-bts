@@ -300,15 +300,40 @@ var Bonus = (function () {
 
   // ---------- Études de cas ----------
 
+  // Barème détaillé d'une question : [[critère, points], …], à cocher soi-même après avoir lu le corrigé.
+  function baremeHTML(q, i) {
+    if (!q.bareme) return '';
+    return '<div class="bareme"><b>Barème : coche ce que ta réponse contient</b>' + q.bareme.map(function (b) {
+      return '<label><input type="checkbox" data-pts="' + b[1] + '" data-q="' + i + '"> <span>' + b[0] + '</span><em>' + String(b[1]).replace('.', ',') + ' pt' + (b[1] > 1 ? 's' : '') + '</em></label>';
+    }).join('') + '<p class="bareme-q">Ta note : <b>0</b> / ' + q.points + '</p></div>';
+  }
+  function activerBareme(root, total) {
+    var cases = root.querySelectorAll('.bareme input');
+    if (!cases.length) return;
+    function maj() {
+      var tot = 0;
+      Array.prototype.forEach.call(root.querySelectorAll('.bareme'), function (b) {
+        var n = 0;
+        Array.prototype.forEach.call(b.querySelectorAll('input:checked'), function (x) { n += +x.dataset.pts; });
+        tot += n; b.querySelector('.bareme-q b').textContent = String(Math.round(n * 100) / 100).replace('.', ',');
+      });
+      Array.prototype.forEach.call(root.querySelectorAll('.bareme-total b'), function (x) {
+        x.textContent = String(Math.round(tot * 100) / 100).replace('.', ',') + ' / ' + total + ' (soit ' + String(Math.round(tot / total * 200) / 10).replace('.', ',') + ' / 20)';
+      });
+    }
+    Array.prototype.forEach.call(cases, function (x) { x.addEventListener('change', maj); });
+  }
+
   function pageCasListe(app) {
     document.title = 'Études de cas · Révisions BTS MCO';
     var cas = R.cas || [];
     app.innerHTML = fil('Études de cas') +
       '<section class="express-tete"><div class="defi-eclair">' + Icone('dossier') + '</div><h1>Études de cas</h1><p>Des cas comme à l’examen : contexte, annexes, questions. Réponds, puis compare avec le corrigé ou fais-toi corriger par Claude.</p></section>' +
-      (cas.length ? '<div class="activites">' + cas.map(function (c) {
+      (cas.some(function (c) { return c.sujet; }) ? '<h2 class="titre-section">Sujets complets corrigés, avec barème</h2>' : '') +
+      (cas.length ? '<div class="activites">' + cas.slice().sort(function (a, b) { return (b.sujet ? 1 : 0) - (a.sujet ? 1 : 0); }).map(function (c) {
         var m = Activites.matiere(c.matiere);
         return '<a class="activite" href="#/cas/' + c.id + '" style="--c:' + m.couleur + '"><span class="activite-ico">' + Icone('dossier') + '</span><span><b>' + esc(c.titre) + '</b>' +
-          '<span>' + esc(m.nom) + ' · ' + c.questions.length + ' questions' + (c.exemple ? ' · exemple' : c.source ? ' · ta copie' : '') + '</span></span></a>';
+          '<span>' + esc(m.nom) + ' · ' + (c.sujet ? esc(c.sujet) + ' · ' + dureeExamen(c) + ' min · ' : '') + c.questions.length + ' questions' + (c.exemple ? ' · exemple' : c.source ? ' · ta copie' : '') + '</span></span></a>';
       }).join('') + '</div>' : '<p class="vide">Pas encore d’étude de cas.</p>') +
       '<p class="astuce">Envoie tes études de cas vues en cours : elles seront ajoutées ici avec leur corrigé.</p>';
   }
@@ -329,16 +354,18 @@ var Bonus = (function () {
           '<textarea rows="4" placeholder="Ta réponse… (gardée sur cet appareil)">' + esc((E.notes || {})[cle] || '') + '</textarea>' +
           '<p class="calc-boutons"><button type="button" class="installer-btn secondaire" data-corrige>Voir le corrigé</button>' +
           '<button type="button" class="installer-btn" data-claude>Faire corriger par Claude ↗</button></p>' +
-          '<div class="cas-corrige" hidden><div class="qcm-expl">' + q.corrige + '</div></div></section>';
+          '<div class="cas-corrige" hidden><div class="qcm-expl">' + q.corrige + '</div>' + baremeHTML(q, i) + '</div></section>';
       }).join('') +
+      (c.questions.some(function (q) { return q.bareme; }) ? '<p class="bareme-total">Ta note sur les corrigés ouverts : <b>0 / ' + total + '</b></p>' : '') +
       (total ? '<p class="astuce">Barème total : ' + total + ' points.</p>' : '');
     Composants.activer(app);
+    activerBareme(app, total);
     Array.prototype.forEach.call(app.querySelectorAll('[data-imp]'), function (b) {
       b.addEventListener('click', function () {
         var corrige = b.dataset.imp === 'corrige';
         Composants.imprimer(esc(c.titre), esc(m.nom) + ' · étude de cas' + (total ? ' · ' + total + ' points' : ''),
           c.contexte + (c.annexes ? '<h2>Annexes</h2>' + c.annexes : '') + '<h2>Questions</h2>' + c.questions.map(function (q, i) {
-            return '<h3>' + (i + 1) + '. ' + esc(q.q) + (q.points ? ' (' + q.points + ' pts)' : '') + '</h3>' + (corrige ? '<div class="imp-corrige">' + q.corrige + '</div>' : '<div class="imp-lignes"></div>');
+            return '<h3>' + (i + 1) + '. ' + esc(q.q) + (q.points ? ' (' + q.points + ' pts)' : '') + '</h3>' + (corrige ? '<div class="imp-corrige">' + q.corrige + (q.bareme ? '<p><b>Barème :</b> ' + q.bareme.map(function (b) { return b[0] + ' (' + b[1] + ')'; }).join(' ; ') + '</p>' : '') + '</div>' : '<div class="imp-lignes"></div>');
           }).join(''));
       });
     });
@@ -371,7 +398,7 @@ var Bonus = (function () {
   // ---------- Mode sujet d'examen ----------
   // Toutes les questions d'un cas, chronométrées (2 minutes par point, 20 minutes minimum), sans corrigé.
   // Les réponses sont gardées à part (casx:…) pour ne pas mélanger avec l'entraînement. À la fin : corrigés et note par Claude.
-  function dureeExamen(c) { return Math.max(20, c.questions.reduce(function (s, q) { return s + (q.points || 0); }, 0) * 2); }
+  function dureeExamen(c) { return c.duree || Math.max(20, c.questions.reduce(function (s, q) { return s + (q.points || 0); }, 0) * 2); }
   var chronoCas = null;
   function stopCas() { if (chronoCas) { clearInterval(chronoCas); chronoCas = null; } }
   Activites.surQuitter(stopCas);
@@ -439,10 +466,12 @@ var Bonus = (function () {
           c.questions.map(function (q, i) {
             return '<section class="cas-q"><div class="cas-q-tete"><span class="cas-num">' + (i + 1) + '</span><b>' + esc(q.q) + '</b>' + (q.points ? '<span class="cas-pts">' + q.points + ' pts</span>' : '') + '</div>' +
               '<p class="cas-copie">' + (reps[i] ? esc(reps[i]).replace(/\n/g, '<br>') : '<i>Pas de réponse.</i>') + '</p>' +
-              '<details class="correction"><summary>Voir le corrigé</summary><div class="qcm-expl">' + q.corrige + '</div></details></section>';
+              '<details class="correction"><summary>Voir le corrigé</summary><div class="qcm-expl">' + q.corrige + '</div>' + baremeHTML(q, i) + '</details></section>';
           }).join('') +
+          (c.questions.some(function (q) { return q.bareme; }) ? '<p class="bareme-total">Ta note avec le barème : <b>0 / ' + total + '</b></p>' : '') +
           '<p><a class="defi-go secondaire" href="#/cas/' + c.id + '">Retour au cas</a></p>';
         Composants.activer(app);
+        activerBareme(app, total);
         app.querySelector('[data-noter]').addEventListener('click', function () {
           var copie = c.questions.map(function (q, i) { return 'Question ' + (i + 1) + (q.points ? ' (' + q.points + ' points)' : '') + ' : ' + q.q + '\nMa réponse : ' + (reps[i] || '(pas de réponse)'); }).join('\n\n');
           var tmp = document.createElement('div');
