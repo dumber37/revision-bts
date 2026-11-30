@@ -181,8 +181,25 @@
     } else if (onglet === 'carte') {
       corps = fiches.length ? Composants.carte(m, fiches) : '<p class="vide">Pas encore de fiche pour cette matière.</p>';
     } else {
+      // Affichage au choix : liste (titre + résumé) ou carrés en grille pour en voir plus d'un coup.
+      var vue = 'liste';
+      try { vue = localStorage.getItem('vueFiches') || 'liste'; } catch (e) {}
       corps = fiches.length
-        ? parAnnee(fiches, function (l) { return '<div class="liste-fiches">' + l.map(carteFiche).join('') + '</div>'; })
+        ? '<div class="choix-vue" role="group" aria-label="Affichage des fiches">' +
+            '<button type="button" data-vue="liste"' + (vue === 'liste' ? ' class="actif" aria-pressed="true"' : ' aria-pressed="false"') + '>☰ Liste</button>' +
+            '<button type="button" data-vue="carres"' + (vue === 'carres' ? ' class="actif" aria-pressed="true"' : ' aria-pressed="false"') + '>▦ Carrés</button>' +
+          '</div>' +
+          parAnnee(fiches, function (l) {
+            function bloc(x) { return '<div class="liste-fiches' + (vue === 'carres' ? ' carres' : '') + '">' + x.map(carteFiche).join('') + '</div>'; }
+            // Fiches classées par sous-matière (CEJM : économie, droit, management), si elles en ont une.
+            if (!l.some(function (f) { return f.sous; })) return bloc(l);
+            var ordre = ['Économie', 'Droit', 'Management'];
+            var noms = l.map(function (f) { return f.sous || 'Autres'; }).filter(function (n, i, a) { return a.indexOf(n) === i; });
+            noms.sort(function (a, b) { var ia = ordre.indexOf(a), ib = ordre.indexOf(b); return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib); });
+            return noms.map(function (n) {
+              return '<h3 class="sous-titre">' + esc(n) + '</h3>' + bloc(l.filter(function (f) { return (f.sous || 'Autres') === n; }));
+            }).join('');
+          })
         : '<p class="vide">Pas encore de fiche pour cette matière.</p>';
     }
 
@@ -202,6 +219,16 @@
     var ong = $('.onglets'), oa = ong && ong.querySelector('a.actif');
     if (oa && ong.scrollWidth > ong.clientWidth) ong.scrollLeft = oa.offsetLeft - ong.offsetLeft - 16;
     if (onglet === 'carte') Composants.activerCarte(app, fiches);
+    Array.prototype.forEach.call(app.querySelectorAll('.choix-vue button'), function (b) {
+      b.addEventListener('click', function () {
+        var v = b.dataset.vue;
+        try { localStorage.setItem('vueFiches', v); } catch (e) {}
+        Array.prototype.forEach.call(app.querySelectorAll('.choix-vue button'), function (x) {
+          x.classList.toggle('actif', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        Array.prototype.forEach.call(app.querySelectorAll('.liste-fiches'), function (l) { l.classList.toggle('carres', v === 'carres'); });
+      });
+    });
     if ($('#qcm')) Composants.qcm($('#qcm'), Jeu.questionsMatiere(m.id), 8, 'matiere:' + m.id);
   }
 

@@ -144,6 +144,14 @@ h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 16px; letter-spacing: -.01
 .carte-fiche .tag { font-size: .75rem; font-weight: 700; color: var(--ct, var(--c)); }
 .carte-fiche .titre { font-weight: 700; font-size: 1.05rem; }
 .carte-fiche .resume { color: var(--doux); font-size: .92rem; }
+.choix-vue { display: flex; justify-content: flex-end; gap: 6px; margin: 4px 0 10px; }
+.choix-vue button { font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--bord); background: var(--surface); color: var(--doux); cursor: pointer; }
+.choix-vue button.actif { color: var(--texte); border-color: var(--texte); font-weight: 700; }
+.liste-fiches.carres { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.liste-fiches.carres .carte-fiche { aspect-ratio: 1; padding: 12px; overflow: hidden; border-left-width: 1px; border-top: 4px solid var(--c); }
+.liste-fiches.carres .titre { font-size: .95rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; hyphens: auto; -webkit-hyphens: auto; }
+.liste-fiches.carres .resume { display: none; }
+.liste-fiches.carres .carte-jeu { margin-top: auto; }
 .vide { color: var(--doux); padding: 24px 0; }
 
 /* Visuels */
@@ -1295,3 +1303,5 @@ body.avec-lecteur .toasts { bottom: 86px; }
 .annee-titre { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--bord); font-size: 1.25rem; }
 .annee-titre b { color: var(--texte); }
 .annee-titre span { font-size: .85rem; font-weight: 500; color: var(--doux); }
+.sous-titre { margin: 16px 0 8px; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--doux); }
+.annee-titre + .sous-titre { margin-top: 4px; }

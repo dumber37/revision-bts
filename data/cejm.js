@@ -6,7 +6,7 @@
 R.matieres.push({ id: 'cejm', code: 'E3', nom: 'CEJM', long: 'Culture économique, juridique et managériale', couleur: '#2e7d4f' });
 
 R.fiche({
-  id: 'eco-numerique',
+  id: 'eco-numerique', sous: 'Économie',
   matiere: 'cejm',
   titre: 'L’économie numérique : 3 piliers et 3 bouleversements',
   resume: 'Partie 1 du cours : ce qu’est l’économie numérique, ses piliers technologique, économique et social, et ce qu’elle change pour les entreprises.',
@@ -57,7 +57,7 @@ R.fiche({
 });
 
 R.fiche({
-  id: 'echanges-numeriques',
+  id: 'echanges-numeriques', sous: 'Économie',
   matiere: 'cejm',
   titre: 'Le numérique transforme les échanges',
   resume: 'Partie 2 (A) : relations marchandes et non marchandes, e-commerce et m-commerce, places de marché, désintermédiation et réintermédiation.',
@@ -116,7 +116,7 @@ R.fiche({
 });
 
 R.fiche({
-  id: 'plateformes',
+  id: 'plateformes', sous: 'Économie',
   matiere: 'cejm',
   titre: 'L’économie des plateformes',
   resume: 'Partie 2 (B) : les 4 types de plateformes, les plateformes multifaces, les effets de réseau, et les enjeux : un marché plus efficace, mais un risque de monopole.',
@@ -183,7 +183,7 @@ R.diaporama({
 });
 
 R.fiche({
-  id: 'phygital',
+  id: 'phygital', sous: 'Management',
   matiere: 'cejm',
   titre: 'Le commerce face au numérique : phygital et omnicanal',
   resume: 'Les 10 notions clés (transformation digitale, plateformisation, phygital, pure player, omnicanal, click and collect, marketplace, désintermédiation, réintermédiation), puis la situation : un magasin indépendant face à Amazon passe au phygital et fidélise ses clients.',

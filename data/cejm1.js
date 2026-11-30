@@ -4,7 +4,7 @@
 // ---------- ÉCONOMIE ----------
 
 R.fiche({
-  id: 'a1-agents-marches', annee: 1, matiere: 'cejm',
+  id: 'a1-agents-marches', annee: 1, sous: 'Économie', matiere: 'cejm',
   titre: 'Les agents économiques et le fonctionnement des marchés',
   resume: 'Les 6 agents, flux réels et monétaires, circuit économique, offre, demande et prix d’équilibre, structures de marché, asymétrie d’information, externalités et rôle de l’État.',
   date: '2025-10-01',
@@ -78,7 +78,7 @@ R.fiche({
 });
 
 R.fiche({
-  id: 'a1-croissance', annee: 1, matiere: 'cejm',
+  id: 'a1-croissance', annee: 1, sous: 'Économie', matiere: 'cejm',
   titre: 'La croissance économique et le PIB',
   resume: 'Définition de la croissance, le PIB, les facteurs de croissance, ses limites sociales et écologiques, et des pays en croissance ou en stagnation.',
   date: '2025-11-15',
@@ -122,7 +122,7 @@ R.fiche({
 // ---------- DROIT ----------
 
 R.fiche({
-  id: 'a1-contrat', annee: 1, matiere: 'cejm',
+  id: 'a1-contrat', annee: 1, sous: 'Droit', matiere: 'cejm',
   titre: 'La formation du contrat et ses clauses',
   resume: 'Liberté contractuelle et bonne foi, pourparlers et avant-contrat, 3 conditions de validité, vices du consentement, effets du contrat, 5 clauses, et 6 cas pratiques corrigés.',
   date: '2025-12-01',
@@ -199,7 +199,7 @@ R.fiche({
 });
 
 R.fiche({
-  id: 'a1-responsabilite', annee: 1, matiere: 'cejm',
+  id: 'a1-responsabilite', annee: 1, sous: 'Droit', matiere: 'cejm',
   titre: 'Les responsabilités de l’entreprise',
   resume: 'Responsabilité civile contractuelle et extracontractuelle, les 3 conditions, obligation de moyens ou de résultat, responsabilité pénale, et le cas Logisti’Pro en 4 parties.',
   date: '2026-02-01',
@@ -243,7 +243,7 @@ R.fiche({
 });
 
 R.fiche({
-  id: 'a1-propriete', annee: 1, matiere: 'cejm',
+  id: 'a1-propriete', annee: 1, sous: 'Droit', matiere: 'cejm',
   titre: 'La propriété industrielle : brevet, marque, contrefaçon',
   resume: 'Brevet, marque, dessins et modèles, l’INPI et l’Europe, contrefaçon et concurrence déloyale, avec Lidl contre Thermomix, Le Nain Joyeux et Casablanca.',
   date: '2026-03-01',
@@ -289,7 +289,7 @@ R.fiche({
 });
 
 R.fiche({
-  id: 'a1-statuts', annee: 1, matiere: 'cejm',
+  id: 'a1-statuts', annee: 1, sous: 'Droit', matiere: 'cejm',
   titre: 'Choisir une structure juridique',
   resume: 'EI, EURL, SARL, SASU, SAS, SA : avantages, limites, critères de choix, l’économie sociale et solidaire et le régime matrimonial.',
   date: '2026-04-01',
@@ -331,7 +331,7 @@ R.fiche({
 });
 
 R.fiche({
-  id: 'a1-methode', annee: 1, matiere: 'cejm',
+  id: 'a1-methode', annee: 1, sous: 'Méthode', matiere: 'cejm',
   titre: 'Méthode CEJM : le cas pratique en droit, éco et management',
   resume: 'Le raisonnement juridique en 5 étapes (syllogisme), appliqué au licenciement, au CDD, au RGPD et à la rétractation, puis les méthodes d’analyse en économie et en management (cas GreenBike).',
   date: '2026-05-01',
@@ -382,7 +382,7 @@ R.fiche({
 // ---------- MANAGEMENT ----------
 
 R.fiche({
-  id: 'a1-entreprise', annee: 1, matiere: 'cejm',
+  id: 'a1-entreprise', annee: 1, sous: 'Management', matiere: 'cejm',
   titre: 'Finalités de l’entreprise, entrepreneur et parties prenantes',
   resume: 'Finalités économique, sociale et environnementale, l’entrepreneur selon Kirzner, le management selon Drucker, les parties prenantes et l’intervention de l’État, avec Paul et Jeff de Bruges.',
   date: '2025-10-15',
@@ -429,7 +429,7 @@ R.fiche({
 });
 
 R.fiche({
-  id: 'a1-organisation', annee: 1, matiere: 'cejm',
+  id: 'a1-organisation', annee: 1, sous: 'Management', matiere: 'cejm',
   titre: 'L’organisation des ressources et les styles de management',
   resume: 'Les 3 ressources, les 4 styles de Likert, les 3 niveaux de management, les 4 structures, les mécanismes de coordination de Mintzberg, le contrôle, et les grands courants (Taylor, Weber, Maslow).',
   date: '2026-01-15',
@@ -502,7 +502,7 @@ R.fiche({
 });
 
 R.fiche({
-  id: 'a1-rse', annee: 1, matiere: 'cejm',
+  id: 'a1-rse', annee: 1, sous: 'Management', matiere: 'cejm',
   titre: 'La RSE : responsabilité sociétale des entreprises',
   resume: 'Définition européenne, les 3 dimensions, avantages et défis, effets sur les parties prenantes et la réputation, outils : ISO 26000, labels, CSRD.',
   date: '2026-01-20',
@@ -546,7 +546,7 @@ R.fiche({
 });
 
 R.fiche({
-  id: 'a1-decisions', annee: 1, matiere: 'cejm',
+  id: 'a1-decisions', annee: 1, sous: 'Management', matiere: 'cejm',
   titre: 'Faire ou faire faire, investir, financer : Spotify et Amazon',
   resume: 'Spotify : squads et ajustement mutuel, parties prenantes, externalisation chez Google, abus de position dominante d’Apple. Amazon : rachat de Whole Foods, emprunt obligataire, notation, risques et forme juridique.',
   date: '2026-05-15',
