@@ -372,6 +372,59 @@ var Carnet = (function () {
 
   // ---------- Branchements ----------
 
+  // ---------- Tableau de bord avant l'examen : une carte par épreuve ----------
+
+  function pagePret(app) {
+    document.title = 'Suis-je prêt ? · Révisions BTS MCO';
+    var d = dates(), auj = Jeu.jour(), pf = E().parFiche || {}, lues = E().lues || {};
+    var cartes = EPREUVES.map(function (e) {
+      var fs = R.fiches.filter(function (f) { return e.matieres.indexOf(f.matiere) >= 0; });
+      if (!fs.length) return null;
+      var m = Activites.matiere(e.matieres[0]);
+      var ok = 0, tot = 0, testees = 0, nl = 0, faibles = [], nonLues = [];
+      fs.forEach(function (f) {
+        var t = pf[f.id];
+        if (t && t[1]) { ok += t[0]; tot += t[1]; testees++; if (t[1] >= 2 && t[0] / t[1] < 0.75) faibles.push({ f: f, taux: t[0] / t[1] }); }
+        if (lues[f.id]) nl++; else nonLues.push(f);
+      });
+      faibles.sort(function (a, b) { return a.taux - b.taux; });
+      var reussite = tot ? ok / tot : 0;
+      // Préparation : moitié réussite aux questions, un quart fiches lues, un quart fiches testées.
+      var prep = Math.round((reussite * 0.5 + nl / fs.length * 0.25 + testees / fs.length * 0.25) * 100);
+      var j = d[e.id] ? joursEntre(auj, d[e.id]) : null;
+      var sujets = (R.cas || []).filter(function (c) { return c.sujet && e.matieres.indexOf(c.matiere) >= 0; });
+      var conseil = j !== null && j < 0 ? 'Épreuve passée. Bravo !'
+        : !nl ? 'Commence par lire les fiches, une par jour.'
+        : faibles.length ? 'Retravaille d’abord « ' + faibles[0].f.titre + ' ».'
+        : nonLues.length ? 'Il te reste ' + nonLues.length + ' fiche' + (nonLues.length > 1 ? 's' : '') + ' à lire.'
+        : testees < fs.length ? 'Teste-toi sur les fiches pas encore testées (QCM).'
+        : sujets.length ? 'Tu es prêt : fais un sujet complet en conditions réelles.' : 'Tu es prêt : fais un examen blanc.';
+      function lien(f) { return '<a href="#/' + f.matiere + '/' + f.id + '">' + esc(f.titre) + '</a>'; }
+      return { j: j, html: '<article class="pret" style="--c:' + m.couleur + '">' +
+        '<header class="pret-tete"><b>' + esc(e.nom) + '</b><span class="pret-j' + (j !== null && j >= 0 && j <= 14 ? ' proche' : '') + '">' +
+          (j === null ? '<a href="#/planning">Ajouter la date</a>' : j < 0 ? 'Passée' : j === 0 ? 'Aujourd’hui' : 'J-' + j + ' · ' + dateFr(d[e.id])) + '</span></header>' +
+        '<div class="pret-jauge"><span class="niveau-barre"><i style="width:' + prep + '%"></i></span><b>' + prep + ' %</b></div>' +
+        '<p class="pret-chiffres">' + nl + '/' + fs.length + ' fiches lues · ' + testees + '/' + fs.length + ' testées · ' + (tot ? pct(reussite) + ' de réussite' : 'pas encore de QCM') + '</p>' +
+        '<p class="pret-conseil">' + Icone('cible') + ' ' + esc(conseil) + '</p>' +
+        (faibles.length ? '<p class="pret-liste"><span>Points faibles</span>' + faibles.slice(0, 3).map(function (x) { return lien(x.f) + ' (' + pct(x.taux) + ')'; }).join(' · ') + '</p>' : '') +
+        (nonLues.length ? '<p class="pret-liste"><span>Pas encore lues</span>' + nonLues.slice(0, 4).map(lien).join(' · ') + (nonLues.length > 4 ? ' · +' + (nonLues.length - 4) : '') + '</p>' : '') +
+        '<p class="pret-actions"><a href="#/' + m.id + '/examen">Examen blanc</a>' +
+          sujets.map(function (c) { return '<a href="#/cas/' + c.id + '">' + esc(c.sujet) + '</a>'; }).join('') +
+          '<a href="#/' + m.id + '/entrainement">S’entraîner</a></p>' +
+      '</article>' };
+    }).filter(Boolean).sort(function (a, b) {
+      // épreuves à venir d'abord (la plus proche en tête), puis sans date, puis passées
+      function rang(x) { return x.j === null ? 1e4 : x.j < 0 ? 2e4 - x.j : x.j; }
+      return rang(a) - rang(b);
+    });
+    app.innerHTML = fil('Suis-je prêt ?') +
+      '<section class="express-tete"><div class="defi-eclair">' + Icone('cible') + '</div><h1>Suis-je prêt ?</h1>' +
+      '<p>Une carte par épreuve, la plus proche en premier : jours restants, niveau de préparation, points faibles et fiches pas encore lues.</p></section>' +
+      '<div class="prets">' + cartes.map(function (c) { return c.html; }).join('') + '</div>' +
+      '<p class="astuce">Préparation = moitié réussite aux QCM, un quart fiches lues, un quart fiches testées. Les dates se règlent dans <a href="#/planning">Mon planning</a>.</p>';
+  }
+
+  Activites.ajouterPageGlobale('pret', pagePret);
   Activites.ajouterPageGlobale('planning', pagePlanning);
   Activites.ajouterPageGlobale('cartes', function (app) { Activites.pageCartes(app, Activites.TOUT); });
   Activites.ajouterPageGlobale('lexique', pageLexique);

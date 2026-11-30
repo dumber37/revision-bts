@@ -318,7 +318,7 @@ var Bonus = (function () {
         tot += n; b.querySelector('.bareme-q b').textContent = String(Math.round(n * 100) / 100).replace('.', ',');
       });
       Array.prototype.forEach.call(root.querySelectorAll('.bareme-total b'), function (x) {
-        x.textContent = String(Math.round(tot * 100) / 100).replace('.', ',') + ' / ' + total + ' (soit ' + String(Math.round(tot / total * 200) / 10).replace('.', ',') + ' / 20)';
+        x.textContent = String(Math.round(tot * 100) / 100).replace('.', ',') + ' / ' + total + (total === 20 ? '' : ' (soit ' + String(Math.round(tot / total * 200) / 10).replace('.', ',') + ' / 20)');
       });
     }
     Array.prototype.forEach.call(cases, function (x) { x.addEventListener('change', maj); });

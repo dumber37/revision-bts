@@ -1316,3 +1316,22 @@ body.avec-lecteur .toasts { bottom: 86px; }
 .annales h3 { margin: 14px 0 6px; font-size: .95rem; }
 .annales ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 .annale-tag { font-size: .78rem; color: var(--doux); }
+
+/* Suis-je prêt ? : une carte par épreuve */
+.prets { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin: 14px 0; }
+.pret { background: var(--surface); border: 1px solid var(--bord); border-top: 4px solid var(--c); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.pret-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.pret-tete b { font-size: 1rem; }
+.pret-j { font-size: .85rem; font-weight: 700; opacity: .8; white-space: nowrap; }
+.pret-j.proche { color: #c4462b; opacity: 1; }
+.pret-jauge { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+.pret-jauge b { font-size: 1.1rem; }
+.pret-jauge .niveau-barre { grid-area: auto; }
+.pret-chiffres { font-size: .82rem; opacity: .75; margin: 0; }
+.pret-conseil { margin: 0; font-weight: 600; display: flex; gap: 6px; align-items: flex-start; }
+.pret-conseil svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--c); }
+.pret-liste { margin: 0; font-size: .88rem; line-height: 1.5; }
+.pret-liste span { display: block; font-size: .75rem; font-weight: 700; opacity: .65; }
+.pret-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+.pret-actions a { font-size: .82rem; font-weight: 600; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--c); text-decoration: none; color: inherit; }
+@media (max-width: 440px) { .prets { grid-template-columns: 1fr; } }

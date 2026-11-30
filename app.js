@@ -70,6 +70,7 @@
       '<h2 class="titre-section">Réviser</h2>' +
       '<div class="raccourcis">' +
         '<a class="lien-profil" href="#/planning"><span class="ico">' + Icone('calendrier') + '</span><span><b>Mon planning</b><span>Compte à rebours et programme du jour</span></span></a>' +
+        '<a class="lien-profil" href="#/pret"><span class="ico">' + Icone('cible') + '</span><span><b>Suis-je prêt ?</b><span>Épreuve par épreuve : jours restants, points faibles</span></span></a>' +
         '<a class="lien-profil" href="#/bilan"><span class="ico">' + Icone('cible') + '</span><span><b>Mes points faibles</b><span>Ce qu’il faut retravailler en priorité</span></span></a>' +
         '<a class="lien-profil" href="#/express"><span class="ico">' + Icone('chrono') + '</span><span><b>L’essentiel en 1 minute</b><span>Les 3 points clés de chaque fiche</span></span></a>' +
         '<a class="lien-profil" href="#/calculs"><span class="ico">' + Icone('calculatrice') + '</span><span><b>Calculs à l’infini</b><span>Marge, Wilson, cadencier, paie… 16 types corrigés</span></span></a>' +
