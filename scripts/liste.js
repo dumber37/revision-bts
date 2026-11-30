@@ -14,7 +14,7 @@ module.exports = {
   ],
   // Code : après les données.
   code: [
-    'icones.js', 'jeu.js', 'activites.js', 'jeux.js', 'outils.js', 'carnet.js', 'bonus.js', 'ambiance.js', 'composants.js', 'app.js'
+    'icones.js', 'jeu.js', 'activites.js', 'jeux.js', 'outils.js', 'carnet.js', 'bonus.js', 'compte-config.js', 'compte.js', 'oral-anglais.js', 'ambiance.js', 'composants.js', 'app.js'
   ],
   // Autres fichiers mis en cache pour le hors-ligne (sans numéro de version, sauf style.css).
   cache: [

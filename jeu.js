@@ -466,7 +466,7 @@ var Jeu = (function () {
     var taux = E.stats.reponses ? Math.round(E.stats.bonnes / E.stats.reponses * 100) : 0;
     app.innerHTML =
       '<nav class="fil"><a href="#/">Matières</a> › Mon profil</nav>' +
-      '<section class="profil">' +
+      '<h1 class="invisible">Mon profil</h1><section class="profil">' +
         '<div class="profil-niveau"><span class="profil-n">' + nv.n + '</span><div>' +
           '<b>' + esc(nv.nom) + '</b><span>' + E.xp + ' XP' + (nv.haut ? ' · encore ' + (nv.haut - E.xp) + ' XP pour « ' + esc(NIVEAUX[nv.n][1]) + ' »' : ' · niveau maximum') + '</span>' +
           '<span class="prog-barre grande"><i style="width:' + nv.pct + '%"></i></span></div></div>' +
@@ -479,6 +479,7 @@ var Jeu = (function () {
           '<div><b>Missions</b><strong>' + E.stats.missions + '</strong><span>réussies au total</span></div>' +
         '</div>' +
       '</section>' +
+      (typeof Compte !== 'undefined' && Compte.actif() ? '<a class="lien-profil" href="#/compte"><span class="ico">' + Icone('cadenas') + '</span><span><b>' + (Compte.connecte() ? 'Mon compte : progression synchronisée' : 'Créer un compte') + '</b><span>Retrouver ma progression sur tous mes appareils</span></span></a>' : '') +
       '<div id="installer"></div>' +
       '<h2 class="titre-section">Badges (' + Object.keys(E.badges).length + '/' + BADGES.length + ')</h2>' +
       '<div class="badges">' + BADGES.map(function (b) {

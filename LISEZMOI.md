@@ -29,12 +29,50 @@ La durée sert aussi de numéro de version dans l'adresse du MP3 (`?d=`) : l'anc
 - `jeu.js` : progression (XP, grades, flamme, étoiles, badges, missions du jour, révision des erreurs, Défi éclair).
 - `activites.js` : séries de questions, onglet S'entraîner (cartes mémo à répétition espacée, ordre, trous, examen blanc), cartes du jour toutes matières (#/cartes), l'essentiel en 1 minute.
 - `jeux.js` : magasin qui s'agrandit, boss, duel, chasse à l'erreur, memory.
-- `outils.js` : mes points faibles, calculs à l'infini (16 types, dont cadencier et fiche de stock en tableau), transfert de progression, simulateur d'oral et oral blanc E6 chronométré.
+- `outils.js` : mes points faibles, calculs à l'infini (16 types, dont cadencier et fiche de stock en tableau), transfert de progression (lien, code, fichier, QR code), simulateur d'oral et oral blanc E6 chronométré.
 - `carnet.js` : « Suis-je prêt ? » (#/pret : une carte par épreuve, jours restants, préparation, points faibles, fiches non lues), planning d'examen (14 jours, points faibles, programme semaine par semaine jusqu'au BTS), lexique, notes, favoris, taille du texte.
-- `bonus.js` : écoute des fiches, méthodologie, études de cas, défi de la semaine.
+- `bonus.js` : écoute des fiches (reprise là où on s'était arrêté), méthodologie, études de cas, défi de la semaine.
+- `compte.js` + `compte-config.js` : comptes facultatifs (Google ou lien e-mail) qui synchronisent la progression (voir « Comptes »).
+- `oral-anglais.js` : oral d'anglais E2 (#/oral-anglais) : question lue en anglais, réponse au micro (reconnaissance vocale du navigateur), expressions attendues et réponse modèle.
 - `ambiance.js` : sons (désactivables) et animations.
 - `composants.js`, `app.js` : composants des fiches (calculatrices, schémas animés `data-anim`, carte mentale de chaque matière), pages et navigation.
 - `sw.js` + `manifest.webmanifest` + `icones/` : application installable et hors-ligne.
+
+## Comptes (Firebase)
+
+Les comptes sont facultatifs. Tant que `compte-config.js` contient `var CONFIG_COMPTE = null;`, la page « Mon compte » (`#/compte`) dit simplement que les comptes ne sont pas activés, et la progression reste dans le navigateur.
+
+Pour les activer (gratuit, offre Spark) :
+
+1. Sur https://console.firebase.google.com, créer un projet (par exemple `revision-bts-mco`). Google Analytics n'est pas utile.
+2. **Authentication** › Commencer › Méthode de connexion :
+   - activer **Google** ;
+   - activer **Adresse e-mail/Mot de passe**, puis cocher **Lien envoyé par e-mail (connexion sans mot de passe)**.
+3. **Authentication** › Paramètres › Domaines autorisés : ajouter `dumber37.github.io`.
+4. **Firestore Database** › Créer une base (mode production, région `eur3` ou `europe-west`), puis, dans l'onglet Règles :
+
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /progressions/{uid} {
+         allow read, write: if request.auth != null && request.auth.uid == uid;
+       }
+     }
+   }
+   ```
+
+   Chaque élève ne peut lire et écrire que sa propre progression.
+5. Paramètres du projet › Vos applications › icône `</>` (application Web), sans Hosting. Copier l'objet `firebaseConfig` dans `compte-config.js` :
+
+   ```js
+   var CONFIG_COMPTE = { apiKey: '…', authDomain: '…', projectId: '…', appId: '…' };
+   ```
+
+   Cette clé n'est pas secrète : elle identifie le projet. La protection vient des règles de l'étape 4 et des domaines autorisés de l'étape 3.
+6. Lancer `node scripts/publier.js`, puis commiter et pousser.
+
+Données stockées : l'adresse e-mail (dans Firebase Authentication) et un document `progressions/<uid>` qui contient `etat` (la progression du site en JSON), `xp` et `maj`. L'élève peut tout supprimer depuis « Mon compte ». Le SDK Firebase n'est chargé que si l'élève ouvre « Mon compte » ou s'est déjà connecté.
 
 ## Visuels
 `visuels/<matiere>/` : pages des PDF en WebP 1600 px (qualité 0,82), miniatures 400 px dans `mini/` (qualité 0,78), et PDF d'origine.

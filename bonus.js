@@ -77,6 +77,23 @@ var Bonus = (function () {
     if (pos + 1 < liste.length) suivant(); else majTout();
   });
   ['play', 'pause', 'timeupdate', 'loadedmetadata'].forEach(function (ev) { audio.addEventListener(ev, majTout); });
+  // Reprise : on garde la liste en cours et l'endroit atteint, pour reprendre plus tard (même sur un autre appareil avec un compte).
+  var derniereReprise = 0;
+  function noterReprise(force) {
+    if (pos < 0 || !liste.length || (!force && Date.now() - derniereReprise < 5000)) return;
+    derniereReprise = Date.now();
+    var E = Jeu.etat(); E.reglages = E.reglages || {};
+    E.reglages.reprise = audio.ended && pos + 1 >= liste.length ? null : { liste: liste, pos: pos, t: Math.floor(audio.currentTime) };
+    Jeu.sauver();
+  }
+  audio.addEventListener('timeupdate', function () { noterReprise(false); });
+  audio.addEventListener('pause', function () { noterReprise(true); });
+  function reprendre() {
+    var r = (Jeu.etat().reglages || {}).reprise;
+    if (!r || !fiche(r.liste[r.pos])) return;
+    jouer(r.liste.filter(function (id) { return aAudio(id); }), Math.max(0, r.liste.filter(function (id) { return aAudio(id); }).indexOf(r.liste[r.pos])));
+    audio.addEventListener('loadedmetadata', function () { audio.currentTime = Math.min(r.t, Math.max(0, duree() - 2)); }, { once: true });
+  }
 
   function majTout() {
     var f = fiche(liste[pos]), joue = !audio.paused && !audio.ended;
@@ -194,6 +211,11 @@ var Bonus = (function () {
     }).catch(function () { btn.disabled = false; btn.textContent = 'Téléchargement impossible : réessayer'; });
   }
 
+  function blocReprise() {
+    var r = (Jeu.etat().reglages || {}).reprise, f = r && fiche(r.liste[r.pos]);
+    if (!f || (pos >= 0 && !audio.paused)) return '';
+    return '<p class="calc-boutons"><button type="button" class="installer-btn" data-reprendre>' + Icone('lecture') + ' Reprendre : ' + esc(f.titre) + ' (' + mmss(r.t) + ')</button></p>';
+  }
   function pageEcoute(app) {
     document.title = 'Écouter les fiches · Révisions BTS MCO';
     var total = 0;
@@ -211,8 +233,11 @@ var Bonus = (function () {
     app.innerHTML = fil('Écouter les fiches') +
       '<section class="express-tete"><div class="defi-eclair">' + Icone('casque') + '</div><h1>Écouter les fiches</h1>' +
       '<p>Chaque fiche lue par une voix naturelle, avec l’essentiel en premier. ' + Math.round(total / 60) + ' minutes au total : idéal dans le bus ou en marchant. La lecture continue si tu changes de page.</p>' + choixVoix() +
+      blocReprise() +
       ('caches' in window ? '<p class="calc-boutons"><button type="button" class="installer-btn secondaire" data-audio-horsligne></button></p>' : '') + '</section>' +
       '<div class="pistes">' + (html || '<p class="vide">Pas encore de fiche audio.</p>') + '</div>';
+    var br = app.querySelector('[data-reprendre]');
+    if (br) br.addEventListener('click', function () { reprendre(); br.remove(); });
     var bh = app.querySelector('[data-audio-horsligne]');
     if (bh) { etatHorsLigne(bh); bh.addEventListener('click', function () { telechargerAudio(bh); }); }
     // Écouteur posé sur la liste (recréée à chaque visite), pas sur #app qui reste en place : sinon il s'accumulerait.
@@ -424,23 +449,38 @@ var Bonus = (function () {
     var nouveau = app.querySelector('[data-nouveau]');
     if (nouveau) nouveau.addEventListener('click', function () {
       c.questions.forEach(function (q, i) { delete E.notes[cle(i)]; });
+      delete E.notes[cle('debut')];
       Jeu.sauver();
       app.querySelector('[data-go]').click();
     });
     app.querySelector('[data-go]').addEventListener('click', function () {
-      var debut = Date.now();
+      // Heure de début gardée avec la copie : recharger la page ne remet pas le chrono à zéro.
+      var n0 = E.notes = E.notes || {}, d0 = +n0[cle('debut')];
+      var debut = d0 && Date.now() - d0 < duree * 1000 ? d0 : Date.now();
+      n0[cle('debut')] = String(debut); Jeu.sauver();
       app.innerHTML = fil('Mode examen', ['Études de cas', '#/cas']) +
-        '<div class="cas-chrono"><span>' + Icone('chrono') + ' <b></b></span><button type="button" class="installer-btn" data-rendre>Rendre ma copie</button></div>' +
+        '<div class="cas-chrono"><span>' + Icone('chrono') + ' <b></b></span><span class="copie-total"></span><button type="button" class="installer-btn" data-rendre>Rendre ma copie</button></div>' +
         '<article class="fiche" style="--c:' + m.couleur + '"><span class="defi-tag">' + esc(m.nom) + ' · sujet d’examen</span><h1>' + esc(c.titre) + '</h1>' +
           '<div class="contenu">' + c.contexte + (c.annexes ? '<details class="annexes" open><summary>' + Icone('trombone') + ' Annexes</summary>' + c.annexes + '</details>' : '') + '</div></article>' +
         c.questions.map(function (q, i) {
           return '<section class="cas-q" data-i="' + i + '"><div class="cas-q-tete"><span class="cas-num">' + (i + 1) + '</span><b>' + esc(q.q) + '</b>' + (q.points ? '<span class="cas-pts">' + q.points + ' pts</span>' : '') + '</div>' +
-            '<textarea rows="5" placeholder="Ta réponse…">' + esc((E.notes || {})[cle(i)] || '') + '</textarea></section>';
+            '<textarea rows="5" class="copie-zone" placeholder="Ta réponse…">' + esc((E.notes || {})[cle(i)] || '') + '</textarea><span class="copie-mots"></span></section>';
         }).join('') +
         '<p class="calc-boutons"><button type="button" class="defi-go" data-rendre>Rendre ma copie</button></p>';
+      // Nombre de mots par réponse et zone qui s'agrandit avec le texte.
+      function mots(t) { return (t.trim().match(/[^s]+/g) || []).length; }
+      function majZone(z) {
+        z.style.height = 'auto'; z.style.height = Math.max(z.scrollHeight + 2, 120) + 'px';
+        var n = mots(z.value), tot = 0;
+        z.nextElementSibling.textContent = n + ' mot' + (n > 1 ? 's' : '');
+        Array.prototype.forEach.call(app.querySelectorAll('.cas-q textarea'), function (x) { tot += mots(x.value); });
+        var t = app.querySelector('.cas-chrono .copie-total'); if (t) t.textContent = tot + ' mots';
+      }
       Array.prototype.forEach.call(app.querySelectorAll('.cas-q textarea'), function (z, i) {
         var minut;
+        majZone(z);
         z.addEventListener('input', function () {
+          majZone(z);
           clearTimeout(minut);
           minut = setTimeout(function () { var n = E.notes = E.notes || {}; if (z.value.trim()) n[cle(i)] = z.value; else delete n[cle(i)]; Jeu.sauver(); }, 500);
         });
@@ -461,6 +501,7 @@ var Bonus = (function () {
         var reps = Array.prototype.map.call(app.querySelectorAll('.cas-q textarea'), function (z) { return z.value.trim(); });
         var n = E.notes = E.notes || {};
         reps.forEach(function (r, i) { if (r) n[cle(i)] = r; else delete n[cle(i)]; });
+        delete n[cle('debut')];
         var min = Math.round((Date.now() - debut) / 60000);
         Activites.stat('sujets');
         Jeu.compter('cas');
@@ -480,7 +521,7 @@ var Bonus = (function () {
         Composants.activer(app);
         activerBareme(app, total);
         app.querySelector('[data-noter]').addEventListener('click', function () {
-          var copie = c.questions.map(function (q, i) { return 'Question ' + (i + 1) + (q.points ? ' (' + q.points + ' points)' : '') + ' : ' + q.q + '\nMa réponse : ' + (reps[i] || '(pas de réponse)'); }).join('\n\n');
+          var copie = c.questions.map(function (q, i) { return 'Question ' + (i + 1) + (q.points ? ' (' + q.points + ' points)' : '') + ' : ' + q.q + (q.bareme && q.bareme.length ? '\nBarème : ' + q.bareme.map(function (b) { return b[0] + ' (' + b[1] + ' pt)'; }).join(' ; ') : '') + '\nMa réponse : ' + (reps[i] || '(pas de réponse)'); }).join('\n\n');
           var tmp = document.createElement('div');
           tmp.innerHTML = c.contexte + (c.annexes || '');
           ouvrirClaude('Je révise le BTS MCO (2e année). Voici ma copie d’un sujet d’étude de cas. Corrige-la comme un correcteur d’examen.\n\nContexte et annexes :\n',

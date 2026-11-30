@@ -26,9 +26,20 @@ if (r.erreurs.length) {
 }
 console.log('✓ Vérification : ' + r.R.fiches.length + ' fiches, ' + r.R.visuels.length + ' diapos, ' + r.alertes.length + ' alerte(s)');
 
+// Allègement simple du code (pas des données, qui contiennent du texte préformaté) :
+// retire l'indentation et les lignes qui ne sont qu'un commentaire.
+function alleger(s) {
+  return s.split('\n').map(function (l) { return l.replace(/^\s+/, ''); })
+    .filter(function (l) { return l && !/^\/\//.test(l); }).join('\n');
+}
+
 // 2. Paquet de données
 var paquet = '// Fichier généré par scripts/publier.js : ne pas modifier, modifier les fichiers d’origine (data/*.js et code).\n' +
-  LISTE.donnees.concat(LISTE.code).map(function (f) { return '\n// ===== ' + f + ' =====\n' + lire(f).replace(/\s*$/, '') + '\n;'; }).join('\n') + '\n';
+  LISTE.donnees.concat(LISTE.code).map(function (f) {
+    var s = lire(f).replace(/\s*$/, '');
+    if (LISTE.code.indexOf(f) >= 0) s = alleger(s);
+    return '\n// ===== ' + f + ' =====\n' + s + '\n;';
+  }).join('\n') + '\n';
 ecrire('tout.js', paquet);
 try { fs.unlinkSync(path.join(RACINE, 'data/tout.js')); } catch (e) {}
 console.log('✓ tout.js : ' + (LISTE.donnees.length + LISTE.code.length) + ' fichiers, ' + Math.round(paquet.length / 1024) + ' Ko');

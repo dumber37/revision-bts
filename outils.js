@@ -433,7 +433,10 @@ var Outils = (function () {
       '<p>Ta progression est gardée dans ce navigateur. Envoie-toi le lien (par message ou par mail) : l’ouvrir sur ton autre appareil y importe tout. Garde aussi ce message comme sauvegarde.</p>' +
       '<p class="transfert-der' + (jours === null || jours > 7 ? ' alerte' : '') + '">' + (jours === null ? Icone('alerte') + ' Aucune sauvegarde pour l’instant.' : jours === 0 ? '✓ Sauvegardée aujourd’hui.' : (jours > 7 ? Icone('alerte') + ' ' : '') + 'Dernière sauvegarde il y a ' + jours + ' jour' + (jours > 1 ? 's' : '') + '.') + '</p>' +
       '<p class="calc-boutons"><button type="button" class="installer-btn" data-lien>' + Icone('lien') + ' Envoyer par lien</button><button type="button" class="installer-btn secondaire" data-copier>' + Icone('pressePapier') + ' Copier mon code</button>' +
+      '<button type="button" class="installer-btn secondaire" data-qr>▦ QR code</button>' +
       '<button type="button" class="installer-btn secondaire" data-fichier>' + Icone('disquette') + ' Télécharger un fichier</button></p>' +
+      '<div class="transfert-qr" hidden></div>' +
+      (window.Compte && Compte.actif() ? '<p class="astuce">Plus simple : <a href="#/compte">crée un compte</a>, ta progression se synchronise toute seule sur tous tes appareils.</p>' : '') +
       '<details class="correction"><summary>Importer une progression</summary>' +
         '<textarea id="codeImport" rows="3" aria-label="Code de progression à importer" placeholder="Colle ici ton code (il commence par RBTS1.)"></textarea>' +
         '<p class="calc-boutons"><button type="button" class="installer-btn" data-importer>Importer le code</button>' +
@@ -452,6 +455,24 @@ var Outils = (function () {
       if (navigator.share) navigator.share({ title: 'Ma progression', text: txt, url: url }).then(function () { fait('✓ Lien envoyé'); }, function (err) { if (!err || err.name !== 'AbortError') montrer(); });
       else if (navigator.clipboard) navigator.clipboard.writeText(txt + '\n' + url).then(function () { fait('✓ Lien copié : colle-le dans un message'); }, montrer);
       else montrer();
+    });
+    // QR code : à scanner avec l'autre appareil (bibliothèque chargée seulement au clic).
+    cible.querySelector('[data-qr]').addEventListener('click', function () {
+      var zone = cible.querySelector('.transfert-qr');
+      zone.hidden = false; zone.textContent = 'Préparation du QR code…';
+      var lib = window.qrcode ? Promise.resolve() : new Promise(function (ok, ko) {
+        var s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+        s.onload = ok; s.onerror = ko; document.head.appendChild(s);
+      });
+      Promise.all([lib, lienPret ? lienPret : lienProgression()]).then(function (r) {
+        var url = r[1];
+        if (url.length > 2900) { zone.innerHTML = '<p class="transfert-msg">Ta progression est trop grosse pour un QR code : utilise « Envoyer par lien »' + (Compte.actif() ? ' ou <a href="#/compte">un compte</a>' : '') + '.</p>'; return; }
+        var q = qrcode(0, 'L'); q.addData(url); q.make();
+        zone.innerHTML = '<div class="qr-img" role="img" aria-label="QR code de ta progression">' + q.createSvgTag({ cellSize: 4, margin: 4, scalable: true }) + '</div>' +
+          '<p>Scanne-le avec l’appareil photo de ton autre téléphone ou tablette, puis ouvre le lien.</p>';
+        marquerSauvegarde();
+      }).catch(function () { zone.innerHTML = '<p class="transfert-msg">QR code impossible hors connexion : utilise « Envoyer par lien ».</p>'; });
     });
     cible.querySelector('[data-copier]').addEventListener('click', function (e) {
       var code = exporter(), b = e.target;
@@ -538,6 +559,7 @@ var Outils = (function () {
         '<p class="calc-boutons"><button type="button" class="defi-go secondaire" data-hasard>' + Icone('des') + ' Situation au hasard</button><button type="button" class="defi-go" data-lancer>Lancer l’oral avec Claude ↗</button></p>' +
         '<p class="astuce">Claude s’ouvre dans un nouvel onglet. Il faut être connecté à ton compte. Si la consigne n’est pas envoyée toute seule, appuie sur Entrée.</p>' +
       '</section>' +
+      '<a class="lien-profil ob-lien" href="#/oral-anglais"><span class="ico">' + Icone('micro') + '</span><span><b>Oral d’anglais (E2)</b><span>Le site pose la question en anglais, tu réponds au micro</span></span></a>' +
       '<a class="lien-profil ob-lien" href="#/oral/blanc"><span class="ico">' + Icone('chrono') + '</span><span><b>Oral blanc E6 chronométré</b><span>Sans Claude : questions du jury au hasard, chrono, enregistrement facultatif</span></span></a>' +
       '<h2 class="titre-section">Ton mémo pendant l’oral</h2><div class="oral-memo"></div>';
     var ep = app.querySelector('#oEp'), sc = app.querySelector('#oSc'), niv = app.querySelector('#oNiv');

@@ -65,7 +65,7 @@
       return '<a class="' + (cls || 'lien-profil') + '" href="' + href + '"><span class="ico">' + Icone(ico) + '</span><span><b>' + titre + '</b><span>' + txt + '</span></span></a>';
     }
     // Accueil simplifié : chercher, ouvrir une matière, puis la journée, puis les outils rangés en trois groupes.
-    app.innerHTML =
+    app.innerHTML = '<h1 class="invisible">Révisions BTS MCO : accueil</h1>' +
       '<div class="recherche"><input id="q" type="search" placeholder="Chercher une notion, un cas, une formule" aria-label="Chercher dans les fiches, les cas et les formules" autocomplete="off"></div>' +
       '<div id="resultats"></div>' +
       '<h2 class="titre-section">Mes matières</h2>' +
@@ -77,7 +77,7 @@
         lien('#/pret', 'cible', 'Suis-je prêt ?', 'Épreuve par épreuve : jours restants, points faibles') +
         lien('#/planning', 'calendrier', 'Mon planning', 'Dates d’examen et programme du jour') +
         lien('#/cas', 'dossier', 'Sujets et études de cas', 'Sujets corrigés avec barème, annales') +
-        lien('#/oral', 'micro', 'Simulateur d’oral', 'E5 et E6 avec Claude, ou oral blanc chronométré') +
+        lien('#/oral', 'micro', 'Simulateur d’oral', 'E5, E6 avec Claude, oral blanc, oral d’anglais') +
         lien('#/methodo', 'boussole', 'Méthodologie', 'Écrits, oraux, calculs, pièges, jour J') +
       '</div>' +
       '<h2 class="titre-section">Réviser autrement</h2>' +
@@ -94,6 +94,7 @@
         lien('#/defi', 'eclair', 'Défi éclair', '10 questions chrono, à envoyer à un ami', 'lien-defi') +
         lien('#/duel', 'epees', 'Duel', 'À deux sur le même téléphone') +
         lien('#/profil', 'medaille', 'Mon profil', 'Niveau, badges et records') +
+        lien('#/compte', 'cadenas', 'Mon compte', 'Retrouver ma progression sur tous mes appareils') +
       '</div>' +
       '<p class="astuce">Cartes mémo, ordre, textes à trous, memory, chasse à l’erreur, boss et examen blanc : onglet <b>S’entraîner</b> de chaque matière.</p>' +
       '<div id="installer"></div>';

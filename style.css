@@ -1356,3 +1356,31 @@ body.avec-lecteur .toasts { bottom: 86px; }
   body.avec-barre-nav .bareme-total { bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
 @media print { .barre-nav { display: none !important; } }
+
+/* Mon compte */
+.compte .compte-corps { text-align: left; max-width: 560px; margin: 0 auto; }
+.compte-qui { display: flex; align-items: center; gap: 8px; }
+.compte-qui svg { width: 20px; height: 20px; }
+.compte-email { display: grid; gap: 6px; margin: 12px 0; }
+.compte-email span { display: flex; gap: 8px; flex-wrap: wrap; }
+.compte-email input { flex: 1 1 200px; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--bord); background: var(--surface); color: var(--texte); font: inherit; }
+.copie-zone { resize: vertical; min-height: 120px; }
+.copie-mots { display: block; text-align: right; font-size: .78rem; color: var(--doux); margin-top: 4px; }
+.cas-chrono .copie-total { font-size: .85rem; color: var(--doux); }
+
+/* Oral d'anglais */
+.oral-en-n { color: var(--doux, #666); font-size: .9em; margin: 0 0 .4em; }
+.oral-en-q { font-size: 1.15em; font-weight: 600; line-height: 1.45; }
+.oral-en-rep { width: 100%; box-sizing: border-box; font: inherit; padding: .7em; border-radius: 10px; border: 1px solid rgba(127,127,127,.35); background: transparent; color: inherit; margin: .6em 0; }
+.oral-en .enregistre { background: #c62828; }
+.oral-en-score b { font-size: 1.4em; }
+.oral-en-exp { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4em; }
+.oral-en-exp li { padding: .25em .6em; border-radius: 999px; font-size: .9em; }
+.oral-en-exp .ok { background: rgba(46,125,50,.15); color: #2e7d32; }
+.oral-en-exp .manque { background: rgba(198,40,40,.12); color: #c62828; }
+.transfert-qr { text-align: center; margin: .8em 0; }
+.qr-img { display: inline-block; background: #fff; padding: 8px; border-radius: 12px; width: min(280px, 80vw); }
+.qr-img svg { width: 100%; height: auto; display: block; }
+
+/* Lisible seulement par les lecteurs d’écran */
+.invisible { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
