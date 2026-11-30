@@ -21,7 +21,8 @@ var Carnet = (function () {
     { id: 'e5', nom: 'E5 · Gestion opérationnelle (écrit)', matieres: ['gestion'] },
     { id: 'e6', nom: 'E6 · Management (écrit)', matieres: ['management'] },
     { id: 'e2', nom: 'E2 · Anglais', matieres: ['anglais'] },
-    { id: 'e3', nom: 'E3 · CEJM (écrit)', matieres: ['cejm'] }
+    { id: 'e3', nom: 'E3 · CEJM (écrit)', matieres: ['cejm'] },
+    { id: 'e1', nom: 'E1 · Culture générale (écrit)', matieres: ['cultureg'] }
   ];
   function dates() { var r = E().reglages || {}; return r.examens || {}; }
   function prochaine() {

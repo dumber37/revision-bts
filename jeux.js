@@ -135,7 +135,8 @@ var Jeux = (function () {
     management: ['management', 'Le DRH exigeant'],
     gestion: ['gestion', 'Le contrôleur de gestion'],
     anglais: ['anglais', 'The British buyer'],
-    cejm: ['cejm', 'L’économiste sceptique']
+    cejm: ['cejm', 'L’économiste sceptique'],
+    cultureg: ['cultureg', 'Le roi du canular']
   };
   function bossDe(m) { var b = BOSS[m.id] || ['couronne', 'Le boss']; return [Icone(b[0]), b[1]]; }
 

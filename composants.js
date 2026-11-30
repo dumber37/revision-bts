@@ -771,6 +771,8 @@ var Composants = (function () {
       '<path class="sc-courbe" pathLength="1" d="M66 62 L80 50 L92 56 L110 26"/><circle class="sc-fin" cx="110" cy="26" r="4"/>',
     anglais: '<rect class="sc-bulle" x="6" y="8" width="70" height="30" rx="10"/><text class="sc-mot haut m1" x="41" y="28" text-anchor="middle">Hello</text><text class="sc-mot haut m2" x="41" y="28" text-anchor="middle">Bonjour</text>' +
       '<rect class="sc-bulle2" x="44" y="44" width="70" height="28" rx="10"/><text class="sc-mot bas m1" x="79" y="63" text-anchor="middle">Deal?</text><text class="sc-mot bas m2" x="79" y="63" text-anchor="middle">Marché ?</text>',
+    cultureg: '<rect class="sc-bulle" x="6" y="8" width="70" height="30" rx="10"/><text class="sc-mot haut m1" x="41" y="28" text-anchor="middle">VRAI</text><text class="sc-mot haut m2" x="41" y="28" text-anchor="middle">FAUX ?</text>' +
+      '<rect class="sc-bulle2" x="44" y="44" width="70" height="28" rx="10"/><text class="sc-mot bas m1" x="79" y="63" text-anchor="middle">Truman</text><text class="sc-mot bas m2" x="79" y="63" text-anchor="middle">Show</text>',
     cejm: '<path class="sc-courbe" pathLength="1" d="M48 26 L16 14 M72 26 L104 14 M48 52 L16 66 M72 52 L104 66"/>' +
       '<rect class="sc-bulle2" x="46" y="8" width="28" height="62" rx="6"/><rect class="sc-bulle" x="50" y="15" width="20" height="44" rx="2"/>' +
       '<circle class="sc-tete sc-pop" cx="14" cy="13" r="6"/><circle class="sc-etoile sc-pop" cx="106" cy="13" r="6"/><circle class="sc-etoile sc-pop" cx="14" cy="67" r="6"/><circle class="sc-tete sc-pop" cx="106" cy="67" r="6"/>'
