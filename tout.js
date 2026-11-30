@@ -1,4 +1,4 @@
-// Fichier généré par scripts/publier.js : ne pas modifier, modifier les fichiers data/*.js d’origine.
+// Fichier généré par scripts/publier.js : ne pas modifier, modifier les fichiers d’origine (data/*.js et code).
 
 // ===== data/matieres.js =====
 // Registre des matières, fiches et visuels.
@@ -6795,4 +6795,5226 @@ R.annales = [
 // Une fiche absente de cette liste n'a pas de lecteur audio.
 R.audio = {"vente-conseil": 126, "repo": 56, "reclamations": 154, "numerique": 64, "experience-achat": 54, "formation": 203, "evaluer-motivation": 64, "facteurs-motivation": 119, "stimuler-animer": 146, "remuneration": 263, "fixation-prix": 223, "fournisseurs": 247, "boite-outils": 348, "approvisionnements": 590, "gestion-stocks": 492, "adoc-offre": 188, "adoc-organiser": 195, "adoc-performances": 173, "adoc-communication": 151, "adoc-evaluer": 145, "eco-numerique": 263, "echanges-numeriques": 273, "plateformes": 211, "a1-agents-marches": 338, "a1-croissance": 143, "a1-contrat": 300, "a1-responsabilite": 198, "a1-propriete": 208, "a1-statuts": 219, "a1-methode": 252, "a1-entreprise": 202, "a1-organisation": 312, "a1-rse": 156, "a1-decisions": 239, "phygital": 305, "m1-recrutement": 379, "m1-conflits": 365, "m1-crise": 340, "m1-performance": 330, "d1-veille": 224, "d1-pestel": 218, "d1-concurrence": 244, "d1-epreuve": 212, "o1-marche": 305, "o1-gamme": 157, "o1-emerch": 150, "o2-espace": 249, "o2-ethic": 260, "g1-cycles": 226, "g1-bilan": 332, "g1-marge": 193, "cg-concepts": 177, "cg-truman": 160, "cg-information": 141, "cg-methode": 201, "cg1-art": 111};
 R.audioVoix = { siwis: R.audio, tom: {"vente-conseil": 136, "repo": 62, "reclamations": 163, "numerique": 73, "experience-achat": 57, "formation": 219, "evaluer-motivation": 68, "facteurs-motivation": 129, "stimuler-animer": 158, "remuneration": 285, "fixation-prix": 238, "fournisseurs": 273, "boite-outils": 355, "approvisionnements": 626, "gestion-stocks": 509, "adoc-offre": 191, "adoc-organiser": 204, "adoc-performances": 183, "adoc-communication": 159, "adoc-evaluer": 156, "eco-numerique": 274, "echanges-numeriques": 290, "plateformes": 219, "a1-agents-marches": 353, "a1-croissance": 153, "a1-contrat": 317, "a1-responsabilite": 207, "a1-propriete": 225, "a1-statuts": 233, "a1-methode": 266, "a1-entreprise": 215, "a1-organisation": 320, "a1-rse": 169, "a1-decisions": 246, "phygital": 328, "m1-recrutement": 399, "m1-conflits": 378, "m1-crise": 359, "m1-performance": 348, "d1-veille": 240, "d1-pestel": 239, "d1-concurrence": 255, "d1-epreuve": 224, "o1-marche": 319, "o1-gamme": 161, "o1-emerch": 162, "o2-espace": 257, "o2-ethic": 278, "g1-cycles": 238, "g1-bilan": 361, "g1-marge": 201, "cg-concepts": 189, "cg-truman": 162, "cg-information": 149, "cg-methode": 217, "cg1-art": 116} };
+;
+
+// ===== icones.js =====
+// Icônes au trait de l'interface (même dessin que les icônes des matières : 24 × 24, trait arrondi).
+// Formes reprises de Lucide (licence ISC). Icone('flamme') renvoie un <svg> à placer dans du HTML ;
+// il prend la couleur du texte autour (currentColor) et la taille de la police (1em).
+var Icone = (function () {
+  'use strict';
+
+  var P = {
+    flamme: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+    maison: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/>',
+    cible: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    eclair: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+    trophee: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/>',
+    livre: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    monument: '<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/><path d="M12 2 20 7H4z"/>',
+    calculatrice: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>',
+    calendrier: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    calendrierOk: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+    montagne: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+    doubleCoche: '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
+    sansFaute: '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76z"/><path d="m9 12 2 2 4-4"/>',
+    mallette: '<rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    repeter: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+    rondOk: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+    medaille: '<path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2M13 12l5.88-9.8M8 7h8"/><circle cx="12" cy="17" r="5"/>',
+    rosette: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+    ancre: '<path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/>',
+    cadenas: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    ampoule: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
+    envoyer: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+    palette: '<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/>',
+    couronne: '<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>',
+    egalite: '<path d="M5 9h14M5 15h14"/>',
+    loupe: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    memory: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+    cartes: '<rect width="13" height="17" x="8" y="2" rx="2"/><path d="M5 6.5V20a2 2 0 0 0 2 2h9"/>',
+    liste: '<path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
+    crayon: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/>',
+    copie: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/>',
+    rondCroix: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
+    chrono: '<path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
+    imprimante: '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect width="12" height="8" x="6" y="14" rx="1"/>',
+    des: '<rect width="12" height="12" x="2" y="10" rx="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01M10 14h.01M15 6h.01M18 9h.01"/>',
+    telephone: '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
+    alerte: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+    lien: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    pressePapier: '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+    disquette: '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
+    dossierOuvert: '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+    dossier: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/>',
+    micro: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>',
+    bibliotheque: '<path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/>',
+    etoile: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+    carnet: '<path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M16 2v20"/>',
+    casque: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+    boussole: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
+    epees: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/>',
+    agrandir: '<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>',
+    rythme: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    drapeau: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+    plume: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    trombone: '<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+    lecture: '<path d="M6 3l14 9-14 9z"/>',
+    pause: '<rect width="4" height="16" x="14" y="4" rx="1"/><rect width="4" height="16" x="6" y="4" rx="1"/>',
+    sonOui: '<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6M19.36 18.36a9 9 0 0 0 0-12.72"/>',
+    sonNon: '<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="m22 9-6 6M16 9l6 6"/>',
+    contraste: '<circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12z"/>',
+    tendance: '<path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/>',
+
+    // Matières (servent aussi de portrait aux boss)
+    // Relation client : deux bulles de dialogue
+    drcv: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h8A2.5 2.5 0 0 1 17 6.5v4a2.5 2.5 0 0 1-2.5 2.5H10l-3.5 3v-3h0A2.5 2.5 0 0 1 4 10.5z"/><path d="M19.5 9.5A2 2 0 0 1 21 11.4v3.6a2 2 0 0 1-2 2h-.5v2.5L15.5 17H13a2 2 0 0 1-1.7-1"/><path d="M8 8.5h5M8 11h3"/>',
+    // Offre commerciale : vitrine avec store
+    adoc: '<path d="M3.5 9 5 4.5h14L20.5 9"/><path d="M3.5 9a2.1 2.1 0 0 0 4.25 0 2.1 2.1 0 0 0 4.25 0 2.1 2.1 0 0 0 4.25 0 2.1 2.1 0 0 0 4.25 0"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/>',
+    // Management : une équipe
+    management: '<circle cx="12" cy="7.5" r="2.8"/><path d="M6.5 19.5v-1.2A4.3 4.3 0 0 1 10.8 14h2.4a4.3 4.3 0 0 1 4.3 4.3v1.2"/><circle cx="5" cy="9.5" r="2"/><path d="M2 18v-.8A3 3 0 0 1 5 14.2h.8"/><circle cx="19" cy="9.5" r="2"/><path d="M22 18v-.8a3 3 0 0 0-3-3h-.8"/>',
+    // Gestion : graphique en barres avec tendance
+    gestion: '<path d="M4 4v16h16"/><path d="M8 16v-4M12 16V9M16 16v-6"/><path d="m7 9.5 4-3.5 3 2 5-4.5"/><path d="M16.5 3.5H19V6"/>',
+    // Anglais : un globe
+    anglais: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5s1.2-6.1 3.8-8.5z"/><path d="M5.2 7.5h13.6M5.2 16.5h13.6"/>',
+    // CEJM : une balance (économie, droit, management)
+    // Culture G : un livre ouvert
+    cultureg: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/>',
+    cejm: '<path d="M12 4v16M8 20h8"/><path d="M5 7h14"/><path d="M5 7 2.5 13a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/><circle cx="12" cy="4" r="1"/>'
+  };
+
+  function Icone(nom, cls) {
+    return P[nom] ? '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + P[nom] + '</svg>' : '';
+  }
+  return Icone;
+})();
+;
+
+// ===== jeu.js =====
+// Côté ludique et mémorisation : XP, grades, flamme, étoiles, badges, missions du jour,
+// révision des erreurs (répétition espacée) et Défi éclair.
+// La progression reste dans le navigateur (localStorage) : rien n'est envoyé ailleurs.
+var Jeu = (function () {
+  'use strict';
+
+  var CLE = 'revision-bts-jeu';
+  var NIVEAUX = [
+    [0, 'Stagiaire'], [100, 'Vendeur'], [300, 'Vendeur confirmé'], [600, 'Conseiller expert'],
+    [1000, 'Chef de rayon'], [1600, 'Manager'], [2500, 'Directeur de magasin'], [4000, 'Légende de Sport’Tours']
+  ];
+
+  function vierge() {
+    return { xp: 0, jours: { dernier: '', serie: 0, max: 0 }, lues: {}, best: {}, badges: {}, corr: {},
+             srs: {}, cartes: {}, jour: { date: '', c: {}, missions: [], faites: {} }, duelNoms: null, reglages: {}, parFiche: {}, notes: {}, favoris: {}, semaine: { id: '', c: {}, jours: {}, fait: false },
+             stats: { bonnes: 0, reponses: 0, qcm: 0, defis: 0, record: 0, comboMax: 0, missions: 0 } };
+  }
+  var E = vierge();
+  try {
+    var brut = JSON.parse(localStorage.getItem(CLE));
+    if (brut && typeof brut === 'object') {
+      for (var k in E) if (brut[k] !== undefined) E[k] = brut[k];
+      var v = vierge();
+      for (var s in v.stats) if (E.stats[s] === undefined) E.stats[s] = 0;
+      for (var j in v.jour) if (E.jour[j] === undefined) E.jour[j] = v.jour[j];
+    }
+  } catch (e) {}
+  function sauver() { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) {} }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function jour(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  // Par le calendrier (et non en ajoutant 24 h) : juste même les nuits de changement d'heure.
+  function dansJours(n) { var d = new Date(); return jour(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12)); }
+  function melanger(t) {
+    t = t.slice();
+    for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; }
+    return t;
+  }
+
+  // ---------- Banque de questions ----------
+  // Chaque question reçoit un identifiant stable (fiche + empreinte de l'énoncé), pour la révision des erreurs.
+
+  function empreinte(s) {
+    var h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  var cacheQ = null;
+  function questions() {
+    if (cacheQ) return cacheQ;
+    cacheQ = [];
+    R.fiches.forEach(function (f) {
+      ((R.qcm && R.qcm[f.id]) || []).forEach(function (q) {
+        cacheQ.push({ id: f.id + '#' + empreinte(q[0]), q: q, f: f });
+      });
+    });
+    return cacheQ;
+  }
+  function questionsDe(ficheId) { return questions().filter(function (x) { return x.f.id === ficheId; }); }
+  function questionsMatiere(mid) { return questions().filter(function (x) { return x.f.matiere === mid; }); }
+  var indexQ = null;
+  function parId(id) {
+    if (!indexQ) { indexQ = {}; questions().forEach(function (x) { indexQ[x.id] = x; }); }
+    return indexQ[id];
+  }
+
+  // ---------- Niveau et flamme ----------
+
+  function niveau(xp) {
+    var i = 0;
+    while (i + 1 < NIVEAUX.length && xp >= NIVEAUX[i + 1][0]) i++;
+    var bas = NIVEAUX[i][0], haut = NIVEAUX[i + 1] ? NIVEAUX[i + 1][0] : null;
+    return { n: i + 1, nom: NIVEAUX[i][1], bas: bas, haut: haut,
+             pct: haut ? Math.round((xp - bas) / (haut - bas) * 100) : 100 };
+  }
+
+  function marquerJour() {
+    var auj = jour(), hier = dansJours(-1);
+    if (E.jours.dernier === auj) return;
+    E.jours.serie = E.jours.dernier === hier ? E.jours.serie + 1 : 1;
+    E.jours.max = Math.max(E.jours.max, E.jours.serie);
+    E.jours.dernier = auj;
+  }
+  // La flamme s'éteint si on a sauté un jour.
+  function serieActuelle() {
+    return (E.jours.dernier === jour() || E.jours.dernier === dansJours(-1)) ? E.jours.serie : 0;
+  }
+
+  var ecouteurs = [];
+  function surChangement(fn) { ecouteurs.push(fn); }
+  function prevenir() { ecouteurs.forEach(function (fn) { try { fn(); } catch (e) {} }); }
+
+  function gagner(xp, raison, discret) {
+    if (!xp) return;
+    var avant = niveau(E.xp).n;
+    E.xp += xp;
+    marquerJour();
+    verifierBadges();
+    sauver();
+    majChip();
+    if (!discret) toast('+' + xp + ' XP' + (raison ? ' · ' + raison : ''));
+    var apres = niveau(E.xp);
+    if (apres.n > avant) {
+      toast('Niveau ' + apres.n + ' : ' + apres.nom, 'grand');
+      confettis();
+      son('niveau');
+    }
+    prevenir();
+  }
+
+  function majChip() {
+    var c = document.getElementById('niveau');
+    if (!c) return;
+    var nv = niveau(E.xp), f = serieActuelle();
+    c.innerHTML = '<span class="chip-nv">Niv. ' + nv.n + '</span><span class="chip-barre"><i style="width:' + nv.pct + '%"></i></span>' +
+      (f ? '<span class="chip-flamme" title="Jours de révision d’affilée">' + Icone('flamme') + ' ' + f + '</span>' : '');
+    c.title = nv.nom + ' · ' + E.xp + ' XP';
+  }
+
+  // ---------- Notifications, confettis, sons ----------
+
+  var pile;
+  function toast(txt, type) {
+    if (!pile) { pile = document.createElement('div'); pile.className = 'toasts'; pile.setAttribute('aria-live', 'polite'); document.body.appendChild(pile); }
+    var t = document.createElement('div');
+    t.className = 'toast' + (type ? ' ' + type : '');
+    t.textContent = txt;
+    pile.appendChild(t);
+    setTimeout(function () { t.classList.add('sort'); }, type === 'grand' ? 2600 : 1600);
+    setTimeout(function () { t.remove(); }, type === 'grand' ? 3000 : 2000);
+  }
+
+  function confettis() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = document.createElement('div');
+    box.className = 'confettis';
+    var couleurs = ['#e8a33d', '#b85c1e', '#1d6b6b', '#2f5fb3', '#6b4fa0', '#f5f2ec'];
+    for (var i = 0; i < 60; i++) {
+      var s = document.createElement('i');
+      s.style.left = Math.random() * 100 + '%';
+      s.style.background = couleurs[i % couleurs.length];
+      s.style.animationDelay = (Math.random() * 0.4) + 's';
+      s.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
+      s.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+      box.appendChild(s);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 3200);
+  }
+
+  // Remplacé par de vrais sons dans un lot suivant ; pour l'instant, rien.
+  function son() {}
+
+  // ---------- Badges ----------
+
+  var BADGES = [
+    ['premier-qcm', Icone('cible'), 'Premier pas', 'Terminer un premier QCM'],
+    ['sans-faute', Icone('sansFaute'), 'Sans-faute', 'Faire un QCM parfait'],
+    ['serie-5', Icone('flamme'), 'En feu', '5 bonnes réponses d’affilée'],
+    ['serie-10', Icone('tendance'), 'Inarrêtable', '10 bonnes réponses d’affilée'],
+    ['lecteur-5', Icone('livre'), 'Rat de bibliothèque', 'Lire 5 fiches jusqu’au bout'],
+    ['toutes-fiches', Icone('monument'), 'Tout vu', 'Lire toutes les fiches du site'],
+    ['calculs', Icone('calculatrice'), 'As du calcul', 'Ouvrir les 9 corrections de la page Formules'],
+    ['eclair', Icone('eclair'), 'Éclair', 'Terminer un Défi éclair'],
+    ['eclair-8', Icone('trophee'), 'Champion éclair', 'Au moins 8/10 au Défi éclair'],
+    ['flamme-3', Icone('calendrierOk'), 'Régulier', 'Réviser 3 jours d’affilée'],
+    ['flamme-7', Icone('montagne'), 'Assidu', 'Réviser 7 jours d’affilée'],
+    ['cent', Icone('doubleCoche'), 'Centurion', '100 bonnes réponses au total'],
+    ['manager', Icone('mallette'), 'Promu manager', 'Atteindre le niveau Manager'],
+    ['revision', Icone('repeter'), 'Mémoire d’éléphant', 'Terminer une révision des erreurs'],
+    ['journee', Icone('rondOk'), 'Journée parfaite', 'Réussir les 3 missions d’une journée'],
+    ['missions-10', Icone('etoile'), 'Employé du mois', 'Réussir 10 missions au total'],
+    ['ancre', Icone('ancre'), 'Bien ancré', '20 questions rangées dans la boîte « sue »'],
+    ['defi-ami', Icone('rosette'), 'Défi relevé', 'Battre le score d’un ami au Défi éclair']
+  ];
+  var conditionsExtra = []; // ajoutées par les autres modules (activités)
+  function conditions() {
+    var c = {
+      'premier-qcm': E.stats.qcm >= 1,
+      'serie-5': E.stats.comboMax >= 5,
+      'serie-10': E.stats.comboMax >= 10,
+      'lecteur-5': Object.keys(E.lues).length >= 5,
+      'toutes-fiches': R.fiches.length > 0 && R.fiches.every(function (f) { return E.lues[f.id]; }),
+      // Seules les 9 corrections de la page Formules comptent (pas les révisions express ni les études de cas).
+      'calculs': Object.keys(E.corr).filter(function (k) { return /^\d+$/.test(k); }).length >= 9,
+      'eclair': E.stats.defis >= 1,
+      'flamme-3': E.jours.max >= 3,
+      'flamme-7': E.jours.max >= 7,
+      'cent': E.stats.bonnes >= 100,
+      'manager': E.xp >= 1600,
+      'missions-10': E.stats.missions >= 10,
+      'ancre': Object.keys(E.srs).filter(function (k) { return E.srs[k][0] >= 3; }).length >= 20
+    };
+    conditionsExtra.forEach(function (fn) { var x = fn(E); for (var id in x) c[id] = x[id]; });
+    return c;
+  }
+  function ajouterBadges(liste, fn) {
+    liste.forEach(function (b) { BADGES.push(b); });
+    if (fn) conditionsExtra.push(fn);
+  }
+  function debloquer(id) {
+    if (E.badges[id]) return;
+    E.badges[id] = jour();
+    var b = BADGES.filter(function (x) { return x[0] === id; })[0];
+    if (b) setTimeout(function () { toast('Badge débloqué : ' + b[2], 'grand'); son('badge'); }, 400);
+  }
+  function verifierBadges() {
+    var c = conditions();
+    for (var id in c) if (c[id]) debloquer(id);
+  }
+
+  // ---------- Révision des erreurs (répétition espacée, méthode des boîtes) ----------
+  // E.srs[id] = [boîte, prochaine date]. Boîte 0 : à revoir aujourd'hui. Chaque bonne réponse fait monter
+  // la question d'une boîte et l'espace davantage ; une erreur la renvoie en boîte 0.
+
+  var ECARTS = [0, 1, 3, 7, 14, 30];
+  function planifier(id, juste) {
+    if (!id) return;
+    var b = E.srs[id];
+    var boite = juste ? (b ? Math.min(b[0] + 1, 5) : 2) : 0;
+    E.srs[id] = [boite, dansJours(ECARTS[boite])];
+  }
+  function aRevoir() {
+    var auj = jour();
+    return questions().filter(function (x) { var s = E.srs[x.id]; return s && s[1] <= auj; })
+      .sort(function (a, b) { return E.srs[a.id][0] - E.srs[b.id][0]; });
+  }
+  function boites() {
+    var t = [0, 0, 0, 0, 0, 0];
+    questions().forEach(function (x) { var s = E.srs[x.id]; if (s) t[s[0]]++; });
+    return t;
+  }
+
+  // ---------- Missions du jour ----------
+
+  function MISSIONS() {
+    var m = [
+      { id: 'qcm', txt: 'Terminer 2 QCM', cle: 'qcm', obj: 2, lien: '#/' },
+      { id: 'bonnes', txt: 'Donner 15 bonnes réponses', cle: 'bonnes', obj: 15, lien: '#/defi' },
+      { id: 'defi', txt: 'Jouer un Défi éclair', cle: 'defi', obj: 1, lien: '#/defi' },
+      { id: 'parfait', txt: 'Réussir un QCM sans faute', cle: 'parfait', obj: 1, lien: '#/' },
+      { id: 'calcul', txt: 'Faire un calcul de la page Formules', cle: 'calcul', obj: 1, lien: '#/formules' },
+      { id: 'revoir', txt: 'Faire ta révision des erreurs', cle: 'revoir', obj: 1, lien: '#/revoir', si: function () { return aRevoir().length > 0; } },
+      { id: 'fiche', txt: 'Lire une nouvelle fiche jusqu’au bout', cle: 'fiche', obj: 1, lien: '#/',
+        si: function () { return R.fiches.some(function (f) { return !E.lues[f.id]; }); } }
+    ];
+    R.matieres.forEach(function (mt) {
+      if (questionsMatiere(mt.id).length) m.push({ id: 'm-' + mt.id, txt: '5 bonnes réponses en ' + mt.nom, cle: 'm:' + mt.id, obj: 5, lien: '#/' + mt.id });
+    });
+    missionsExtra.forEach(function (x) { m.push(x); });
+    return m;
+  }
+  var missionsExtra = [];
+  function ajouterMissions(liste) { liste.forEach(function (x) { missionsExtra.push(x); }); }
+
+  // Tirage stable pour la journée : les 3 missions ne changent pas si on recharge la page.
+  function graine(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function nouvelleJournee() {
+    var auj = jour();
+    if (E.jour.date === auj && E.jour.missions.length) return;
+    var pool = MISSIONS().filter(function (x) { return !x.si || x.si(); });
+    var g = graine(auj);
+    pool.sort(function (a, b) { return (graine(a.id + g) % 1000) - (graine(b.id + g) % 1000); });
+    E.jour = { date: auj, c: {}, missions: pool.slice(0, 3).map(function (x) { return x.id; }), faites: {} };
+    sauver();
+  }
+  function missionsDuJour() {
+    nouvelleJournee();
+    var defs = MISSIONS();
+    return E.jour.missions.map(function (id) {
+      var d = defs.filter(function (x) { return x.id === id; })[0];
+      if (!d) return null;
+      return { id: id, txt: d.txt, obj: d.obj, lien: d.lien, n: Math.min(E.jour.c[d.cle] || 0, d.obj), faite: !!E.jour.faites[id] };
+    }).filter(Boolean);
+  }
+  // Identifiant de semaine ISO, ex. « 2026-S41 ».
+  function semaineId(d) {
+    d = d ? new Date(d) : new Date();
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), j = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - j);
+    var an = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return t.getUTCFullYear() + '-S' + ('0' + Math.ceil(((t - an) / 864e5 + 1) / 7)).slice(-2);
+  }
+  function compter(cle, n) {
+    nouvelleJournee();
+    E.jour.c[cle] = (E.jour.c[cle] || 0) + (n || 1);
+    // Même compteur à l'échelle de la semaine (défi de la semaine).
+    var sid = semaineId();
+    if (!E.semaine || E.semaine.id !== sid) E.semaine = { id: sid, c: {}, jours: {}, fait: false };
+    E.semaine.c[cle] = (E.semaine.c[cle] || 0) + (n || 1);
+    E.semaine.jours[jour()] = true;
+    var defs = MISSIONS(), toutes = true, nouvelle = 0;
+    E.jour.missions.forEach(function (id) {
+      var d = defs.filter(function (x) { return x.id === id; })[0];
+      if (!d) return;
+      if (!E.jour.faites[id] && (E.jour.c[d.cle] || 0) >= d.obj) {
+        E.jour.faites[id] = true; nouvelle++;
+        E.stats.missions++;
+        setTimeout(function () { toast('Mission accomplie : ' + d.txt, 'grand'); }, 300);
+      }
+      if (!E.jour.faites[id]) toutes = false;
+    });
+    sauver();
+    if (nouvelle) {
+      gagner(30 * nouvelle, 'mission', true); // 30 XP par mission, même si plusieurs se terminent en même temps
+      if (toutes && E.jour.missions.length) { debloquer('journee'); gagner(50, 'journée parfaite', true); confettis(); }
+    }
+    prevenir();
+  }
+
+  // ---------- Événements venant des pages ----------
+
+  var combo = 0;
+  // Retourne la série en cours, affichée par le QCM. id : identifiant de la question (révision des erreurs).
+  function reponse(juste, discret, id) {
+    E.stats.reponses++;
+    planifier(id, juste);
+    var x = id && parId(id);
+    if (x) { var t = E.parFiche[x.f.id] || (E.parFiche[x.f.id] = [0, 0]); t[1]++; if (juste) t[0]++; } // réussite par chapitre
+    if (juste) {
+      combo++;
+      E.stats.bonnes++;
+      E.stats.comboMax = Math.max(E.stats.comboMax, combo);
+      gagner(10 + (combo >= 3 ? 5 : 0), combo >= 3 ? 'série de ' + combo : '', discret);
+      compter('bonnes');
+      if (x) compter('m:' + x.f.matiere);
+      son('bon');
+    } else {
+      combo = 0;
+      marquerJour(); sauver(); majChip();
+      son('faux');
+    }
+    return combo;
+  }
+
+  function qcmFini(cle, bonnes, total) {
+    E.stats.qcm++;
+    var b = E.best[cle];
+    if (!b || bonnes / total > b[0] / b[1]) E.best[cle] = [bonnes, total];
+    compter('qcm');
+    if (bonnes === total) { compter('parfait'); debloquer('sans-faute'); confettis(); gagner(20, 'sans-faute'); }
+    else { verifierBadges(); sauver(); }
+  }
+
+  function ficheLue(id) {
+    if (E.lues[id]) return;
+    E.lues[id] = jour();
+    gagner(15, 'fiche lue');
+    compter('fiche');
+  }
+
+  function correction(i) {
+    compter('calcul');
+    if (E.corr[i]) return;
+    E.corr[i] = true;
+    gagner(5, 'correction');
+  }
+
+  // ---------- Étoiles et progression ----------
+
+  function nbEtoiles(id) {
+    var b = E.best['fiche:' + id];
+    if (!b) return 0;
+    var r = b[0] / b[1];
+    return r === 1 ? 3 : r >= 0.8 ? 2 : r >= 0.6 ? 1 : 0;
+  }
+  function etoiles(id) {
+    var n = nbEtoiles(id);
+    return '<span class="etoiles" title="Meilleur QCM : ' + (E.best['fiche:' + id] ? E.best['fiche:' + id].join(' / ') : 'pas encore fait') + '">' +
+      '★★★'.slice(0, n) + '<i>' + '★★★'.slice(n) + '</i></span>' +
+      (E.lues[id] ? '<span class="lue">✓ lue</span>' : '');
+  }
+  function progression(fiches) {
+    if (!fiches.length) return '';
+    var lues = fiches.filter(function (f) { return E.lues[f.id]; }).length;
+    var et = fiches.reduce(function (s, f) { return s + nbEtoiles(f.id); }, 0);
+    var pct = Math.round((lues + et) / (fiches.length * 4) * 100);
+    return '<span class="progression"><span class="prog-barre"><i style="width:' + pct + '%"></i></span>' +
+      '<span class="prog-txt">' + lues + '/' + fiches.length + ' lues · ★ ' + et + '/' + fiches.length * 3 + '</span></span>';
+  }
+
+  // ---------- Bandeau d'accueil ----------
+
+  // Titre du bandeau : la date du jour (« Mercredi 11 novembre »), plutôt qu'une salutation.
+  function salut() {
+    var t = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function hero() {
+    var nv = niveau(E.xp), f = serieActuelle(), ms = missionsDuJour(), ar = aRevoir().length;
+    var dejaJoue = Object.keys(E.srs).length > 0;
+    return '<section class="hero">' +
+      '<div class="hero-haut">' +
+        '<div class="hero-salut"><b>' + salut() + '</b><span>' + (f ? Icone('flamme') + ' ' + f + ' jour' + (f > 1 ? 's' : '') + ' de révision d’affilée' : 'Une petite session aujourd’hui ?') + '</span></div>' +
+        '<a class="hero-grade" href="#/profil"><span class="hero-n">' + nv.n + '</span><span><b>' + esc(nv.nom) + '</b>' +
+          '<span class="prog-barre"><i style="width:' + nv.pct + '%"></i></span><small>' + E.xp + ' XP</small></span></a>' +
+      '</div>' +
+      '<div id="hero-magasin"></div>' +
+      '<div class="hero-missions"><div class="hero-titre">Missions du jour</div>' + ms.map(function (m) {
+        return '<a class="mission' + (m.faite ? ' faite' : '') + '" href="' + m.lien + '"><span class="mission-coche">' + (m.faite ? '✓' : '') + '</span>' +
+          '<span class="mission-txt">' + esc(m.txt) + '</span><span class="mission-n">' + m.n + '/' + m.obj + '</span>' +
+          '<span class="mission-barre"><i style="width:' + Math.round(m.n / m.obj * 100) + '%"></i></span></a>';
+      }).join('') + '<p class="hero-bonus">+30 XP par mission, +50 si les trois sont faites</p></div>' +
+      '<a class="hero-revoir' + (ar ? ' actif' : '') + '" href="#/revoir"><span class="ico">' + Icone('repeter') + '</span><span><b>' +
+        (ar ? ar + ' question' + (ar > 1 ? 's' : '') + ' à revoir aujourd’hui' : dejaJoue ? 'Rien à revoir aujourd’hui' : 'Révision des erreurs') +
+        '</b><span>' + (ar ? 'Les questions que tu as ratées, au bon moment' : dejaJoue ? 'Tes questions reviendront quand il faudra' : 'Réponds à des QCM : tes erreurs reviendront ici') + '</span></span></a>' +
+    '</section>';
+  }
+
+  // ---------- Page Révision des erreurs ----------
+
+  // Cartes mémo dues aujourd'hui, par matière (elles ont leur propre répétition espacée).
+  function cartesARevoir() {
+    if (typeof Activites === 'undefined') return '';
+    var l = R.matieres.map(function (m) { var s = Activites.etatCartes(m); return { m: m, n: s.dues.length }; }).filter(function (x) { return x.n; });
+    return l.length ? '<h2 class="titre-section">Cartes mémo à revoir</h2><div class="activites">' + l.map(function (x) {
+      return '<a class="activite" href="#/' + x.m.id + '/cartes" style="--c:' + x.m.couleur + '"><span class="activite-ico">' + Icone('cartes') + '</span><span><b>' + esc(x.m.nom) + '</b><span>' + x.n + ' carte' + (x.n > 1 ? 's' : '') + ' à revoir aujourd’hui</span></span></a>';
+    }).join('') + '</div>' : '';
+  }
+
+  function pageRevoir(app) {
+    document.title = 'Révision des erreurs · Révisions BTS MCO';
+    var dus = aRevoir(), bx = boites();
+    var noms = ['À revoir', 'Demain', 'Dans 3 j', 'Dans 7 j', 'Dans 14 j', 'Sue (30 j)'];
+    var tableau = '<div class="boites">' + bx.map(function (n, i) {
+      return '<div class="boite b' + i + '"><strong>' + n + '</strong><span>' + noms[i] + '</span></div>';
+    }).join('') + '</div>';
+    app.innerHTML =
+      '<nav class="fil"><a href="#/">Matières</a> › Révision des erreurs</nav>' +
+      '<section class="defi defi-accueil">' +
+        '<div class="defi-eclair">' + Icone('repeter') + '</div><h1>Révision des erreurs</h1>' +
+        '<p>Chaque question ratée revient ici le jour même. Chaque bonne réponse l’éloigne : demain, puis dans 3, 7, 14 et 30 jours. C’est la répétition espacée : on revoit au moment où on allait oublier.</p>' +
+        tableau +
+        (dus.length
+          ? '<button type="button" class="defi-go">Réviser ' + Math.min(dus.length, 15) + ' question' + (dus.length > 1 ? 's' : '') + '</button>'
+          : '<p class="vide">' + (Object.keys(E.srs).length ? 'Rien à revoir aujourd’hui. Reviens demain.' : 'Fais quelques QCM ou un Défi éclair : tes erreurs arriveront ici.') + '</p>') +
+      '</section>' + cartesARevoir();
+    var go = app.querySelector('.defi-go');
+    if (go) go.addEventListener('click', function () {
+      Activites.serie(app, {
+        titre: 'Révision des erreurs', fil: 'Révision des erreurs', items: dus.slice(0, 15), reprendre: true,
+        fin: function (r) {
+          compter('revoir');
+          debloquer('revision');
+          if (r.total) gagner(r.bonnes * 2, 'révision', true);
+          sauver();
+          return '<p>Les questions réussies sont parties dans une boîte plus lointaine. Les autres reviendront.</p>';
+        },
+        rejouer: '#/revoir'
+      });
+    });
+  }
+
+  // ---------- Page Profil ----------
+
+  function pageProfil(app) {
+    document.title = 'Mon profil · Révisions BTS MCO';
+    var nv = niveau(E.xp);
+    var taux = E.stats.reponses ? Math.round(E.stats.bonnes / E.stats.reponses * 100) : 0;
+    app.innerHTML =
+      '<nav class="fil"><a href="#/">Matières</a> › Mon profil</nav>' +
+      '<section class="profil">' +
+        '<div class="profil-niveau"><span class="profil-n">' + nv.n + '</span><div>' +
+          '<b>' + esc(nv.nom) + '</b><span>' + E.xp + ' XP' + (nv.haut ? ' · encore ' + (nv.haut - E.xp) + ' XP pour « ' + esc(NIVEAUX[nv.n][1]) + ' »' : ' · niveau maximum') + '</span>' +
+          '<span class="prog-barre grande"><i style="width:' + nv.pct + '%"></i></span></div></div>' +
+        '<div id="magasin"></div>' +
+        '<div class="chiffres">' +
+          '<div><b>Flamme</b><strong><span class="emoji">' + Icone('flamme') + '</span> ' + serieActuelle() + '</strong><span>jour' + (serieActuelle() > 1 ? 's' : '') + ' d’affilée · record ' + E.jours.max + '</span></div>' +
+          '<div><b>Bonnes réponses</b><strong>' + E.stats.bonnes + '</strong><span>' + taux + ' % de réussite</span></div>' +
+          '<div><b>Fiches lues</b><strong>' + Object.keys(E.lues).length + '/' + R.fiches.length + '</strong><span>jusqu’au bout</span></div>' +
+          '<div><b>Défi éclair</b><strong>' + E.stats.record + '</strong><span>points, record</span></div>' +
+          '<div><b>Missions</b><strong>' + E.stats.missions + '</strong><span>réussies au total</span></div>' +
+        '</div>' +
+      '</section>' +
+      '<div id="installer"></div>' +
+      '<h2 class="titre-section">Badges (' + Object.keys(E.badges).length + '/' + BADGES.length + ')</h2>' +
+      '<div class="badges">' + BADGES.map(function (b) {
+        var ok = E.badges[b[0]];
+        return '<div class="badge' + (ok ? ' ok' : '') + '"><span class="badge-ico">' + (ok ? b[1] : Icone('cadenas')) + '</span>' +
+          '<b>' + esc(b[2]) + '</b><span>' + esc(b[3]) + '</span></div>';
+      }).join('') + '</div>' +
+      '<h2 class="titre-section">Les grades</h2>' +
+      '<ol class="grades">' + NIVEAUX.map(function (g, i) {
+        return '<li class="' + (i + 1 < nv.n ? 'passe' : i + 1 === nv.n ? 'actuel' : '') + '"><b>' + (i + 1) + '. ' + esc(g[1]) + '</b><span>' + g[0] + ' XP</span></li>';
+      }).join('') + '</ol>' +
+      '<p class="profil-raz"><button type="button" id="raz">Remettre ma progression à zéro</button></p>';
+    document.getElementById('raz').addEventListener('click', function () {
+      if (!confirm('Effacer toute ta progression (XP, badges, étoiles, révisions) ?')) return;
+      E = vierge(); sauver(); majChip(); pageProfil(app);
+    });
+    prevenirProfil.forEach(function (fn) { fn(app); });
+  }
+  var prevenirProfil = [];
+  function surProfil(fn) { prevenirProfil.push(fn); }
+
+  // ---------- Défi éclair ----------
+
+  var DUREE = 20; // secondes par question
+  var minuteur = null;
+  function stopMinuteur() { if (minuteur) { clearInterval(minuteur); minuteur = null; } }
+  // Jeton de page : il change à chaque navigation. Un délai lancé sur une page ne doit pas agir sur la suivante.
+  var jetonPage = 0;
+  function quitterPage() { stopMinuteur(); jetonPage++; }
+  function apres(ms, fn) { var j = jetonPage; return setTimeout(function () { if (j === jetonPage) fn(); }, ms); }
+
+  // Hasard reproductible : avec la même graine, on obtient les mêmes questions dans le même ordre.
+  // C'est ce qui permet d'envoyer un défi à un ami sans serveur (la graine voyage dans le lien).
+  function hasard(graine) {
+    var a = graine >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function melangerAvec(t, rnd) {
+    t = t.slice();
+    for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; }
+    return t;
+  }
+
+  // adversaire : { graine, score, nom } quand on relève le défi d'un ami (lien #/defi/graine/score/nom).
+  function pageDefi(app, adversaire) {
+    document.title = 'Défi éclair · Révisions BTS MCO';
+    stopMinuteur();
+    app.innerHTML =
+      '<nav class="fil"><a href="#/">Matières</a> › Défi éclair</nav>' +
+      '<section class="defi defi-accueil">' +
+        '<div class="defi-eclair">' + Icone('eclair') + '</div><h1>Défi éclair</h1>' +
+        (adversaire
+          ? '<p class="defi-adversaire"><b>' + esc(adversaire.nom) + '</b> te défie : <b>' + adversaire.score + ' points</b> à battre, sur exactement les mêmes questions.</p>'
+          : '<p>10 questions tirées dans toutes les matières, <b>' + DUREE + ' secondes</b> pour chacune.</p>') +
+        '<ul><li>Bonne réponse : <b>100 points</b> + un bonus de vitesse</li><li>3 bonnes d’affilée et plus : <b>bonus de série</b> ' + Icone('flamme') + '</li><li>À la fin : la correction de tes erreurs, et un lien pour défier un ami</li></ul>' +
+        '<p class="defi-record">Ton record : <b>' + E.stats.record + '</b> points</p>' +
+        '<button type="button" class="defi-go">' + (adversaire ? 'Relever le défi' : 'C’est parti') + '</button>' +
+      '</section>';
+    app.querySelector('.defi-go').addEventListener('click', function () {
+      lancerDefi(app, adversaire ? adversaire.graine : Math.floor(Math.random() * 1e9), adversaire);
+    });
+  }
+
+  function lancerDefi(app, graine, adversaire) {
+    var rnd = hasard(graine);
+    var qs = melangerAvec(questions(), rnd).slice(0, 10), i = 0, score = 0, bonnes = 0, serie = 0, erreurs = [];
+    // L'ordre des réponses est tiré d'avance : identique pour les deux joueurs.
+    var ordres = qs.map(function (it) { return melangerAvec([0, 1, 2, 3].slice(0, it.q[1].length), rnd); });
+
+    function question() {
+      stopMinuteur();
+      var it = qs[i], m = R.matieres.filter(function (x) { return x.id === it.f.matiere; })[0];
+      var reps = ordres[i].map(function (k) { return { txt: it.q[1][k], ok: k === 0 }; });
+      app.innerHTML =
+        '<section class="defi">' +
+          '<div class="defi-haut"><span>Question ' + (i + 1) + '/' + qs.length + '</span><span class="defi-score">' + score + ' pts</span>' +
+            (serie >= 2 ? '<span class="defi-serie">' + Icone('flamme') + ' ' + serie + '</span>' : '') + '</div>' +
+          (adversaire ? '<p class="defi-cible">À battre : ' + adversaire.score + ' pts (' + esc(adversaire.nom) + ')</p>' : '') +
+          '<div class="defi-temps"><i></i></div>' +
+          '<span class="defi-tag" style="--c:' + m.couleur + '">' + esc(m.nom) + ' · ' + esc(it.f.titre) + '</span>' +
+          '<h2 class="defi-q">' + it.q[0] + '</h2>' +
+          '<div class="qcm-reps defi-reps">' + reps.map(function (r, k) {
+            return '<button type="button" data-ok="' + (r.ok ? 1 : 0) + '"><span class="qcm-lettre">' + 'ABCD'[k] + '</span>' + r.txt + '</button>';
+          }).join('') + '</div>' +
+          '<p class="defi-retour" aria-live="polite"></p>' +
+        '</section>';
+      var debut = Date.now(), barre = app.querySelector('.defi-temps i'), fini = false;
+      function repondre(b) {
+        if (fini) return;
+        fini = true;
+        stopMinuteur();
+        var reste = Math.max(0, DUREE - (Date.now() - debut) / 1000);
+        var juste = !!b && b.dataset.ok === '1';
+        Array.prototype.forEach.call(app.querySelectorAll('.defi-reps button'), function (x) {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('bonne');
+        });
+        var retour = app.querySelector('.defi-retour');
+        if (juste) {
+          serie++; bonnes++;
+          var pts = 100 + Math.round(reste * 5) + (serie >= 3 ? 50 * (serie - 2) : 0);
+          score += pts;
+          b.classList.add('bonne');
+          retour.innerHTML = '<b>+' + pts + ' pts</b>' + (serie >= 3 ? ' · série de ' + serie + ' ' + Icone('flamme') : '');
+          reponse(true, true, it.id);
+        } else {
+          serie = 0;
+          if (b) b.classList.add('fausse');
+          retour.innerHTML = b ? '<b>Raté.</b>' : '<b>Temps écoulé.</b>';
+          erreurs.push(it);
+          reponse(false, true, it.id);
+        }
+        apres(juste ? 900 : 1600, function () { i++; if (i < qs.length) question(); else bilan(); });
+      }
+      app.querySelector('.defi-reps').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-ok]');
+        if (b) repondre(b);
+      });
+      minuteur = setInterval(function () {
+        var t = (Date.now() - debut) / 1000;
+        barre.style.transform = 'scaleX(' + Math.max(0, 1 - t / DUREE) + ')';
+        barre.classList.toggle('urgent', t > DUREE - 5);
+        if (t >= DUREE) repondre(null);
+      }, 100);
+    }
+
+    function bilan() {
+      stopMinuteur();
+      E.stats.defis++;
+      var record = score > E.stats.record;
+      if (record) E.stats.record = score;
+      if (bonnes >= 8) debloquer('eclair-8');
+      var gagne = adversaire && score > adversaire.score;
+      if (gagne) { E.stats.defisGagnes = (E.stats.defisGagnes || 0) + 1; debloquer('defi-ami'); }
+      verifierBadges(); sauver();
+      compter('defi');
+      gagner(Math.round(score / 20) + (gagne ? 30 : 0), gagne ? 'défi relevé' : 'Défi éclair');
+      if (record || bonnes === qs.length || gagne) confettis();
+      var prenom = (E.reglages && E.reglages.prenom) || '';
+      app.innerHTML =
+        '<nav class="fil"><a href="#/">Matières</a> › Défi éclair</nav>' +
+        '<section class="defi defi-fin">' +
+          '<div class="defi-eclair">' + (gagne ? Icone('rosette') : bonnes >= 8 ? Icone('trophee') : bonnes >= 5 ? Icone('eclair') : Icone('ampoule')) + '</div>' +
+          '<h1>' + score + ' points</h1>' +
+          (adversaire ? '<p class="defi-adversaire">' + (gagne ? 'Tu as battu <b>' + esc(adversaire.nom) + '</b> (' + adversaire.score + ' pts).'
+            : score === adversaire.score ? 'Égalité parfaite avec <b>' + esc(adversaire.nom) + '</b>.' : '<b>' + esc(adversaire.nom) + '</b> garde l’avantage avec ' + adversaire.score + ' pts.') + '</p>' : '') +
+          '<p><b>' + bonnes + '/' + qs.length + '</b> bonnes réponses' + (record ? ' · <b class="nouveau-record">nouveau record</b>' : ' · record : ' + E.stats.record) + '</p>' +
+          '<div class="defi-partage"><b>Défie un ami sur les mêmes questions</b>' +
+            '<label><span>Ton prénom</span><input id="prenom" maxlength="16" value="' + esc(prenom) + '" placeholder="Ex. Gary"></label>' +
+            '<button type="button" class="defi-go partager">' + Icone('envoyer') + ' Envoyer le défi</button><p class="defi-lien" hidden></p></div>' +
+          '<p><button type="button" class="defi-go secondaire rejouer">Rejouer (nouvelles questions)</button></p>' +
+        '</section>' +
+        listeErreurs(erreurs);
+      app.querySelector('.rejouer').addEventListener('click', function () { lancerDefi(app, Math.floor(Math.random() * 1e9)); });
+      app.querySelector('.partager').addEventListener('click', function () {
+        var nom = app.querySelector('#prenom').value.trim() || 'Un ami';
+        E.reglages = E.reglages || {}; E.reglages.prenom = nom === 'Un ami' ? '' : nom; sauver();
+        var url = location.origin + location.pathname + '#/defi/' + graine + '/' + score + '/' + encodeURIComponent(nom);
+        var txt = nom + ' te défie au Défi éclair BTS MCO : ' + score + ' points à battre';
+        var zone = app.querySelector('.defi-lien');
+        function montrer(msg) { zone.hidden = false; zone.innerHTML = msg + '<br><input readonly value="' + esc(url) + '" onclick="this.select()">'; }
+        if (navigator.share) {
+          navigator.share({ title: 'Défi éclair', text: txt, url: url }).catch(function () { montrer('Copie ce lien :'); });
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(txt + '\n' + url).then(function () { montrer('✓ Lien copié : colle-le dans une conversation.'); }, function () { montrer('Copie ce lien :'); });
+        } else montrer('Copie ce lien :');
+      });
+    }
+
+    question();
+  }
+
+
+  function listeErreurs(erreurs) {
+    return erreurs.length ? '<h2 class="titre-section">À revoir</h2><div class="defi-erreurs">' + erreurs.map(function (it) {
+      return '<div class="defi-erreur"><p><b>' + it.q[0] + '</b></p><p>✓ ' + it.q[1][0] + '</p>' +
+        (it.q[2] ? '<p class="qcm-expl">' + it.q[2] + '</p>' : '') +
+        '<a href="#/' + it.f.matiere + '/' + it.f.id + '">Revoir la fiche « ' + esc(it.f.titre) + ' » ›</a></div>';
+    }).join('') + '</div><p class="note-revoir">' + Icone('repeter') + ' Ces questions sont ajoutées à ta révision des erreurs.</p>' : '<p class="vide">Aucune erreur, chapeau.</p>';
+  }
+
+  return {
+    // données
+    questions: questions, questionsDe: questionsDe, questionsMatiere: questionsMatiere, aRevoir: aRevoir,
+    etat: function () { return E; }, sauver: sauver, jour: jour, dansJours: dansJours, niveau: niveau, semaineId: semaineId,
+    empreinte: empreinte, ECARTS: ECARTS,
+    // événements
+    reponse: reponse, qcmFini: qcmFini, ficheLue: ficheLue, correction: correction, compter: compter,
+    gagner: gagner, debloquer: debloquer, toast: toast, confettis: confettis,
+    // extensions
+    ajouterBadges: ajouterBadges, ajouterMissions: ajouterMissions, surChangement: surChangement, surProfil: surProfil,
+    definirSon: function (fn) { son = fn; }, sonner: function (t) { son(t); },
+    // affichage
+    etoiles: etoiles, progression: progression, majChip: majChip, hero: hero, listeErreurs: listeErreurs,
+    pageProfil: pageProfil, pageDefi: pageDefi, pageRevoir: pageRevoir, quitter: quitterPage, apres: apres,
+    esc: esc, melanger: melanger
+  };
+})();
+;
+
+// ===== activites.js =====
+// Activités d'entraînement. S'appuie sur Jeu (progression) et R (données).
+// - serie : questions une par une (révision des erreurs, examen blanc, boss…)
+// - cartes mémo, remettre dans l'ordre, textes à trous, examen blanc, l'essentiel en 1 minute
+var Activites = (function () {
+  'use strict';
+
+  var esc = Jeu.esc, melanger = Jeu.melanger;
+  function matiere(id) { return R.matieres.filter(function (m) { return m.id === id; })[0]; }
+  // « tout » : pseudo-matière qui regroupe toutes les fiches (cartes du jour, toutes matières confondues).
+  var TOUT = { id: 'tout', nom: 'Toutes les matières', couleur: '#2e7d4f' };
+  function fichesDe(id) { return id === 'tout' ? R.fiches : R.fiches.filter(function (f) { return f.matiere === id; }); }
+  function lienCartes(m) { return m.id === 'tout' ? '#/cartes' : '#/' + m.id + '/cartes'; }
+  function fil(m, txt) {
+    return '<nav class="fil"><a href="#/">Matières</a> › ' + (m && m.id !== 'tout' ? '<a href="#/' + m.id + '/entrainement">' + esc(m.nom) + '</a> › ' : '') + esc(txt) + '</nav>';
+  }
+  function stat(cle, n) { var E = Jeu.etat(); E.stats[cle] = (E.stats[cle] || 0) + (n || 1); Jeu.sauver(); }
+
+  var minuteur = null;
+  function quitter() { if (minuteur) { clearInterval(minuteur); minuteur = null; } }
+  function mmss(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+
+  // ---------- Série de questions, une à la fois ----------
+  // opts : titre, m (matière, pour le fil d'Ariane), items [{id, q, f}],
+  //        reprendre (une question ratée revient une fois en fin de série), stopErreur (arrêt à la 1re erreur),
+  //        corrige (false : pas de correction immédiate), limite (secondes pour toute la série),
+  //        fin(résultat) → HTML du bilan, rejouer (adresse #/…), pasDeListe (pas de liste d'erreurs).
+  function serie(app, opts) {
+    quitter();
+    var file = opts.items.slice(), deja = {}, i = 0, total = file.length;
+    var res = { bonnes: 0, total: 0, erreurs: [], reponses: [] };
+    var corrige = opts.corrige !== false, debut = Date.now(), fini = false;
+
+    function afficher() {
+      var it = file[i], m = matiere(it.f.matiere);
+      var reps = melanger(it.q[1].map(function (r, k) { return { txt: r, ok: k === 0 }; }));
+      app.innerHTML = fil(opts.m, opts.titre) +
+        '<section class="defi serie">' +
+          '<div class="defi-haut"><span>' + esc(opts.titre) + ' · ' + (i + 1) + '/' + file.length + '</span>' +
+            (opts.limite ? '<span class="serie-chrono">' + Icone('chrono') + ' <b>' + mmss(opts.limite - (Date.now() - debut) / 1000) + '</b></span>' : '') +
+            (corrige ? '<span class="defi-score">' + res.bonnes + ' ✓</span>' : '') + '</div>' +
+          '<div class="serie-avance"><i style="width:' + Math.round(i / file.length * 100) + '%"></i></div>' +
+          (opts.bandeau ? opts.bandeau(res, i, file.length) : '') +
+          '<span class="defi-tag" style="--c:' + m.couleur + '">' + esc(m.nom) + ' · ' + esc(it.f.titre) + '</span>' +
+          '<h2 class="defi-q">' + it.q[0] + '</h2>' +
+          '<div class="qcm-reps defi-reps">' + reps.map(function (r, k) {
+            return '<button type="button" data-ok="' + (r.ok ? 1 : 0) + '"><span class="qcm-lettre">' + 'ABCD'[k] + '</span>' + r.txt + '</button>';
+          }).join('') + '</div>' +
+          '<div class="serie-retour" aria-live="polite"></div>' +
+        '</section>';
+      app.querySelector('.defi-reps').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-ok]');
+        if (!b || b.disabled) return;
+        repondre(it, b);
+      });
+    }
+
+    function repondre(it, b) {
+      var juste = b.dataset.ok === '1';
+      res.total++;
+      res.reponses.push({ it: it, juste: juste });
+      if (juste) res.bonnes++; else res.erreurs.push(it);
+      var serieEnCours = Jeu.reponse(juste, !corrige, it.id);
+      Array.prototype.forEach.call(app.querySelectorAll('.defi-reps button'), function (x) {
+        x.disabled = true;
+        if (corrige && x.dataset.ok === '1') x.classList.add('bonne');
+      });
+      if (corrige) b.classList.add(juste ? 'bonne' : 'fausse');
+      else b.classList.add('choisie');
+      if (!juste && opts.reprendre && !deja[it.id]) { deja[it.id] = true; file.push(it); }
+
+      var stop = !juste && opts.stopErreur;
+      var retour = app.querySelector('.serie-retour');
+      if (corrige) {
+        retour.innerHTML = '<p class="qcm-expl">' + (juste ? '<b>Bonne réponse.</b>' + (serieEnCours >= 3 ? ' ' + Icone('flamme') + ' ' + serieEnCours : '') : '<b>Raté.</b> Réponse : ' + it.q[1][0] + '.') +
+          (it.q[2] ? ' ' + it.q[2] : '') + '</p>' +
+          '<button type="button" class="defi-go suivant">' + (stop ? 'Voir le résultat' : i + 1 < file.length ? 'Question suivante ›' : 'Voir le bilan') + '</button>';
+        var s = retour.querySelector('.suivant');
+        s.focus({ preventScroll: true });
+        s.addEventListener('click', function () { suite(stop); });
+      } else {
+        Jeu.apres(300, function () { if (!fini) suite(false); });
+      }
+    }
+
+    function suite(stop) {
+      i++;
+      if (stop || i >= file.length) bilan(stop); else afficher();
+    }
+
+    function bilan(perdu, horsTemps) {
+      if (fini) return;
+      fini = true;
+      quitter();
+      res.perdu = !!perdu;
+      res.horsTemps = !!horsTemps;
+      res.attendu = total;
+      var html = opts.fin ? opts.fin(res) : '';
+      app.innerHTML = fil(opts.m, opts.titre) +
+        '<section class="defi defi-fin">' +
+          '<div class="defi-eclair">' + (res.perdu ? Icone('rondCroix') : res.bonnes === res.total && !horsTemps ? Icone('trophee') : Icone('ampoule')) + '</div>' +
+          (opts.pasDeScore ? '' : '<h1>' + res.bonnes + ' / ' + (horsTemps ? total : res.total) + '</h1>') + html +
+          (opts.rejouer ? '<p><a class="defi-go" href="' + opts.rejouer + '" data-rejouer>Recommencer</a></p>' : '') +
+        '</section>' +
+        (opts.pasDeListe ? '' : Jeu.listeErreurs(dedoublonner(res.erreurs)));
+      // Le lien pointe sur la page actuelle : on relance la route.
+      var r = app.querySelector('[data-rejouer]');
+      if (r) r.addEventListener('click', function (e) {
+        if (location.hash === opts.rejouer) { e.preventDefault(); window.dispatchEvent(new HashChangeEvent('hashchange')); }
+      });
+    }
+
+    function dedoublonner(t) {
+      var vus = {};
+      return t.filter(function (x) { if (vus[x.id]) return false; vus[x.id] = true; return true; });
+    }
+
+    if (!file.length) { app.innerHTML = fil(opts.m, opts.titre) + '<p class="vide">Aucune question disponible.</p>'; return; }
+    if (opts.limite) {
+      minuteur = setInterval(function () {
+        var reste = opts.limite - (Date.now() - debut) / 1000, c = app.querySelector('.serie-chrono b');
+        if (c) { c.textContent = mmss(reste); c.parentNode.classList.toggle('urgent', reste < 60); }
+        if (reste <= 0) bilan(false, true);
+      }, 500);
+    }
+    afficher();
+  }
+
+  // ---------- Contenus tirés des fiches ----------
+
+  function domFiche(f) {
+    var d = document.createElement('div');
+    d.innerHTML = f.contenu;
+    return d;
+  }
+  // Titre de la partie qui précède un élément (le h2/h3 le plus proche au-dessus).
+  function contexte(el, f) {
+    var n = el.previousElementSibling;
+    while (n && !/^H[23]$/.test(n.tagName)) n = n.previousElementSibling;
+    return n ? n.textContent : f.titre;
+  }
+  function cartesDe(m) {
+    var t = [];
+    fichesDe(m.id).forEach(function (f) {
+      Array.prototype.forEach.call(domFiche(f).querySelectorAll('div.cartes'), function (bloc) {
+        var ctx = contexte(bloc, f);
+        Array.prototype.forEach.call(bloc.children, function (c) {
+          var b = c.querySelector('b'), p = c.querySelector('p');
+          if (b && p) t.push({ recto: b.innerHTML, verso: p.innerHTML, ctx: ctx, f: f });
+        });
+      });
+    });
+    return t;
+  }
+  function listesDe(m) {
+    var t = [];
+    fichesDe(m.id).forEach(function (f) {
+      Array.prototype.forEach.call(domFiche(f).querySelectorAll('ol.etapes:not([data-libre])'), function (ol) {
+        var etapes = Array.prototype.map.call(ol.children, function (li) { var b = li.querySelector('b'); return (b || li).textContent.trim(); });
+        if (etapes.length >= 3) t.push({ titre: contexte(ol, f), etapes: etapes, f: f });
+      });
+    });
+    return t;
+  }
+  function trousDe(m) {
+    var t = [];
+    fichesDe(m.id).forEach(function (f) {
+      ((R.trous && R.trous[f.id]) || []).forEach(function (x) { t.push({ phrase: x[0], bonne: x[1], fausses: x[2], f: f }); });
+    });
+    return t;
+  }
+
+  // ---------- Page « S'entraîner » d'une matière ----------
+
+  var activitesExtra = []; // ajoutées par les lots suivants : function (m) → {ico, titre, txt, lien, n}
+  function ajouterActivite(fn) { activitesExtra.push(fn); }
+
+  function hub(m) {
+    var nq = Jeu.questionsMatiere(m.id).length, st = etatCartes(m), nc = st.toutes.length, nl = listesDe(m).length, nt = trousDe(m).length;
+    var best = (Jeu.etat().best['examen:' + m.id] || null), aFaire = st.dues.length + st.nouvelles.length;
+    var items = [
+      { ico: Icone('cartes'), titre: 'Cartes mémo', txt: nc + ' cartes · ' + (aFaire ? [st.dues.length ? st.dues.length + ' à revoir' : '', st.nouvelles.length ? st.nouvelles.length + ' nouvelle' + (st.nouvelles.length > 1 ? 's' : '') : ''].filter(Boolean).join(', ') : 'rien à revoir aujourd’hui ✓'), lien: '#/' + m.id + '/cartes', n: nc },
+      { ico: Icone('liste'), titre: 'Remettre dans l’ordre', txt: nl + ' liste' + (nl > 1 ? 's' : '') + ' d’étapes à reclasser', lien: '#/' + m.id + '/ordre', n: nl },
+      { ico: Icone('crayon'), titre: 'Textes à trous', txt: nt + ' phrases à compléter', lien: '#/' + m.id + '/trous', n: nt },
+      { ico: Icone('copie'), titre: 'Examen blanc', txt: Math.min(20, nq) + ' questions chronométrées, note sur 20' + (best ? ' · record ' + best[0] + '/20' : ''), lien: '#/' + m.id + '/examen', n: nq }
+    ];
+    activitesExtra.forEach(function (fn) { var x = fn(m); if (x) items.push(x); });
+    items = items.filter(function (x) { return x.n > 0; });
+    if (!items.length) return '<p class="vide">Pas encore d’entraînement : il arrivera avec les fiches de cette matière.</p>';
+    return '<div class="activites">' + items.map(function (x) {
+      return '<a class="activite" href="' + x.lien + '" style="--c:' + m.couleur + '"><span class="activite-ico">' + x.ico + '</span>' +
+        '<span><b>' + esc(x.titre) + '</b><span>' + esc(x.txt) + '</span></span></a>';
+    }).join('') + '</div>';
+  }
+
+  // ---------- Cartes mémo ----------
+
+  // Répétition espacée des cartes (comme la révision des erreurs) : E.cartes[id] = [boîte, prochaine date].
+  // Recto et verso : deux cartes peuvent avoir le même recto (les deux « S » de SONCASE).
+  function idCarte(c) { return c.f.id + '#' + Jeu.empreinte(sansBalises(c.recto) + '|' + sansBalises(c.verso)); }
+  function sansBalises(h) { var d = document.createElement('div'); d.innerHTML = h; return d.textContent; }
+  function etatCartes(m) {
+    var auj = Jeu.jour(), S = Jeu.etat().cartes || {}, dues = [], nouvelles = [], toutes = cartesDe(m);
+    toutes.forEach(function (c) {
+      c.id = idCarte(c);
+      var s = S[c.id];
+      if (!s) nouvelles.push(c); else if (s[1] <= auj) dues.push(c);
+    });
+    dues.sort(function (a, b) { return S[a.id][0] - S[b.id][0]; });
+    return { toutes: toutes, dues: dues, nouvelles: nouvelles };
+  }
+  function planifierCarte(id, boite) {
+    var E = Jeu.etat();
+    E.cartes = E.cartes || {};
+    E.cartes[id] = [boite, Jeu.dansJours(Jeu.ECARTS[boite])];
+  }
+
+  function pageCartes(app, m) {
+    document.title = 'Cartes mémo · ' + m.nom;
+    var st = etatCartes(m), libre = /\/cartes\/tout$/.test(location.hash);
+    if (!st.toutes.length) { app.innerHTML = fil(m, 'Cartes mémo') + '<p class="vide">Pas de cartes pour cette matière.</p>'; return; }
+    if (!libre && !st.dues.length && !st.nouvelles.length) {
+      var S = Jeu.etat().cartes, prochaine = st.toutes.map(function (c) { return S[c.id][1]; }).sort()[0];
+      app.innerHTML = fil(m, 'Cartes mémo') +
+        '<section class="defi defi-fin"><div class="defi-eclair">' + Icone('cartes') + '</div><h1>Rien à revoir aujourd’hui</h1>' +
+          '<p>Tes ' + st.toutes.length + ' cartes sont rangées. Prochaine révision : <b>' + prochaine.split('-').reverse().join('/') + '</b>.</p>' +
+          '<p><a class="defi-go secondaire" href="' + lienCartes(m) + '/tout">Revoir tout le paquet quand même</a></p></section>';
+      return;
+    }
+    // Révision du jour : d'abord les cartes dues (les plus fragiles en premier), puis les nouvelles. Mode libre : tout le paquet.
+    if (m.id === 'tout') st.nouvelles = melanger(st.nouvelles).slice(0, 10); // pas 300 nouvelles d'un coup
+    var paquet = libre ? melanger(st.toutes) : st.dues.concat(melanger(st.nouvelles)), total = paquet.length, sues = 0, premiers = 0, vues = {};
+
+    function afficher() {
+      var c = paquet[0];
+      app.innerHTML = fil(m, 'Cartes mémo') +
+        '<section class="memo" style="--c:' + m.couleur + '">' +
+          '<div class="defi-haut"><span>' + Icone('cartes') + ' ' + (libre ? 'Tout le paquet' : st.dues.length + ' à revoir · ' + st.nouvelles.length + ' nouvelle' + (st.nouvelles.length > 1 ? 's' : '')) + '</span><span class="defi-score">' + sues + '/' + total + ' sues</span></div>' +
+          '<div class="serie-avance"><i style="width:' + Math.round(sues / total * 100) + '%"></i></div>' +
+          '<button type="button" class="memo-carte" aria-label="Retourner la carte">' +
+            '<span class="memo-in"><span class="memo-face memo-recto"><small>' + esc(c.ctx) + '</small><b>' + c.recto + '</b><em>Touche pour retourner</em></span>' +
+            '<span class="memo-face memo-verso"><small>' + esc((m.id === 'tout' ? matiere(c.f.matiere).nom + ' · ' : '') + c.f.titre) + '</small><span>' + c.verso + '</span></span></span>' +
+          '</button>' +
+          '<div class="memo-choix" hidden>' +
+            '<button type="button" class="memo-non">↻ À revoir</button>' +
+            '<button type="button" class="memo-oui">✓ Je savais</button>' +
+          '</div>' +
+          '<p class="memo-aide">Clavier : espace pour retourner, → je savais, ← à revoir.</p>' +
+        '</section>';
+      var carte = app.querySelector('.memo-carte'), choix = app.querySelector('.memo-choix');
+      function retourner() { carte.classList.toggle('retournee'); choix.hidden = false; }
+      carte.addEventListener('click', retourner);
+      app.querySelector('.memo-oui').addEventListener('click', function () { decider(true); });
+      app.querySelector('.memo-non').addEventListener('click', function () { decider(false); });
+      clavier = function (e) {
+        if (e.key === ' ') { e.preventDefault(); retourner(); }
+        else if (e.key === 'ArrowRight' && !choix.hidden) decider(true);
+        else if (e.key === 'ArrowLeft' && !choix.hidden) decider(false);
+      };
+    }
+    function decider(ok) {
+      var c = paquet.shift(), cle = c.id;
+      if (ok) {
+        sues++;
+        if (!vues[cle]) premiers++;
+        // Sue du premier coup : elle monte d'une boîte (une nouvelle part à 3 jours). Ratée puis apprise : demain.
+        if (!libre) { var s = (Jeu.etat().cartes || {})[cle]; planifierCarte(cle, vues[cle] ? 1 : s ? Math.min(s[0] + 1, 5) : 2); Jeu.sauver(); }
+      }
+      else { vues[cle] = true; paquet.splice(Math.min(paquet.length, 3), 0, c); } // revient 3 cartes plus loin
+      if (paquet.length) afficher(); else fin();
+    }
+    function fin() {
+      clavier = null;
+      stat('cartes', total);
+      Jeu.compter('cartes');
+      Jeu.gagner(premiers * 2 + 10, 'cartes mémo');
+      if (premiers === total) Jeu.confettis();
+      var reste = etatCartes(m);
+      app.innerHTML = fil(m, 'Cartes mémo') +
+        '<section class="defi defi-fin"><div class="defi-eclair">' + Icone('cartes') + '</div><h1>' + premiers + ' / ' + total + '</h1>' +
+          '<p>cartes sues du premier coup. Les autres sont revenues jusqu’à ce que tu les saches.</p>' +
+          (libre ? '' : '<p>Les cartes sues reviendront dans 3, 7, 14 puis 30 jours ; celles que tu as ratées, dès demain.</p>') +
+          (reste.dues.length || reste.nouvelles.length
+            ? '<p><a class="defi-go" href="' + lienCartes(m) + '" data-rejouer>Continuer (' + (reste.dues.length + (m.id === 'tout' ? Math.min(10, reste.nouvelles.length) : reste.nouvelles.length)) + ' cartes)</a></p>'
+            : '<p><a class="defi-go secondaire" href="' + lienCartes(m) + '/tout">Revoir tout le paquet</a></p>') + '</section>';
+      relancer(app, lienCartes(m));
+    }
+    afficher();
+  }
+  var clavier = null;
+  document.addEventListener('keydown', function (e) { if (clavier && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) clavier(e); });
+
+  function relancer(app, h) {
+    var r = app.querySelector('[data-rejouer]');
+    if (r) r.addEventListener('click', function (e) {
+      if (location.hash === h) { e.preventDefault(); window.dispatchEvent(new HashChangeEvent('hashchange')); }
+    });
+  }
+
+  // ---------- Remettre dans l'ordre ----------
+
+  function pageOrdre(app, m) {
+    document.title = 'Remettre dans l’ordre · ' + m.nom;
+    var listes = melanger(listesDe(m)), k = 0, parfaites = 0;
+    if (!listes.length) { app.innerHTML = fil(m, 'Remettre dans l’ordre') + '<p class="vide">Pas de liste pour cette matière.</p>'; return; }
+
+    function jouer() {
+      var L = listes[k], places = 0, erreurs = 0;
+      var melange = melanger(L.etapes.map(function (e, i) { return { txt: e, i: i }; }));
+      app.innerHTML = fil(m, 'Remettre dans l’ordre') +
+        '<section class="defi ordre" style="--c:' + m.couleur + '">' +
+          '<div class="defi-haut"><span>' + Icone('liste') + ' Liste ' + (k + 1) + '/' + listes.length + '</span><span class="defi-score ordre-err">0 erreur</span></div>' +
+          '<span class="defi-tag">' + esc(L.f.titre) + '</span>' +
+          '<h2 class="defi-q">' + esc(L.titre) + '</h2>' +
+          '<p class="ordre-aide">Touche les étapes dans le bon ordre, de la première à la dernière.</p>' +
+          '<ol class="ordre-rang"></ol>' +
+          '<div class="ordre-pioche">' + melange.map(function (x) {
+            return '<button type="button" data-i="' + x.i + '">' + esc(x.txt) + '</button>';
+          }).join('') + '</div>' +
+          '<div class="serie-retour"></div>' +
+        '</section>';
+      var rang = app.querySelector('.ordre-rang'), pioche = app.querySelector('.ordre-pioche');
+      pioche.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-i]');
+        if (!b) return;
+        if (+b.dataset.i === places) {
+          var li = document.createElement('li');
+          li.textContent = b.textContent;
+          rang.appendChild(li);
+          b.remove();
+          places++;
+          Jeu.sonner('bon');
+          if (places === L.etapes.length) terminer(erreurs);
+        } else {
+          erreurs++;
+          Jeu.sonner('faux');
+          app.querySelector('.ordre-err').textContent = erreurs + ' erreur' + (erreurs > 1 ? 's' : '');
+          b.classList.remove('secoue'); void b.offsetWidth; b.classList.add('secoue');
+        }
+      });
+    }
+    function terminer(erreurs) {
+      if (!erreurs) parfaites++;
+      stat('ordres');
+      if (!erreurs) stat('ordresParfaits');
+      Jeu.compter('ordre');
+      Jeu.gagner(erreurs ? 8 : 15, erreurs ? 'liste remise en ordre' : 'ordre parfait');
+      if (!erreurs) Jeu.confettis();
+      var r = app.querySelector('.serie-retour');
+      r.innerHTML = '<p class="qcm-expl"><b>' + (erreurs ? 'Liste complète, avec ' + erreurs + ' erreur' + (erreurs > 1 ? 's' : '') + '.' : 'Sans faute.') + '</b></p>' +
+        (k + 1 < listes.length ? '<button type="button" class="defi-go">Liste suivante ›</button>'
+          : '<p>Toutes les listes sont faites : ' + parfaites + '/' + listes.length + ' sans faute.</p><a class="defi-go" href="#/' + m.id + '/ordre" data-rejouer>Recommencer</a>');
+      var b = r.querySelector('button.defi-go');
+      if (b) b.addEventListener('click', function () { k++; jouer(); });
+      relancer(app, '#/' + m.id + '/ordre');
+    }
+    jouer();
+  }
+
+  // ---------- Textes à trous ----------
+
+  function pageTrous(app, m) {
+    document.title = 'Textes à trous · ' + m.nom;
+    var items = melanger(trousDe(m)).slice(0, 8), i = 0, bonnes = 0, erreurs = [];
+    if (!items.length) { app.innerHTML = fil(m, 'Textes à trous') + '<p class="vide">Pas de texte à trous pour cette matière.</p>'; return; }
+
+    function afficher() {
+      var it = items[i], choix = melanger([it.bonne].concat(it.fausses));
+      app.innerHTML = fil(m, 'Textes à trous') +
+        '<section class="defi trous" style="--c:' + m.couleur + '">' +
+          '<div class="defi-haut"><span>' + Icone('crayon') + ' Phrase ' + (i + 1) + '/' + items.length + '</span><span class="defi-score">' + bonnes + ' ✓</span></div>' +
+          '<div class="serie-avance"><i style="width:' + Math.round(i / items.length * 100) + '%"></i></div>' +
+          '<span class="defi-tag">' + esc(it.f.titre) + '</span>' +
+          '<p class="trou-phrase">' + esc(it.phrase).replace('___', '<span class="trou">?</span>') + '</p>' +
+          '<div class="trou-choix">' + choix.map(function (c) { return '<button type="button">' + esc(c) + '</button>'; }).join('') + '</div>' +
+          '<div class="serie-retour"></div>' +
+        '</section>';
+      app.querySelector('.trou-choix').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b || b.disabled) return;
+        var juste = b.textContent === it.bonne;
+        Array.prototype.forEach.call(app.querySelectorAll('.trou-choix button'), function (x) {
+          x.disabled = true;
+          if (x.textContent === it.bonne) x.classList.add('bonne');
+        });
+        if (!juste) { b.classList.add('fausse'); erreurs.push(it); } else bonnes++;
+        Jeu.sonner(juste ? 'bon' : 'faux');
+        var trou = app.querySelector('.trou');
+        trou.textContent = it.bonne;
+        trou.classList.add(juste ? 'ok' : 'ko');
+        if (juste) { Jeu.gagner(5, '', true); Jeu.compter('trous'); stat('trous'); }
+        var r = app.querySelector('.serie-retour');
+        r.innerHTML = '<p class="qcm-expl"><b>' + (juste ? 'Exact.' : 'Raté.') + '</b> ' + (juste ? '' : 'La bonne réponse : ' + esc(it.bonne) + '.') + '</p>' +
+          '<button type="button" class="defi-go">' + (i + 1 < items.length ? 'Phrase suivante ›' : 'Voir le bilan') + '</button>';
+        r.querySelector('button').addEventListener('click', function () { i++; if (i < items.length) afficher(); else fin(); });
+      });
+    }
+    function fin() {
+      Jeu.gagner(10, 'textes à trous');
+      if (bonnes === items.length) Jeu.confettis();
+      app.innerHTML = fil(m, 'Textes à trous') +
+        '<section class="defi defi-fin"><div class="defi-eclair">' + Icone('crayon') + '</div><h1>' + bonnes + ' / ' + items.length + '</h1>' +
+          '<p><a class="defi-go" href="#/' + m.id + '/trous" data-rejouer>Nouvelles phrases</a></p></section>' +
+        (erreurs.length ? '<h2 class="titre-section">À retenir</h2><div class="defi-erreurs">' + erreurs.map(function (it) {
+          return '<div class="defi-erreur"><p>' + esc(it.phrase).replace('___', '<b class="trou ok">' + esc(it.bonne) + '</b>') + '</p>' +
+            '<a href="#/' + m.id + '/' + it.f.id + '">Revoir la fiche « ' + esc(it.f.titre) + ' » ›</a></div>';
+        }).join('') + '</div>' : '');
+      relancer(app, '#/' + m.id + '/trous');
+    }
+    afficher();
+  }
+
+  // ---------- Examen blanc ----------
+
+  function pageExamen(app, m) {
+    document.title = 'Examen blanc · ' + m.nom;
+    var banque = Jeu.questionsMatiere(m.id), n = Math.min(20, banque.length), limite = n * 30;
+    var best = Jeu.etat().best['examen:' + m.id];
+    app.innerHTML = fil(m, 'Examen blanc') +
+      '<section class="defi defi-accueil" style="--c:' + m.couleur + '">' +
+        '<div class="defi-eclair">' + Icone('copie') + '</div><h1>Examen blanc · ' + esc(m.nom) + '</h1>' +
+        '<p><b>' + n + ' questions</b> en <b>' + mmss(limite) + '</b> minutes, toutes les fiches de la matière.</p>' +
+        '<ul><li>Pas de correction pendant l’épreuve, comme le jour J</li><li>À la fin : ta note sur 20 et ton bilan par chapitre</li><li>Les erreurs partent dans ta révision</li></ul>' +
+        (best ? '<p class="defi-record">Ta meilleure note : <b>' + best[0] + '/20</b></p>' : '') +
+        '<button type="button" class="defi-go">Commencer l’examen</button>' +
+      '</section>';
+    app.querySelector('.defi-go').addEventListener('click', function () {
+      serie(app, {
+        titre: 'Examen blanc', m: m, items: melanger(banque).slice(0, n), corrige: false, limite: limite, rejouer: '#/' + m.id + '/examen', pasDeScore: true,
+        fin: function (r) {
+          var note = Math.round(r.bonnes / n * 40) / 2; // au demi-point
+          var b = Jeu.etat().best['examen:' + m.id];
+          if (!b || note > b[0]) Jeu.etat().best['examen:' + m.id] = [note, 20];
+          stat('examens');
+          if (note >= 15) Jeu.debloquer('examen-15');
+          Jeu.compter('examen');
+          Jeu.gagner(Math.round(note * 3), 'examen blanc');
+          if (note >= 16) Jeu.confettis();
+          // Bilan par chapitre (fiche)
+          var parFiche = {};
+          r.reponses.forEach(function (x) {
+            var p = parFiche[x.it.f.id] || (parFiche[x.it.f.id] = { f: x.it.f, b: 0, t: 0 });
+            p.t++; if (x.juste) p.b++;
+          });
+          var lignes = Object.keys(parFiche).map(function (k) { return parFiche[k]; }).sort(function (a, b) { return a.b / a.t - b.b / b.t; });
+          return '<p class="note-examen">' + String(note).replace('.', ',') + '<small>/20</small></p>' +
+            '<p>' + (r.horsTemps ? 'Temps écoulé : les questions sans réponse comptent comme fausses. ' : '') +
+            (note >= 16 ? 'Excellent, tu es prêt.' : note >= 12 ? 'Bien, encore quelques points à consolider.' : note >= 10 ? 'C’est juste : revois les chapitres en rouge.' : 'Reprends les fiches en rouge, puis retente.') + '</p>' +
+            '<div class="table-wrap"><table class="bilan"><tr><th>Chapitre</th><th>Score</th></tr>' + lignes.map(function (p) {
+              var r2 = p.b / p.t;
+              return '<tr class="' + (r2 >= 0.75 ? 'bon' : r2 >= 0.5 ? 'moyen' : 'faible') + '"><td><a href="#/' + m.id + '/' + p.f.id + '">' + esc(p.f.titre) + '</a></td><td>' + p.b + '/' + p.t + '</td></tr>';
+            }).join('') + '</table></div>';
+        }
+      });
+    });
+  }
+
+  // ---------- L'essentiel en 1 minute ----------
+
+  function encadreEssentiel(f) {
+    var t = R.essentiel && R.essentiel[f.id];
+    if (!t) return '';
+    return '<aside class="essentiel"><div class="essentiel-titre">' + Icone('chrono') + ' L’essentiel en 1 minute</div><ul>' +
+      t.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></aside>';
+  }
+
+  function pageExpress(app) {
+    document.title = 'L’essentiel en 1 minute · Révisions BTS MCO';
+    var html = R.matieres.map(function (m) {
+      var fs = fichesDe(m.id).filter(function (f) { return R.essentiel && R.essentiel[f.id]; });
+      if (!fs.length) return '';
+      return '<h2 class="titre-section titre-matiere" style="--c:' + m.couleur + '">' + esc(m.nom) + '</h2>' + fs.map(function (f) {
+        return '<div class="express-fiche" style="--c:' + m.couleur + '"><a href="#/' + m.id + '/' + f.id + '"><b>' + esc(f.titre) + '</b> ›</a><ul>' +
+          R.essentiel[f.id].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+      }).join('');
+    }).join('');
+    app.innerHTML = '<nav class="fil"><a href="#/">Matières</a> › L’essentiel en 1 minute</nav>' +
+      '<section class="express-tete"><div class="defi-eclair">' + Icone('chrono') + '</div><h1>L’essentiel en 1 minute</h1>' +
+      '<p>Les 3 choses à retenir de chaque fiche. Parfait juste avant l’épreuve.</p>' +
+      '<p><button type="button" class="imprimer-btn">' + Icone('imprimante') + ' Imprimer / PDF</button></p></section>' + html +
+      '<p class="express-fin"><button type="button" class="defi-go">J’ai tout relu ✓</button></p>';
+    app.querySelector('.imprimer-btn').addEventListener('click', function () { Composants.imprimer('L’essentiel en 1 minute', 'Les 3 points clés de chaque fiche', html); });
+    app.querySelector('.express-fin button').addEventListener('click', function (e) {
+      Jeu.compter('express');
+      Jeu.debloquer('express');
+      if (!Jeu.etat().corr['express-' + Jeu.jour()]) { Jeu.etat().corr['express-' + Jeu.jour()] = true; Jeu.gagner(15, 'révision express'); }
+      e.target.disabled = true;
+      e.target.textContent = '✓ Relu aujourd’hui';
+    });
+  }
+
+  // Les missions d'entraînement mènent à l'onglet « S'entraîner » de la première matière qui a du contenu.
+  var LIEN_ENT = '#/' + ((R.matieres.filter(function (x) { return Jeu.questionsMatiere(x.id).length; })[0] || R.matieres[0]).id) + '/entrainement';
+
+  // ---------- Badges et missions de ce lot ----------
+
+  Jeu.ajouterBadges([
+    ['cartes-50', Icone('cartes'), 'Mémoire vive', 'Revoir 50 cartes mémo'],
+    ['ordre-3', Icone('liste'), 'Méthodique', 'Remettre 3 listes dans l’ordre sans erreur'],
+    ['trous-20', Icone('crayon'), 'Plume affûtée', 'Compléter 20 textes à trous'],
+    ['examen-15', Icone('copie'), 'Prêt pour le jour J', 'Avoir 15/20 ou plus à un examen blanc'],
+    ['express', Icone('chrono'), 'Révision express', 'Relire l’essentiel en 1 minute']
+  ], function (E) {
+    return {
+      'cartes-50': (E.stats.cartes || 0) >= 50,
+      'ordre-3': (E.stats.ordresParfaits || 0) >= 3,
+      'trous-20': (E.stats.trous || 0) >= 20
+    };
+  });
+  Jeu.ajouterMissions([
+    { id: 'cartes', txt: 'Faire un paquet de cartes mémo', cle: 'cartes', obj: 1, lien: LIEN_ENT },
+    { id: 'ordre', txt: 'Remettre 2 listes dans l’ordre', cle: 'ordre', obj: 2, lien: LIEN_ENT },
+    { id: 'trous', txt: 'Compléter 5 textes à trous', cle: 'trous', obj: 5, lien: LIEN_ENT },
+    { id: 'examen', txt: 'Passer un examen blanc', cle: 'examen', obj: 1, lien: LIEN_ENT },
+    { id: 'express', txt: 'Relire l’essentiel en 1 minute', cle: 'express', obj: 1, lien: '#/express' }
+  ]);
+
+  // Pages ajoutées par d'autres modules : #/<matière>/<nom> et #/<nom>.
+  var pagesMatiere = {}, pagesGlobales = {};
+  var arrets = [];
+
+  return {
+    ajouterPage: function (nom, fn) { pagesMatiere[nom] = fn; },
+    page: function (nom) { return pagesMatiere[nom]; },
+    ajouterPageGlobale: function (nom, fn) { pagesGlobales[nom] = fn; },
+    pageGlobale: function (nom) { return pagesGlobales[nom]; },
+    surQuitter: function (fn) { arrets.push(fn); },
+    quitterTout: function () { quitter(); clavier = null; arrets.forEach(function (fn) { fn(); }); },
+    serie: serie, matiere: matiere, quitter: quitter, hub: hub, ajouterActivite: ajouterActivite, lienEntrainement: LIEN_ENT,
+    cartesDe: cartesDe, etatCartes: etatCartes, listesDe: listesDe, trousDe: trousDe, fil: fil, stat: stat, relancer: relancer,
+    pageCartes: pageCartes, TOUT: TOUT, pageOrdre: pageOrdre, pageTrous: pageTrous, pageExamen: pageExamen,
+    pageExpress: pageExpress, encadreEssentiel: encadreEssentiel,
+    definirClavier: function (fn) { clavier = fn; }
+  };
+})();
+;
+
+// ===== jeux.js =====
+// Jeux : le magasin Sport'Tours qui s'agrandit, le boss de matière, le duel à deux,
+// la chasse à l'erreur et le memory. S'appuie sur Jeu (progression) et Activites (pages, série).
+var Jeux = (function () {
+  'use strict';
+
+  var esc = Jeu.esc, melanger = Jeu.melanger;
+  var fil = Activites.fil, stat = Activites.stat, relancer = Activites.relancer;
+  function fichesDe(id) { return R.fiches.filter(function (f) { return f.matiere === id; }); }
+  function sansBalises(h) { var d = document.createElement('div'); d.innerHTML = h; return d.textContent; }
+
+  var minuteur = null;
+  function stop() { if (minuteur) { clearInterval(minuteur); minuteur = null; } }
+  Activites.surQuitter(stop);
+
+  // ---------- Le magasin Sport'Tours ----------
+  // Chaque grade ajoute un élément au dessin.
+
+  var ETAPES = ['La boutique ouvre', 'Premiers rayons', 'Une vitrine habillée', 'Le rayon ballons',
+    'Un store tout neuf', 'Des plantes à l’entrée', 'Une enseigne lumineuse', 'L’étoile du centre-ville'];
+
+  // Personnalisation (réglages.magasin) : couleur de l'enseigne, sport en vitrine, nom du magasin.
+  // Certaines options se débloquent avec le grade.
+  var COULEURS_MAG = [
+    { id: 'nuit', nom: 'Bleu nuit', c: '#172340', niv: 1 },
+    { id: 'rouge', nom: 'Rouge', c: '#a8322a', niv: 2 },
+    { id: 'vert', nom: 'Vert sapin', c: '#1d6b4f', niv: 3 },
+    { id: 'violet', nom: 'Violet', c: '#5a3d8f', niv: 5 },
+    { id: 'or', nom: 'Doré', c: '#a87412', niv: 7 }
+  ];
+  var SPORTS_MAG = [
+    { id: 'running', nom: 'Running', maillot: '#e8a33d', niv: 1 },
+    { id: 'foot', nom: 'Football', maillot: '#2f5fb3', niv: 2 },
+    { id: 'basket', nom: 'Basket', maillot: '#b85c1e', niv: 4 },
+    { id: 'tennis', nom: 'Tennis', maillot: '#f5f2ec', niv: 6 }
+  ];
+  function reglagesMag() { var r = Jeu.etat().reglages || {}; return r.magasin || {}; }
+  function trouver(t, id) { return t.filter(function (x) { return x.id === id; })[0] || t[0]; }
+
+  // Petit objet du sport choisi, dessiné en (x, y).
+  function objetSport(sport, x, y) {
+    if (sport === 'basket') return '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="#e39158" stroke="#172340" stroke-width="1"/><path d="M' + (x - 5.5) + ' ' + y + 'h11M' + x + ' ' + (y - 5.5) + 'v11" stroke="#172340" stroke-width=".8"/>';
+    if (sport === 'tennis') return '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="#d7e84a" stroke="#172340" stroke-width="1"/><path d="M' + (x - 4) + ' ' + (y - 2) + 'q4 2 8 0" stroke="#fff" fill="none" stroke-width="1"/>';
+    if (sport === 'running') return '<path d="M' + (x - 7) + ' ' + (y + 3) + 'h13l2-4-6-2-3-3h-4z" fill="#e8a33d" stroke="#172340" stroke-width="1"/>';
+    return '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="#fff" stroke="#172340" stroke-width="1"/><path d="M' + x + ' ' + (y - 2) + 'l2 1.5-.8 2.3h-2.4L' + (x - 2) + ' ' + (y - .5) + 'z" fill="#172340"/>';
+  }
+
+  function magasinSVG(n, opts) {
+    opts = opts || reglagesMag();
+    var coul = trouver(COULEURS_MAG, opts.couleur).c, sport = trouver(SPORTS_MAG, opts.sport);
+    var nom = (opts.nom || 'Sport’Tours').toUpperCase().slice(0, 14);
+    var s = '<svg class="magasin-svg" viewBox="0 0 320 190" role="img" aria-label="Le magasin ' + esc(nom) + ', niveau ' + n + '">';
+    s += '<rect x="0" y="160" width="320" height="30" fill="#cfc7b6"/><path d="M0 160h320" stroke="#b5ac98" stroke-width="2"/>';
+    if (n >= 8) s += '<path d="M160 6l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#e8a33d" class="mag-etoile"/>' +
+      '<path d="M60 42V22l18 6-18 6M260 42V22l-18 6 18 6" fill="#b85c1e" stroke="#172340" stroke-width="1.5"/>';
+    s += '<rect x="40" y="50" width="240" height="110" fill="#f5f2ec" stroke="#172340" stroke-width="2"/>' +
+      '<rect x="34" y="42" width="252" height="12" rx="2" fill="' + coul + '"/>';
+    if (n >= 7) {
+      var c = ['#e8a33d', '#f5f2ec', '#5cc2b4', '#e39158'];
+      for (var i = 0; i < 12; i++) s += '<circle class="mag-guirlande" cx="' + (46 + i * 21) + '" cy="58" r="3" fill="' + c[i % 4] + '" style="animation-delay:' + (i * 0.15) + 's"/>';
+    }
+    var taille = nom.length > 11 ? 10 : 12;
+    s += '<rect x="96" y="60" width="128" height="22" rx="4" fill="' + coul + '"' + (n >= 7 ? ' class="mag-neon"' : '') + '/>' +
+      '<text x="160" y="75.5" text-anchor="middle" font-family="DM Sans, system-ui, sans-serif" font-size="' + taille + '" font-weight="700" letter-spacing="1.2" fill="' + (n >= 7 ? '#ffd27a' : '#e8a33d') + '">' + esc(nom) + '</text>';
+    if (n >= 5) {
+      for (var k = 0; k < 11; k++) s += '<path d="M' + (50 + k * 20) + ' 86h20v8a10 6 0 0 1-20 0z" fill="' + (k % 2 ? '#f5f2ec' : '#b85c1e') + '" stroke="#172340" stroke-width="1"/>';
+    }
+    // vitrines et porte
+    s += '<rect x="56" y="100" width="72" height="50" fill="#cfe3f2" stroke="#172340" stroke-width="2"/>' +
+      '<rect x="192" y="100" width="72" height="50" fill="#cfe3f2" stroke="#172340" stroke-width="2"/>' +
+      '<rect x="142" y="102" width="36" height="58" fill="#2d3f6b" stroke="#172340" stroke-width="2"/><circle cx="171" cy="132" r="2" fill="#e8a33d"/>';
+    if (n >= 2) s += '<path d="M60 118h64M60 134h64" stroke="#8a93a6" stroke-width="2"/>' +
+      '<rect x="64" y="108" width="10" height="10" fill="#2f5fb3"/><rect x="78" y="111" width="8" height="7" fill="#1d6b6b"/><rect x="90" y="106" width="12" height="12" fill="#e8a33d"/>' +
+      '<rect x="68" y="124" width="12" height="10" fill="#6b4fa0"/><rect x="84" y="127" width="9" height="7" fill="#b85c1e"/>';
+    if (n >= 3) s += '<circle cx="228" cy="112" r="6" fill="#e9c9a8" stroke="#172340" stroke-width="1"/>' +
+      '<path d="M218 146l3-26h14l3 26z" fill="' + sport.maillot + '" stroke="#172340" stroke-width="1"/><path d="M215 126l6-6M241 126l-6-6" stroke="#172340" stroke-width="2"/>';
+    if (n >= 4) s += objetSport(sport.id, 104, 143) + objetSport(sport.id, 117, 143) + objetSport(sport.id, 250, 143);
+    if (n >= 6) s += '<rect x="128" y="150" width="10" height="10" fill="#b85c1e"/><circle cx="133" cy="146" r="7" fill="#2fa36b"/>' +
+      '<rect x="182" y="150" width="10" height="10" fill="#b85c1e"/><circle cx="187" cy="146" r="7" fill="#2fa36b"/>';
+    return s + '</svg>';
+  }
+
+  function magasin(cible, mini) {
+    if (!cible) return;
+    var nv = Jeu.niveau(Jeu.etat().xp).n, n = Math.min(nv, ETAPES.length);
+    cible.innerHTML = '<div class="magasin' + (mini ? ' mini' : '') + '">' + magasinSVG(n) +
+      '<div class="magasin-txt"><b>Ton magasin : ' + esc(ETAPES[n - 1]) + '</b>' +
+      (n < ETAPES.length ? '<span>Niveau ' + (n + 1) + ' : ' + esc(ETAPES[n]).toLowerCase() + '</span>' : '<span>Le magasin est au complet</span>') +
+      (mini ? '' : '<button type="button" class="installer-btn secondaire mag-perso">' + Icone('palette') + ' Personnaliser</button>') +
+      '</div></div>' + (mini ? '' : '<div class="mag-panneau" hidden></div>');
+    if (mini) return;
+    var panneau = cible.querySelector('.mag-panneau');
+    cible.querySelector('.mag-perso').addEventListener('click', function () {
+      panneau.hidden = !panneau.hidden;
+      if (!panneau.hidden) remplirPanneau();
+    });
+    // Un seul écouteur sur le panneau (posé une fois) : le contenu, lui, est redessiné à chaque choix.
+    panneau.addEventListener('click', clic);
+    function remplirPanneau() {
+      var r = reglagesMag();
+      panneau.innerHTML =
+        '<div class="mag-choix"><b>Couleur de l’enseigne</b><div class="mag-pastilles">' + COULEURS_MAG.map(function (x) {
+          var ok = nv >= x.niv;
+          return '<button type="button" data-couleur="' + x.id + '" class="pastille' + ((r.couleur || 'nuit') === x.id ? ' actif' : '') + '"' + (ok ? '' : ' disabled') +
+            ' style="--p:' + x.c + '" title="' + x.nom + (ok ? '' : ' (niveau ' + x.niv + ')') + '">' + (ok ? '' : Icone('cadenas')) + '</button>';
+        }).join('') + '</div></div>' +
+        '<div class="mag-choix"><b>Sport en vitrine</b><div class="mag-sports">' + SPORTS_MAG.map(function (x) {
+          var ok = nv >= x.niv;
+          return '<button type="button" data-sport="' + x.id + '"' + ((r.sport || 'running') === x.id ? ' class="actif"' : '') + (ok ? '' : ' disabled') + '>' + (ok ? '' : Icone('cadenas') + ' ') + x.nom + (ok ? '' : ' · niv. ' + x.niv) + '</button>';
+        }).join('') + '</div></div>' +
+        '<label class="mag-choix"><b>Nom du magasin</b><input maxlength="14" value="' + esc(r.nom || '') + '" placeholder="Sport’Tours"></label>';
+      panneau.querySelector('input').addEventListener('input', function (e) { enregistrer({ nom: e.target.value.trim() }); });
+    }
+    function clic(e) {
+      var b = e.target.closest('[data-couleur],[data-sport]');
+      if (!b || b.disabled) return;
+      enregistrer(b.dataset.couleur ? { couleur: b.dataset.couleur } : { sport: b.dataset.sport });
+      remplirPanneau();
+    }
+    function enregistrer(o) {
+      var E = Jeu.etat();
+      E.reglages = E.reglages || {};
+      var r = E.reglages.magasin = E.reglages.magasin || {};
+      for (var k in o) r[k] = o[k];
+      Jeu.sauver();
+      cible.querySelector('.magasin-svg').outerHTML = magasinSVG(n);
+    }
+  }
+  Jeu.surProfil(function (app) { magasin(app.querySelector('#magasin')); });
+
+  // ---------- Boss de matière ----------
+
+  var BOSS = {
+    drcv: ['drcv', 'Le client impossible'],
+    adoc: ['adoc', 'Le chef de rayon pointilleux'],
+    management: ['management', 'Le DRH exigeant'],
+    gestion: ['gestion', 'Le contrôleur de gestion'],
+    anglais: ['anglais', 'The British buyer'],
+    cejm: ['cejm', 'L’économiste sceptique'],
+    cultureg: ['cultureg', 'Le roi du canular']
+  };
+  function bossDe(m) { var b = BOSS[m.id] || ['couronne', 'Le boss']; return [Icone(b[0]), b[1]]; }
+
+  function pageBoss(app, m) {
+    var b = bossDe(m), banque = Jeu.questionsMatiere(m.id), n = Math.min(10, banque.length);
+    document.title = 'Boss · ' + m.nom;
+    var battu = Jeu.etat().badges['boss-' + m.id];
+    app.innerHTML = fil(m, 'Boss') +
+      '<section class="defi defi-accueil boss" style="--c:' + m.couleur + '">' +
+        '<div class="boss-ico">' + b[0] + '</div><h1>' + esc(b[1]) + '</h1>' +
+        '<p>' + n + ' questions de ' + esc(m.nom) + '. <b>Une seule erreur et c’est perdu.</b></p>' +
+        '<p>Bats-le pour gagner <b>100 XP</b> et le badge « Maître ' + esc(m.nom) + ' ».</p>' +
+        (battu ? '<p class="defi-record">' + Icone('couronne') + ' Déjà battu le ' + battu.split('-').reverse().join('/') + '</p>' : '') +
+        '<button type="button" class="defi-go">Affronter le boss</button>' +
+      '</section>';
+    app.querySelector('.defi-go').addEventListener('click', function () {
+      Activites.serie(app, {
+        titre: b[1], m: m, items: melanger(banque).slice(0, n), stopErreur: true, rejouer: '#/' + m.id + '/boss', pasDeListe: false,
+        bandeau: function (r) {
+          var pv = Math.round((n - r.bonnes) / n * 100);
+          return '<div class="boss-barre" style="--c:' + m.couleur + '"><span class="boss-ico petit">' + b[0] + '</span><span class="boss-pv"><i style="width:' + pv + '%"></i></span><b>' + (n - r.bonnes) + ' PV</b></div>';
+        },
+        fin: function (r) {
+          stat('boss');
+          Jeu.compter('boss');
+          if (!r.perdu && r.bonnes === n) {
+            Jeu.debloquer('boss-' + m.id);
+            Jeu.compter('bossGagne');
+            Jeu.gagner(100, 'boss vaincu');
+            Jeu.confettis();
+            return '<p class="boss-victoire">' + Icone('couronne') + ' ' + esc(b[1]) + ' est vaincu</p>';
+          }
+          Jeu.gagner(r.bonnes * 3, 'combat');
+          return '<p>' + esc(b[1]) + ' t’a eu à la question ' + r.total + '. Il lui restait ' + (n - r.bonnes) + ' PV.</p>';
+        }
+      });
+    });
+  }
+
+  // ---------- Duel à deux sur le même téléphone ----------
+
+  var DUREE_DUEL = 20;
+  function pageDuel(app) {
+    document.title = 'Duel · Révisions BTS MCO';
+    var noms = (Jeu.etat().duelNoms || ['Joueur 1', 'Joueur 2']);
+    var options = '<option value="">Toutes les matières</option>' + R.matieres.filter(function (m) { return Jeu.questionsMatiere(m.id).length; })
+      .map(function (m) { return '<option value="' + m.id + '">' + esc(m.nom) + '</option>'; }).join('');
+    app.innerHTML = '<nav class="fil"><a href="#/">Matières</a> › Duel</nav>' +
+      '<section class="defi defi-accueil duel-accueil">' +
+        '<div class="defi-eclair">' + Icone('epees') + '</div><h1>Duel</h1>' +
+        '<p>Deux joueurs, un seul téléphone. Chacun répond à son tour, 20 secondes par question. Le plus rapide et le plus juste gagne.</p>' +
+        '<div class="duel-form">' +
+          '<label><span><i class="point-j j0"></i>Joueur 1</span><input id="j1" maxlength="16" value="' + esc(noms[0]) + '"></label>' +
+          '<label><span><i class="point-j j1"></i>Joueur 2</span><input id="j2" maxlength="16" value="' + esc(noms[1]) + '"></label>' +
+          '<label><span>Matière</span><select id="dm">' + options + '</select></label>' +
+          '<label><span>Questions par joueur</span><select id="dn"><option>3</option><option selected>5</option><option>8</option></select></label>' +
+        '</div>' +
+        '<button type="button" class="defi-go">Lancer le duel</button>' +
+      '</section>';
+    app.querySelector('.defi-go').addEventListener('click', function () {
+      var j = [app.querySelector('#j1').value.trim() || 'Joueur 1', app.querySelector('#j2').value.trim() || 'Joueur 2'];
+      Jeu.etat().duelNoms = j; Jeu.sauver();
+      var mid = app.querySelector('#dm').value, n = +app.querySelector('#dn').value;
+      var pool = mid ? Jeu.questionsMatiere(mid) : Jeu.questions();
+      jouerDuel(app, j, melanger(pool).slice(0, Math.min(n * 2, pool.length - pool.length % 2)));
+    });
+  }
+
+  function jouerDuel(app, joueurs, qs) {
+    var i = 0, scores = [0, 0], bonnes = [0, 0];
+    function question() {
+      stop();
+      var it = qs[i], t = i % 2, m = Activites.matiere(it.f.matiere);
+      var reps = melanger(it.q[1].map(function (r, k) { return { txt: r, ok: k === 0 }; }));
+      app.innerHTML = '<nav class="fil"><a href="#/">Matières</a> › Duel</nav>' +
+        '<section class="defi duel">' +
+          '<div class="duel-scores">' + [0, 1].map(function (p) {
+            return '<div class="duel-j j' + p + (p === t ? ' actif' : '') + '"><span>' + '<i class="point-j j' + p + '"></i>' + esc(joueurs[p]) + '</span><b>' + scores[p] + '</b></div>';
+          }).join('') + '</div>' +
+          '<p class="duel-tour">À toi, <b>' + esc(joueurs[t]) + '</b> · question ' + (Math.floor(i / 2) + 1) + '/' + (qs.length / 2) + '</p>' +
+          '<div class="defi-temps"><i></i></div>' +
+          '<span class="defi-tag" style="--c:' + m.couleur + '">' + esc(m.nom) + '</span>' +
+          '<h2 class="defi-q">' + it.q[0] + '</h2>' +
+          '<div class="qcm-reps defi-reps">' + reps.map(function (r, k) {
+            return '<button type="button" data-ok="' + (r.ok ? 1 : 0) + '"><span class="qcm-lettre">' + 'ABCD'[k] + '</span>' + r.txt + '</button>';
+          }).join('') + '</div>' +
+          '<p class="defi-retour" aria-live="polite"></p>' +
+        '</section>';
+      var debut = Date.now(), barre = app.querySelector('.defi-temps i'), fini = false;
+      function repondre(b) {
+        if (fini) return;
+        fini = true; stop();
+        var juste = !!b && b.dataset.ok === '1', reste = Math.max(0, DUREE_DUEL - (Date.now() - debut) / 1000);
+        Array.prototype.forEach.call(app.querySelectorAll('.defi-reps button'), function (x) { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('bonne'); });
+        var ret = app.querySelector('.defi-retour');
+        if (juste) {
+          var pts = 100 + Math.round(reste * 5);
+          scores[t] += pts; bonnes[t]++;
+          Jeu.sonner('bon');
+          b.classList.add('bonne');
+          ret.innerHTML = '<b>+' + pts + ' pts pour ' + esc(joueurs[t]) + '</b>';
+        } else {
+          if (b) b.classList.add('fausse');
+          Jeu.sonner('faux');
+          ret.innerHTML = '<b>' + (b ? 'Raté' : 'Temps écoulé') + '</b> · réponse : ' + it.q[1][0];
+        }
+        Jeu.apres(juste ? 1100 : 1900, function () { i++; if (i < qs.length) question(); else fin(); });
+      }
+      app.querySelector('.defi-reps').addEventListener('click', function (e) { var b = e.target.closest('button[data-ok]'); if (b) repondre(b); });
+      minuteur = setInterval(function () {
+        var s = (Date.now() - debut) / 1000;
+        barre.style.transform = 'scaleX(' + Math.max(0, 1 - s / DUREE_DUEL) + ')';
+        barre.classList.toggle('urgent', s > DUREE_DUEL - 5);
+        if (s >= DUREE_DUEL) repondre(null);
+      }, 100);
+    }
+    function fin() {
+      stop();
+      stat('duels');
+      Jeu.compter('duel');
+      Jeu.gagner(20, 'duel');
+      Jeu.confettis();
+      var g = scores[0] === scores[1] ? -1 : scores[0] > scores[1] ? 0 : 1;
+      app.innerHTML = '<nav class="fil"><a href="#/">Matières</a> › Duel</nav>' +
+        '<section class="defi defi-fin duel-fin"><div class="defi-eclair">' + (g < 0 ? Icone('egalite') : Icone('trophee')) + '</div>' +
+          '<h1>' + (g < 0 ? 'Égalité parfaite' : esc(joueurs[g]) + ' gagne') + '</h1>' +
+          '<div class="duel-scores">' + [0, 1].map(function (p) {
+            return '<div class="duel-j j' + p + (p === g ? ' actif' : '') + '"><span>' + '<i class="point-j j' + p + '"></i>' + esc(joueurs[p]) + '</span><b>' + scores[p] + '</b><small>' + bonnes[p] + '/' + qs.length / 2 + ' justes</small></div>';
+          }).join('') + '</div>' +
+          '<p><a class="defi-go" href="#/duel" data-rejouer>Revanche</a></p></section>';
+      relancer(app, '#/duel');
+    }
+    if (!qs.length) { app.innerHTML = '<p class="vide">Pas de questions disponibles.</p>'; return; }
+    question();
+  }
+
+  // ---------- Chasse à l'erreur ----------
+
+  function chasseDe(m) {
+    var t = [];
+    fichesDe(m.id).forEach(function (f) { ((R.chasse && R.chasse[f.id]) || []).forEach(function (p) { t.push({ vrai: p[0], faux: p[1], f: f }); }); });
+    return t;
+  }
+
+  function pageChasse(app, m) {
+    document.title = 'Chasse à l’erreur · ' + m.nom;
+    var pool = melanger(chasseDe(m)), n = Math.min(6, pool.length), k = Math.max(1, Math.min(3, Math.floor(n / 2)));
+    if (n < 2) { app.innerHTML = fil(m, 'Chasse à l’erreur') + '<p class="vide">Pas assez d’affirmations pour cette matière.</p>'; return; }
+    var items = pool.slice(0, n), truques = melanger(items.map(function (x, i) { return i; })).slice(0, k);
+    items.forEach(function (x, i) { x.truque = truques.indexOf(i) >= 0; x.choisi = false; });
+    app.innerHTML = fil(m, 'Chasse à l’erreur') +
+      '<section class="defi chasse" style="--c:' + m.couleur + '">' +
+        '<div class="defi-haut"><span>' + Icone('loupe') + ' Chasse à l’erreur</span><span class="defi-score">' + k + ' erreurs cachées</span></div>' +
+        '<p class="ordre-aide">Une fiche a été truquée : <b>' + k + ' affirmations sont fausses</b>. Touche celles que tu crois fausses, puis valide.</p>' +
+        '<div class="chasse-liste">' + items.map(function (x, i) {
+          return '<button type="button" class="chasse-item" data-i="' + i + '"><span class="chasse-case"></span><span>' + esc(x.truque ? x.faux : x.vrai) + '</span></button>';
+        }).join('') + '</div>' +
+        '<button type="button" class="defi-go chasse-valider">Valider (<span>0</span>/' + k + ')</button>' +
+        '<div class="serie-retour"></div>' +
+      '</section>';
+    var liste = app.querySelector('.chasse-liste'), valider = app.querySelector('.chasse-valider'), fini = false;
+    liste.addEventListener('click', function (e) {
+      var b = e.target.closest('.chasse-item');
+      if (!b || fini) return;
+      var x = items[+b.dataset.i];
+      x.choisi = !x.choisi;
+      b.classList.toggle('choisi', x.choisi);
+      valider.querySelector('span').textContent = items.filter(function (y) { return y.choisi; }).length;
+    });
+    valider.addEventListener('click', function () {
+      if (fini) return;
+      fini = true;
+      var trouvees = 0, alertes = 0;
+      items.forEach(function (x, i) {
+        var b = liste.children[i], etat;
+        if (x.truque && x.choisi) { trouvees++; etat = 'trouvee'; }
+        else if (x.truque) etat = 'ratee';
+        else if (x.choisi) { alertes++; etat = 'alerte'; }
+        else etat = 'ok';
+        b.classList.add(etat);
+        b.disabled = true;
+        if (x.truque) b.insertAdjacentHTML('beforeend', '<span class="chasse-vrai">' + (etat === 'trouvee' ? '✓ Bien vu. ' : '✗ Erreur ratée. ') + 'Vrai : ' + esc(x.vrai) + '</span>');
+        else if (x.choisi) b.insertAdjacentHTML('beforeend', '<span class="chasse-vrai">C’était vrai.</span>');
+      });
+      valider.hidden = true;
+      var parfait = trouvees === k && !alertes;
+      stat('chasses');
+      Jeu.compter('chasse');
+      Jeu.gagner(trouvees * 5 + (parfait ? 15 : 0), parfait ? 'chasse parfaite' : 'chasse à l’erreur');
+      if (parfait) { Jeu.debloquer('detective'); Jeu.confettis(); }
+      app.querySelector('.serie-retour').innerHTML = '<p class="qcm-expl"><b>' + trouvees + '/' + k + ' erreurs trouvées</b>' +
+        (alertes ? ', ' + alertes + ' fausse' + (alertes > 1 ? 's' : '') + ' alerte' + (alertes > 1 ? 's' : '') : '') + (parfait ? ' : enquête parfaite' : '') + '.</p>' +
+        '<a class="defi-go" href="#/' + m.id + '/chasse" data-rejouer>Nouvelle enquête</a>';
+      relancer(app, '#/' + m.id + '/chasse');
+    });
+  }
+
+  // ---------- Memory : retrouver les paires notion ↔ définition ----------
+
+  function pairesDe(m) {
+    var vus = {};
+    return Activites.cartesDe(m).filter(function (c) {
+      var r = sansBalises(c.recto).trim(), v = sansBalises(c.verso).trim();
+      // Pas de lettre seule (SONCASE), pas de question (« À quoi servent-elles ? ») : il faut une notion qui se suffit.
+      if (r.length <= 2 || r.length > 40 || /\?$/.test(r) || v.length > 85 || vus[r]) return false;
+      vus[r] = true;
+      return true;
+    });
+  }
+
+  function pageMemory(app, m) {
+    document.title = 'Memory · ' + m.nom;
+    var paires = melanger(pairesDe(m)).slice(0, 6);
+    if (paires.length < 3) { app.innerHTML = fil(m, 'Memory') + '<p class="vide">Pas assez de notions pour un memory.</p>'; return; }
+    var tuiles = melanger([].concat.apply([], paires.map(function (p, k) {
+      return [{ k: k, txt: sansBalises(p.recto), type: 'notion' }, { k: k, txt: sansBalises(p.verso), type: 'def' }];
+    })));
+    var retournees = [], trouvees = 0, coups = 0, debut = Date.now(), bloque = false;
+    app.innerHTML = fil(m, 'Memory') +
+      '<section class="defi memory" style="--c:' + m.couleur + '">' +
+        '<div class="defi-haut"><span>' + Icone('memory') + ' Memory</span><span class="memory-coups">0 coup</span><span class="defi-score memory-temps">0 s</span></div>' +
+        '<p class="ordre-aide">Retrouve les ' + paires.length + ' paires : une notion et sa définition.</p>' +
+        '<div class="memory-grille">' + tuiles.map(function (t, i) {
+          return '<button type="button" class="tuile ' + t.type + '" data-i="' + i + '"><span class="tuile-dos">?</span><span class="tuile-face">' + esc(t.txt) + '</span></button>';
+        }).join('') + '</div><div class="serie-retour"></div>' +
+      '</section>';
+    var grille = app.querySelector('.memory-grille');
+    minuteur = setInterval(function () {
+      var e = app.querySelector('.memory-temps');
+      if (e) e.textContent = Math.round((Date.now() - debut) / 1000) + ' s';
+    }, 1000);
+    grille.addEventListener('click', function (e) {
+      var b = e.target.closest('.tuile');
+      if (!b || bloque || b.classList.contains('visible')) return;
+      b.classList.add('visible');
+      retournees.push(b);
+      if (retournees.length < 2) return;
+      coups++;
+      app.querySelector('.memory-coups').textContent = coups + ' coup' + (coups > 1 ? 's' : '');
+      var a = tuiles[+retournees[0].dataset.i], c = tuiles[+retournees[1].dataset.i];
+      if (a.k === c.k && a.type !== c.type) {
+        retournees.forEach(function (x) { x.classList.add('trouvee'); });
+        Jeu.sonner('bon');
+        retournees = [];
+        trouvees++;
+        if (trouvees === paires.length) fin();
+      } else {
+        bloque = true;
+        retournees.forEach(function (x) { x.classList.add('rate'); });
+        Jeu.sonner('faux');
+        setTimeout(function () {
+          retournees.forEach(function (x) { x.classList.remove('visible', 'rate'); });
+          retournees = []; bloque = false;
+        }, 1000);
+      }
+    });
+    function fin() {
+      stop();
+      var s = Math.round((Date.now() - debut) / 1000), cle = 'memory:' + m.id, best = Jeu.etat().best[cle];
+      var record = !best || coups < best[0] || (coups === best[0] && s < best[1]);
+      if (record) Jeu.etat().best[cle] = [coups, s];
+      stat('memory');
+      Jeu.compter('memory');
+      if (coups <= paires.length + 3) Jeu.debloquer('memory');
+      Jeu.gagner(20 + (coups <= paires.length + 3 ? 10 : 0), 'memory');
+      Jeu.confettis();
+      app.querySelector('.serie-retour').innerHTML = '<p class="qcm-expl"><b>Bravo, ' + coups + ' coups en ' + s + ' s.</b>' +
+        (record ? ' Nouveau record pour cette matière.' : ' Record : ' + best[0] + ' coups.') + '</p>' +
+        '<a class="defi-go" href="#/' + m.id + '/memory" data-rejouer>Rejouer</a>';
+      relancer(app, '#/' + m.id + '/memory');
+    }
+  }
+
+  // ---------- Branchements ----------
+
+  Activites.ajouterPage('boss', pageBoss);
+  Activites.ajouterPage('chasse', pageChasse);
+  Activites.ajouterPage('memory', pageMemory);
+  Activites.ajouterPageGlobale('duel', pageDuel);
+
+  Activites.ajouterActivite(function (m) {
+    var n = Jeu.questionsMatiere(m.id).length, b = bossDe(m);
+    return { ico: b[0], titre: 'Boss : ' + b[1], txt: Math.min(10, n) + ' questions, aucune erreur permise', lien: '#/' + m.id + '/boss', n: n >= 5 ? n : 0 };
+  });
+  Activites.ajouterActivite(function (m) {
+    var n = chasseDe(m).length;
+    return { ico: Icone('loupe'), titre: 'Chasse à l’erreur', txt: 'Une fiche truquée : trouve les erreurs', lien: '#/' + m.id + '/chasse', n: n >= 2 ? n : 0 };
+  });
+  Activites.ajouterActivite(function (m) {
+    var n = pairesDe(m).length, best = Jeu.etat().best['memory:' + m.id];
+    return { ico: Icone('memory'), titre: 'Memory', txt: 'Retrouve les paires notion ↔ définition' + (best ? ' · record ' + best[0] + ' coups' : ''), lien: '#/' + m.id + '/memory', n: n >= 3 ? n : 0 };
+  });
+
+  Jeu.ajouterBadges(R.matieres.filter(function (m) { return Jeu.questionsMatiere(m.id).length >= 5; }).map(function (m) {
+    return ['boss-' + m.id, Icone('couronne'), 'Maître ' + m.nom, 'Battre le boss de ' + m.nom];
+  }).concat([
+    ['detective', Icone('loupe'), 'Détective', 'Trouver toutes les erreurs d’une chasse, sans fausse alerte'],
+    ['memory', Icone('memory'), 'Mémoire photographique', 'Finir un memory en peu de coups'],
+    ['duel', Icone('epees'), 'Esprit de compétition', 'Jouer un duel']
+  ]), function (E) { return { 'duel': (E.stats.duels || 0) >= 1 }; });
+  Jeu.ajouterMissions([
+    { id: 'boss', txt: 'Affronter un boss', cle: 'boss', obj: 1, lien: Activites.lienEntrainement },
+    { id: 'chasse', txt: 'Faire une chasse à l’erreur', cle: 'chasse', obj: 1, lien: Activites.lienEntrainement },
+    { id: 'memory', txt: 'Terminer un memory', cle: 'memory', obj: 1, lien: Activites.lienEntrainement }
+  ]);
+
+  return { magasin: magasin, magasinSVG: magasinSVG, COULEURS_MAG: COULEURS_MAG, SPORTS_MAG: SPORTS_MAG };
+})();
+;
+
+// ===== outils.js =====
+// Outils : mes points faibles, exercices de calcul à l'infini, transfert de progression, simulateur d'oral.
+var Outils = (function () {
+  'use strict';
+
+  var esc = Jeu.esc;
+  function fichesDe(id) { return R.fiches.filter(function (f) { return f.matiere === id; }); }
+  function fil(txt) { return '<nav class="fil"><a href="#/">Matières</a> › ' + esc(txt) + '</nav>'; }
+
+  // ---------- Mes points faibles ----------
+
+  function pageBilan(app) {
+    document.title = 'Mes points faibles · Révisions BTS MCO';
+    var E = Jeu.etat(), pf = E.parFiche || {};
+    var lignes = R.fiches.map(function (f) {
+      var t = pf[f.id] || [0, 0], best = E.best['fiche:' + f.id];
+      return { f: f, b: t[0], n: t[1], taux: t[1] ? t[0] / t[1] : null, lue: !!E.lues[f.id], best: best };
+    });
+    var testees = lignes.filter(function (l) { return l.n >= 3; });
+    var prio = testees.slice().sort(function (a, b) { return a.taux - b.taux; }).filter(function (l) { return l.taux < 0.8; }).slice(0, 3);
+    var jamais = lignes.filter(function (l) { return !l.n; });
+    var totB = lignes.reduce(function (s, l) { return s + l.b; }, 0), totN = lignes.reduce(function (s, l) { return s + l.n; }, 0);
+
+    function couleur(l) { return l.taux === null ? 'gris' : l.taux >= 0.8 ? 'vert' : l.taux >= 0.6 ? 'orange' : 'rouge'; }
+    function ligne(l) {
+      var pct = l.taux === null ? 0 : Math.round(l.taux * 100);
+      return '<a class="pf-ligne ' + couleur(l) + '" href="#/' + l.f.matiere + '/' + l.f.id + '">' +
+        '<span class="pf-titre">' + esc(l.f.titre) + (l.lue ? ' <small>✓ lue</small>' : '') + '</span>' +
+        '<span class="pf-barre"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="pf-taux">' + (l.taux === null ? (l.n ? l.b + '/' + l.n : '—') : pct + ' %') + '</span></a>';
+    }
+
+    app.innerHTML = fil('Mes points faibles') +
+      '<section class="defi defi-accueil"><div class="defi-eclair">' + Icone('cible') + '</div><h1>Mes points faibles</h1>' +
+        '<p>Ton taux de bonnes réponses par chapitre, sur tous les QCM, défis et révisions.</p>' +
+        (totN ? '<p class="pf-global">Réussite globale : <b>' + Math.round(totB / totN * 100) + ' %</b> sur ' + totN + ' réponses</p>' : '') +
+      '</section>' +
+      (prio.length ? '<h2 class="titre-section">À travailler en priorité</h2><div class="pf-prio">' + prio.map(function (l) {
+        var m = Activites.matiere(l.f.matiere);
+        return '<div class="pf-carte" style="--c:' + m.couleur + '"><span class="defi-tag">' + esc(m.nom) + '</span><b>' + esc(l.f.titre) + '</b>' +
+          '<span class="pf-carte-taux">' + Math.round(l.taux * 100) + ' % de réussite (' + l.b + '/' + l.n + ')</span>' +
+          '<span class="pf-actions"><a href="#/' + l.f.matiere + '/' + l.f.id + '">' + Icone('livre') + ' Relire la fiche</a><a href="#/' + l.f.matiere + '/cartes">' + Icone('cartes') + ' Cartes mémo</a><a href="#/revoir">' + Icone('repeter') + ' Mes erreurs</a></span></div>';
+      }).join('') + '</div>' : (totN ? '<p class="vide">Aucun chapitre sous 80 % (avec au moins 3 réponses).</p>' : '<p class="vide">Fais quelques QCM ou un Défi éclair : ton bilan apparaîtra ici.</p>')) +
+      R.matieres.filter(function (m) { return fichesDe(m.id).length; }).map(function (m) {
+        return '<h2 class="titre-section titre-matiere" style="--c:' + m.couleur + '">' + esc(m.nom) + '</h2><div class="pf-liste">' +
+          lignes.filter(function (l) { return l.f.matiere === m.id; }).map(ligne).join('') + '</div>';
+      }).join('') +
+      (jamais.length && totN ? '<p class="astuce">Pas encore testé : ' + jamais.map(function (l) { return esc(l.f.titre); }).join(', ') + '.</p>' : '') +
+      '<p class="pf-legende"><span class="vert">● 80 % et +</span><span class="orange">● 60 à 79 %</span><span class="rouge">● moins de 60 %</span></p>';
+  }
+
+  // ---------- Exercices de calcul à l'infini (fil rouge Sport'Tours) ----------
+
+  function alea(a, b, pas) { pas = pas || 1; return Math.round((a + Math.random() * (b - a)) / pas) * pas; }
+  function choisir(t) { return t[Math.floor(Math.random() * t.length)]; }
+  function arr(n, d) { var p = Math.pow(10, d == null ? 2 : d); return Math.round(n * p) / p; }
+  function fr(n, d) { return Number(n).toLocaleString('fr-FR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
+  var PRODUITS = ['gourdes', 'ballons de foot', 'raquettes de padel', 'chaussures de running', 'sacs de sport', 'maillots de basket', 'tapis de yoga', 'casques de vélo'];
+  var NOMS_F = ['Sportex', 'Ballon+', 'Kipa', 'Atlas Sport', 'Rebond', 'NordFit', 'Velox'];
+
+  var EXOS = {
+    variation: { titre: 'Pourcentage de variation', gen: function () {
+      var a = alea(30000, 80000, 500), v = choisir([-15, -12, -8, -5, 4, 6, 10, 12, 18, 25]), b = Math.round(a * (1 + v / 100));
+      var p = (b - a) / a * 100;
+      return { situation: 'Léa compare deux mois. Le CA de Sport’Tours passe de <b>' + fr(a, 0) + ' €</b> à <b>' + fr(b, 0) + ' €</b>. Quelle est l’évolution en % ?',
+        champs: [['Variation (%)', p, '%']],
+        correction: '(' + fr(b, 0) + ' − ' + fr(a, 0) + ') ÷ ' + fr(a, 0) + ' × 100 = <b>' + fr(p) + ' %</b>' + (p < 0 ? ' : c’est une baisse.' : ' : c’est une hausse.') };
+    } },
+    elasticite: { titre: 'Élasticité-prix', gen: function () {
+      var prod = choisir(PRODUITS), p0 = alea(8, 60, 0.5), vp = choisir([-20, -15, -10, -5, 5, 10, 15, 20]), p1 = arr(p0 * (1 + vp / 100));
+      var d0 = alea(400, 3000, 50), cible = choisir([0.4, 0.6, 0.8, 1.5, 2, 2.5, 3]), d1 = Math.round(d0 * (1 - Math.sign(vp) * cible * Math.abs(vp) / 100));
+      var xp = (p1 - p0) / p0 * 100, xd = (d1 - d0) / d0 * 100, e = Math.abs(xd / xp);
+      var nature = Math.abs(e - 1) < 0.05 ? 'unitaire' : e > 1 ? 'très élastique' : 'peu élastique';
+      return { situation: 'Léa fait passer le prix des ' + prod + ' de <b>' + fr(p0) + ' €</b> à <b>' + fr(p1) + ' €</b>. Sur le trimestre, les ventes passent de <b>' + fr(d0, 0) + '</b> à <b>' + fr(d1, 0) + '</b>.',
+        champs: [['% variation du prix', xp, '%'], ['% variation de la demande', xd, '%'], ['Élasticité E (valeur absolue)', e, '']],
+        choix: ['La demande est…', nature, ['très élastique', 'peu élastique', 'unitaire']],
+        correction: '% prix = (' + fr(p1) + ' − ' + fr(p0) + ') ÷ ' + fr(p0) + ' × 100 = <b>' + fr(xp) + ' %</b><br>' +
+          '% demande = (' + fr(d1, 0) + ' − ' + fr(d0, 0) + ') ÷ ' + fr(d0, 0) + ' × 100 = <b>' + fr(xd) + ' %</b><br>' +
+          'E = |' + fr(xd) + ' ÷ ' + fr(xp) + '| = <b>' + fr(e) + '</b> → demande <b>' + nature + '</b>.' };
+    } },
+    paie: { titre: 'Paie : brut, net, coût employeur', gen: function () {
+      var taux = alea(12, 16, 0.5), h = alea(36, 47), ca = alea(1000, 5000, 250), com = choisir([1, 1.5, 2, 2.5, 3]);
+      var n = Math.min(h, 35), h25 = Math.max(0, Math.min(h, 43) - 35), h50 = Math.max(0, h - 43);
+      var brut = n * taux + h25 * taux * 1.25 + h50 * taux * 1.5 + ca * com / 100, net = brut * 0.78, cout = brut * 1.42;
+      return { situation: 'Semaine chargée pour Hugo : <b>' + h + ' h</b> à <b>' + fr(taux) + ' €</b> brut de l’heure, <b>' + fr(ca, 0) + ' €</b> de ventes avec <b>' + fr(com, 1) + ' %</b> de commission. Cotisations : 22 % salariales, 42 % patronales.',
+        champs: [['Salaire brut (€)', brut, '€'], ['Salaire net (€)', net, '€'], ['Coût employeur (€)', cout, '€']],
+        correction: '35 h × ' + fr(taux) + ' = ' + fr(n * taux) + ' €' +
+          (h25 ? '<br>' + h25 + ' h × ' + fr(taux) + ' × 1,25 = ' + fr(h25 * taux * 1.25) + ' €' : '') +
+          (h50 ? '<br>' + h50 + ' h × ' + fr(taux) + ' × 1,5 = ' + fr(h50 * taux * 1.5) + ' €' : '') +
+          '<br>Commission : ' + fr(ca, 0) + ' × ' + fr(com, 1) + ' % = ' + fr(ca * com / 100) + ' €' +
+          '<br><b>Brut = ' + fr(brut) + ' €</b><br>Net = brut × (1 − 22 %) = <b>' + fr(net) + ' €</b><br>Coût employeur = brut × (1 + 42 %) = <b>' + fr(cout) + ' €</b>' };
+    } },
+    horaire: { titre: 'Taux horaire et heures sup', gen: function () {
+      var s = alea(1800, 2600, 10), th = s / 151.67;
+      return { situation: 'Un nouveau vendeur est embauché à <b>' + fr(s, 0) + ' €</b> brut par mois pour 35 h par semaine. Quel est son taux horaire, et combien rapporte une heure sup à +25 % ?',
+        champs: [['Taux horaire (€)', th, '€'], ['Heure sup à +25 % (€)', th * 1.25, '€']],
+        correction: 'Taux horaire = ' + fr(s, 0) + ' ÷ 151,67 = <b>' + fr(th) + ' €</b><br>Heure sup = ' + fr(th) + ' × 1,25 = <b>' + fr(th * 1.25) + ' €</b>' };
+    } },
+    marge: { titre: 'Marge, taux et coefficient', gen: function () {
+      var prod = choisir(PRODUITS), pa = alea(10, 120), k = choisir([1.4, 1.5, 1.6, 1.75, 1.8, 2, 2.2]), pv = arr(pa * k), tva = 20; // articles de sport : taux normal
+      var m = pv - pa, ttc = pv * (1 + tva / 100);
+      return { situation: 'Léa achète des ' + prod + ' <b>' + fr(pa) + ' € HT</b> pièce et les revend <b>' + fr(pv) + ' € HT</b> (TVA ' + fr(tva, tva % 1 ? 1 : 0) + ' %).',
+        champs: [['Marge (€)', m, '€'], ['Taux de marge (%)', m / pa * 100, '%'], ['Taux de marque (%)', m / pv * 100, '%'], ['Coefficient multiplicateur', ttc / pa, '']],
+        correction: 'Marge = ' + fr(pv) + ' − ' + fr(pa) + ' = <b>' + fr(m) + ' €</b><br>Taux de marge = ' + fr(m) + ' ÷ ' + fr(pa) + ' × 100 = <b>' + fr(m / pa * 100) + ' %</b><br>' +
+          'Taux de marque = ' + fr(m) + ' ÷ ' + fr(pv) + ' × 100 = <b>' + fr(m / pv * 100) + ' %</b><br>PV TTC = ' + fr(pv) + ' × ' + fr(1 + tva / 100, 3) + ' = ' + fr(ttc) + ' € ; coefficient = ' + fr(ttc) + ' ÷ ' + fr(pa) + ' = <b>' + fr(ttc / pa) + '</b>' };
+    } },
+    scoring: { titre: 'Scoring fournisseurs', gen: function () {
+      var crit = ['Qualité', 'Prix', 'Délais'], coefs = Jeu.melanger([3, 2, 1]), noms = Jeu.melanger(NOMS_F).slice(0, 3), notes, tot, max;
+      for (var essai = 0; essai < 50; essai++) {
+        notes = noms.map(function () { return crit.map(function () { return alea(1, 5); }); });
+        tot = notes.map(function (n) { return n.reduce(function (s, v, i) { return s + v * coefs[i]; }, 0); });
+        max = Math.max.apply(null, tot);
+        if (tot.filter(function (t) { return t === max; }).length === 1) break;
+      }
+      var gagnant = noms[tot.indexOf(max)];
+      return { situation: 'Léa choisit un fournisseur de ballons. Coefficients : ' + crit.map(function (c, i) { return c + ' ×' + coefs[i]; }).join(', ') + '.' +
+          '<div class="table-wrap"><table class="calc-table"><tr><th>Fournisseur</th>' + crit.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>' +
+          noms.map(function (n, j) { return '<tr><td>' + n + '</td>' + notes[j].map(function (v) { return '<td>' + v + '/5</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>',
+        champs: noms.map(function (n, j) { return ['Note pondérée de ' + n, tot[j], '']; }),
+        choix: ['Fournisseur retenu', gagnant, noms],
+        correction: noms.map(function (n, j) { return n + ' : ' + notes[j].map(function (v, i) { return v + ' × ' + coefs[i]; }).join(' + ') + ' = <b>' + tot[j] + '</b>'; }).join('<br>') + '<br>On retient <b>' + gagnant + '</b>.' };
+    } },
+    prixvente: { titre: 'Prix de vente et taux de marque', gen: function () {
+      var prod = choisir(PRODUITS), pa = alea(12, 90), t = choisir([25, 30, 35, 36, 40, 45, 50]);
+      var pv = pa / (1 - t / 100), faux = pa * (1 + t / 100);
+      return { situation: 'Léa référence des ' + prod + ' achetés <b>' + fr(pa, 0) + ' € HT</b>. La directrice veut un <b>taux de marque de ' + t + ' %</b>. Quel prix de vente HT fixer ? Et quel prix fixerait un vendeur qui confond avec le taux de marge ?',
+        champs: [['Prix de vente HT (taux de marque)', pv, '€'], ['Prix HT si on confond (taux de marge)', faux, '€'], ['Perte par article', pv - faux, '€']],
+        correction: 'Le coût d’achat représente ' + (100 - t) + ' % du prix de vente : PV = ' + fr(pa, 0) + ' ÷ ' + fr(1 - t / 100) + ' = <b>' + fr(pv) + ' €</b><br>' +
+          'Avec un taux de marge : ' + fr(pa, 0) + ' × ' + fr(1 + t / 100) + ' = <b>' + fr(faux) + ' €</b><br>Perte par article : ' + fr(pv) + ' − ' + fr(faux) + ' = <b>' + fr(pv - faux) + ' €</b>' };
+    } },
+    remises: { titre: 'Remises successives', gen: function () {
+      var brut = alea(400, 5000, 50), r1 = choisir([5, 8, 10, 12, 15, 20]), r2 = choisir([2, 3, 5, 8, 10]);
+      var net1 = brut * (1 - r1 / 100), net = net1 * (1 - r2 / 100), g = (brut - net) / brut * 100;
+      return { situation: 'Un fournisseur accorde à Sport’Tours deux remises successives sur une commande de <b>' + fr(brut, 0) + ' € HT</b> : <b>' + r1 + ' %</b>, puis <b>' + r2 + ' %</b>.',
+        champs: [['Net à payer HT (€)', net, '€'], ['Taux de remise global (%)', g, '%']],
+        correction: 'Après la 1<sup>re</sup> remise : ' + fr(brut, 0) + ' × ' + fr(1 - r1 / 100) + ' = ' + fr(net1) + ' €<br>Après la 2<sup>e</sup> : ' + fr(net1) + ' × ' + fr(1 - r2 / 100) + ' = <b>' + fr(net) + ' €</b><br>' +
+          'Remise globale : (' + fr(brut, 0) + ' − ' + fr(net) + ') ÷ ' + fr(brut, 0) + ' × 100 = <b>' + fr(g) + ' %</b>, et non ' + (r1 + r2) + ' % : la 2<sup>e</sup> remise porte sur un montant déjà réduit.' };
+    } },
+    wilson: { titre: 'Modèle de Wilson', gen: function () {
+      // On tire N, PU, T et P, puis on en déduit une consommation entière : le résultat tombe juste.
+      var n, pu, t, p, c;
+      for (var essai = 0; essai < 200; essai++) {
+        n = choisir([4, 5, 6, 8, 10, 12, 15, 20, 24]); pu = choisir([4, 5, 6, 8, 10, 12, 15, 20]); t = choisir([10, 15, 20, 25]); p = choisir([10, 12, 15, 18, 20, 25, 30, 40]);
+        c = n * n * 2 * p * 100 / (pu * t); // calcul en entiers : pas d'erreur d'arrondi
+        if (Math.abs(c - Math.round(c)) < 1e-9 && c >= 600 && c <= 40000 && Math.abs(c / n - Math.round(c / n)) < 1e-9) break;
+      }
+      c = Math.round(c);
+      var prod = choisir(PRODUITS), q = c / n, pos = q / 2 * pu * t / 100, pas = n * p;
+      return { situation: 'Sport’Tours vend <b>' + fr(c, 0) + ' ' + prod + '</b> par an, à un rythme régulier. Coût d’achat : <b>' + fr(pu, 0) + ' € HT</b>. Coût de passation : <b>' + fr(p, 0) + ' €</b> par commande. Taux de possession : <b>' + t + ' %</b>.',
+        champs: [['Nombre optimal de commandes N', n, ''], ['Quantité par commande Q', q, ''], ['Coût total de gestion (€)', pos + pas, '€']],
+        correction: 'C × PU × T = ' + fr(c, 0) + ' × ' + fr(pu, 0) + ' × ' + fr(t / 100) + ' = ' + fr(c * pu * t / 100) + '<br>2 × P = ' + fr(2 * p, 0) + '<br>' +
+          'N = √(' + fr(c * pu * t / 100) + ' ÷ ' + fr(2 * p, 0) + ') = √' + fr(n * n, 0) + ' = <b>' + n + ' commandes</b><br>Q = ' + fr(c, 0) + ' ÷ ' + n + ' = <b>' + fr(q, 0) + '</b><br>' +
+          'Possession = (' + fr(q, 0) + ' ÷ 2) × ' + fr(pu, 0) + ' × ' + fr(t / 100) + ' = ' + fr(pos) + ' € ; passation = ' + n + ' × ' + fr(p, 0) + ' = ' + fr(pas) + ' €<br>Coût total = <b>' + fr(pos + pas) + ' €</b> (les deux coûts sont égaux à l’optimum).' };
+    } },
+    alerte: { titre: 'Stock minimum, de sécurité, d’alerte', gen: function () {
+      var prod = choisir(PRODUITS), j = alea(5, 60), c = j * 360, dl = alea(3, 15), ds = alea(2, 7);
+      return { situation: 'Sport’Tours vend <b>' + fr(c, 0) + ' ' + prod + '</b> par an (année de 360 jours). Le fournisseur livre en <b>' + dl + ' jours</b>. Léa veut <b>' + ds + ' jours</b> de stock de sécurité.',
+        champs: [['Ventes par jour', j, ''], ['Stock minimum', j * dl, ''], ['Stock de sécurité', j * ds, ''], ['Stock d’alerte', j * (dl + ds), '']],
+        correction: 'Ventes par jour = ' + fr(c, 0) + ' ÷ 360 = <b>' + j + '</b><br>Stock minimum = ' + j + ' × ' + dl + ' = <b>' + j * dl + '</b><br>Stock de sécurité = ' + j + ' × ' + ds + ' = <b>' + j * ds + '</b><br>' +
+          'Stock d’alerte = ' + j * dl + ' + ' + j * ds + ' = <b>' + j * (dl + ds) + '</b> : on commande dès que le stock descend à ce niveau.' };
+    } },
+    cmp: { titre: 'Fiche de stock et CMP', gen: function () {
+      // CMP de fin de période, choisi pour tomber juste au centime (comme dans les sujets).
+      var q0, p0, q1, p1, q2, p2, s1, s2, val, qt, cmp;
+      var t = tirageStock(); q0 = t.q0; q1 = t.q1; q2 = t.q2; qt = t.qt; s1 = t.s1; s2 = t.s2;
+      p0 = t.c0 / 100; p1 = t.c1 / 100; p2 = t.c2 / 100; val = (q0 * t.c0 + q1 * t.c1 + q2 * t.c2) / 100; cmp = t.cmpC / 100;
+      var sorties = s1 + s2, final = qt - sorties;
+      return { situation: 'Mouvements d’un mois pour une référence de Sport’Tours (CMP calculé en fin de période) :' +
+          '<div class="table-wrap"><table class="calc-table"><tr><th>Mouvement</th><th>Quantité</th><th>Coût unitaire</th></tr>' +
+          '<tr><td>Stock initial</td><td>' + q0 + '</td><td>' + fr(p0) + ' €</td></tr><tr><td>Entrée</td><td>' + q1 + '</td><td>' + fr(p1) + ' €</td></tr>' +
+          '<tr><td>Sortie</td><td>' + s1 + '</td><td></td></tr><tr><td>Entrée</td><td>' + q2 + '</td><td>' + fr(p2) + ' €</td></tr><tr><td>Sortie</td><td>' + s2 + '</td><td></td></tr></table></div>',
+        champs: [['CMP (€)', cmp, '€'], ['Valeur des sorties (€)', sorties * cmp, '€'], ['Valeur du stock final (€)', final * cmp, '€']],
+        correction: 'Valeur des entrées et du stock initial : ' + fr(q0 * p0) + ' + ' + fr(q1 * p1) + ' + ' + fr(q2 * p2) + ' = ' + fr(val) + ' € pour ' + qt + ' unités<br>' +
+          'CMP = ' + fr(val) + ' ÷ ' + qt + ' = <b>' + fr(cmp) + ' €</b><br>Sorties : (' + s1 + ' + ' + s2 + ') × ' + fr(cmp) + ' = <b>' + fr(sorties * cmp) + ' €</b><br>' +
+          'Stock final : ' + qt + ' − ' + sorties + ' = ' + final + ' unités × ' + fr(cmp) + ' = <b>' + fr(final * cmp) + ' €</b><br>Contrôle : ' + fr(sorties * cmp) + ' + ' + fr(final * cmp) + ' = ' + fr(qt * cmp) + ' €' + (Math.abs(qt * cmp - val) > 0.005 ? ' (petit écart dû à l’arrondi du CMP)' : ', soit la valeur totale') + '.' };
+    } },
+    rotation: { titre: 'Stock moyen, rotation, durée', gen: function () {
+      var prod = choisir(PRODUITS), si = alea(40, 400, 10), sf = alea(40, 400, 10), sm = (si + sf) / 2, r = choisir([6, 8, 9, 10, 12, 15, 18, 20, 24]), v = sm * r;
+      return { situation: 'Les ' + prod + ' de Sport’Tours sur l’année (360 jours) : stock au 1<sup>er</sup> janvier <b>' + si + '</b>, stock au 31 décembre <b>' + sf + '</b>, quantité vendue <b>' + fr(v, 0) + '</b>.',
+        champs: [['Stock moyen', sm, ''], ['Ratio de rotation', r, ''], ['Durée moyenne de stockage (jours)', 360 / r, 'j']],
+        correction: 'Stock moyen = (' + si + ' + ' + sf + ') ÷ 2 = <b>' + fr(sm, sm % 1 ? 1 : 0) + '</b><br>Rotation = ' + fr(v, 0) + ' ÷ ' + fr(sm, sm % 1 ? 1 : 0) + ' = <b>' + r + '</b><br>' +
+          'Durée = 360 ÷ ' + r + ' = <b>' + fr(360 / r, 1) + ' jours</b> : un article reste en moyenne ' + fr(360 / r, 0) + ' jours en stock.' };
+    } },
+    demarque: { titre: 'Inventaire : démarque ou surmarque', gen: function () {
+      var prod = choisir(PRODUITS), th = alea(20, 300), e = choisir([-6, -5, -4, -3, -2, 2, 3, 4]), reel = th + e, pa = alea(8, 90);
+      var nature = e < 0 ? 'démarque' : 'surmarque';
+      return { situation: 'Inventaire des ' + prod + ' : le logiciel annonce <b>' + th + '</b> articles, le comptage en trouve <b>' + reel + '</b>. Coût d’achat : <b>' + fr(pa, 0) + ' € HT</b>.',
+        champs: [['Écart en quantité (réel − théorique)', e, ''], ['Valeur de l’écart (€, sans signe)', Math.abs(e) * pa, '€']],
+        choix: ['Cet écart est…', nature, ['démarque', 'surmarque']],
+        correction: 'Écart = ' + reel + ' − ' + th + ' = <b>' + e + '</b> : le stock réel est ' + (e < 0 ? 'inférieur' : 'supérieur') + ' au théorique, c’est une <b>' + nature + '</b>.<br>' +
+          'Valeur = ' + Math.abs(e) + ' × ' + fr(pa, 0) + ' = <b>' + fr(Math.abs(e) * pa) + ' €</b>. Le logiciel est corrigé à ' + reel + '.' };
+    } },
+    transformation: { titre: 'Évaluer une action commerciale', gen: function () {
+      var v = alea(400, 2500, 10), t = choisir([15, 18, 20, 22, 24, 25, 28, 30]), tk = Math.round(v * t / 100), pm = alea(35, 90), ca = tk * pm;
+      var cout = alea(500, 2500, 100), tm = choisir([30, 35, 40, 45]), ca0 = Math.round(ca * choisir([.6, .7, .75, .8]) / 10) * 10, res = (ca - ca0) * tm / 100 - cout;
+      return { situation: 'Pendant une animation, Sport’Tours compte <b>' + fr(v, 0) + ' visiteurs</b>, <b>' + fr(tk, 0) + ' tickets</b> et <b>' + fr(ca, 0) + ' € HT</b> de CA. La même semaine l’an dernier, le CA était de <b>' + fr(ca0, 0) + ' €</b>. Taux de marque : <b>' + tm + ' %</b>. Coût de l’animation : <b>' + fr(cout, 0) + ' €</b>.',
+        champs: [['Taux de transformation (%)', tk / v * 100, '%'], ['Panier moyen (€)', pm, '€'], ['Résultat de l’opération (€)', res, '€']],
+        correction: 'Taux de transformation = ' + fr(tk, 0) + ' ÷ ' + fr(v, 0) + ' × 100 = <b>' + fr(tk / v * 100) + ' %</b><br>Panier moyen = ' + fr(ca, 0) + ' ÷ ' + fr(tk, 0) + ' = <b>' + fr(pm) + ' €</b><br>' +
+          'Marge supplémentaire = (' + fr(ca, 0) + ' − ' + fr(ca0, 0) + ') × ' + tm + ' % = ' + fr((ca - ca0) * tm / 100) + ' €<br>Résultat = ' + fr((ca - ca0) * tm / 100) + ' − ' + fr(cout, 0) + ' = <b>' + fr(res) + ' €</b> : ' + (res >= 0 ? 'l’opération est rentable.' : 'l’opération n’est pas rentable.') };
+    } },
+    cadencier: { titre: 'Cadencier à remplir', tableau: true, gen: function () {
+      var prod = choisir(['coffrets cadeaux', 'luges', 'bonnets', 'gourdes', 'ballons de foot', 'gants de ski']);
+      var A = [0, 0, 0, 0].map(function () { return alea(10, 80, 5); }), secu = alea(3, 10), lot = choisir([6, 10, 12, 20, 24]), si0 = alea(0, 30);
+      var depart = new Date(2026, choisir([9, 10, 11]), alea(1, 25)), delai = choisir([1, 2]);
+      function date(sem) { var d = new Date(depart); d.setDate(d.getDate() + 7 * sem); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2); }
+      var calendaire = Math.random() < 0.4, champs = [], lignes, i, si = si0, B = [], SI = [], L = [], SF = [];
+      function c(lib, v, u) { champs.push([lib, v, u || '']); return { i: champs.length - 1 }; }
+      for (i = 0; i < 4; i++) {
+        SI[i] = si;
+        if (calendaire) { B[i] = i % 2 === 0 ? A[i] + A[i + 1] + secu : null; L[i] = i % 2 === 0 ? (si < B[i] ? Math.ceil((B[i] - si) / lot) * lot : 0) : 0; }
+        else { B[i] = A[i] + secu; L[i] = si < B[i] ? Math.ceil((B[i] - si) / lot) * lot : 0; }
+        SF[i] = si + L[i] - A[i]; si = SF[i];
+      }
+      var S = [0, 1, 2, 3];
+      lignes = [
+        ['Ventes prévues'].concat(A),
+        ['Besoin'].concat(S.map(function (i) { return B[i] === null ? '—' : c('Besoin S' + (i + 1), B[i]); })),
+        ['Stock initial'].concat(S.map(function (i) { return i === 0 ? si0 : c('Stock initial S' + (i + 1), SI[i]); })),
+        ['Quantité livrée'].concat(S.map(function (i) { return calendaire && i % 2 ? 0 : c('Quantité livrée S' + (i + 1), L[i]); })),
+        ['Stock final'].concat(S.map(function (i) { return c('Stock final S' + (i + 1), SF[i]); }))
+      ];
+      if (!calendaire) lignes.push(['Commande le'].concat(S.map(function (i) { return c('Date de commande S' + (i + 1), L[i] ? date(i - delai) : '—', 'date'); })));
+      var tetes = [''].concat(S.map(function (i) { return 'S' + (i + 1) + ' (' + date(i) + ')'; }));
+      var detail = S.filter(function (i) { return B[i] !== null; }).map(function (i) {
+        var manque = B[i] - SI[i];
+        return 'S' + (i + 1) + ' : besoin ' + (calendaire ? A[i] + ' + ' + A[i + 1] + ' + ' + secu : A[i] + ' + ' + secu) + ' = ' + B[i] + ', stock initial ' + SI[i] +
+          (manque > 0 ? ', manque ' + manque + ' → ' + Math.ceil(manque / lot) + ' lot' + (Math.ceil(manque / lot) > 1 ? 's' : '') + ' de ' + lot + ' = <b>' + L[i] + '</b>' : ' : stock suffisant, <b>pas de livraison</b>') +
+          ' ; stock final ' + SI[i] + ' + ' + L[i] + ' − ' + A[i] + ' = <b>' + SF[i] + '</b>' + (calendaire ? ', puis S' + (i + 2) + ' : ' + SF[i] + ' − ' + A[i + 1] + ' = <b>' + SF[i + 1] + '</b>' : '') + '.';
+      });
+      return { situation: 'Sport’Tours prépare les ' + prod + '. Stock au début de S1 : <b>' + si0 + '</b>. Stock de sécurité : <b>' + secu + '</b>. Livraison par lots de <b>' + lot + '</b>. ' +
+          (calendaire ? 'Le fournisseur <b>impose ses dates</b> : livraison en début de S1 et de S3 seulement (chaque livraison couvre les ventes jusqu’à la suivante).'
+            : 'Le magasin choisit ses dates : délai de livraison de <b>' + (delai === 1 ? 'une semaine' : 'deux semaines') + '</b>. Écris les dates au format jj/mm, et « — » s’il n’y a pas de commande.'),
+        tetes: tetes, lignes: lignes, champs: champs,
+        correction: tableauHTML(tetes, lignes, champs) + detail.join('<br>') +
+          '<br>Rappels : stock final = stock initial + livraison − <b>ventes</b> (pas le besoin) ; toujours arrondir au lot <b>supérieur</b>' + (calendaire ? '.' : ' ; date de commande = date de livraison − délai.') };
+    } },
+    fichestock: { titre: 'Fiche de stock à remplir', tableau: true, gen: function () {
+      var t = tirageStock(), mois = alea(1, 12), mm = ('0' + mois).slice(-2), champs = [];
+      function c(lib, v, u) { champs.push([lib, v, u || '']); return { i: champs.length - 1 }; }
+      var cmp = t.cmpC / 100, st1 = t.q0 + t.q1, st2 = st1 - t.s1, st3 = st2 + t.q2, st4 = st3 - t.s2, ent = t.q1 + t.q2, sor = t.s1 + t.s2;
+      var v0 = t.q0 * t.c0 / 100, v1 = t.q1 * t.c1 / 100, v2 = t.q2 * t.c2 / 100, tot = v0 + v1 + v2;
+      var tetes = ['Date', 'Libellé', 'Entrée', 'PU (€)', 'Valeur (€)', 'Sortie', 'Valeur (€)', 'Stock'];
+      var lignes = [
+        ['01/' + mm, 'Stock initial', t.q0, fr(t.c0 / 100), c('Valeur du stock initial', v0, '€'), '', '', t.q0],
+        ['05/' + mm, 'BE n° ' + alea(10, 60), t.q1, fr(t.c1 / 100), c('Valeur de la 1re entrée', v1, '€'), '', '', c('Stock après la 1re entrée', st1)],
+        ['12/' + mm, 'BS n° ' + alea(61, 99), '', '', '', t.s1, c('Valeur de la 1re sortie', t.s1 * cmp, '€'), c('Stock après la 1re sortie', st2)],
+        ['18/' + mm, 'BE n° ' + alea(10, 60), t.q2, fr(t.c2 / 100), c('Valeur de la 2e entrée', v2, '€'), '', '', c('Stock après la 2e entrée', st3)],
+        ['26/' + mm, 'BS n° ' + alea(61, 99), '', '', '', t.s2, c('Valeur de la 2e sortie', t.s2 * cmp, '€'), c('Stock final', st4)],
+        ['28/' + mm, 'Total', c('Quantité totale (stock initial + entrées)', t.qt), c('CMP', cmp, '€'), c('Valeur totale', tot, '€'), c('Total des sorties', sor), c('Valeur totale des sorties', sor * cmp, '€'), '']
+      ];
+      c('Valeur du stock final', st4 * cmp, '€');
+      return { situation: 'Complète la fiche de stock d’une référence de Sport’Tours. Méthode : <b>CMP de fin de période</b> (stock initial compris). Puis valorise le stock final.',
+        tetes: tetes, lignes: lignes, champs: champs, apres: [champs.length - 1],
+        correction: tableauHTML(tetes, lignes, champs) +
+          'Valeurs des entrées : quantité × PU (' + t.q0 + ' × ' + fr(t.c0 / 100) + ' = ' + fr(v0) + ' ; ' + t.q1 + ' × ' + fr(t.c1 / 100) + ' = ' + fr(v1) + ' ; ' + t.q2 + ' × ' + fr(t.c2 / 100) + ' = ' + fr(v2) + ')<br>' +
+          'CMP = ' + fr(tot) + ' ÷ ' + t.qt + ' = <b>' + fr(cmp) + ' €</b><br>Sorties : ' + sor + ' × ' + fr(cmp) + ' = <b>' + fr(sor * cmp) + ' €</b><br>' +
+          'Stock final : ' + st4 + ' × ' + fr(cmp) + ' = <b>' + fr(st4 * cmp) + ' €</b><br>Contrôle : ' + fr(sor * cmp) + ' + ' + fr(st4 * cmp) + ' = ' + fr(tot) + ' €, la valeur totale.' };
+    } }
+  };
+  // Tirage d'une fiche de stock dont le CMP tombe juste au centime, avec des prix en hausse (calcul en centimes).
+  function tirageStock() {
+    var q0, c0, q1, c1, q2, c2, qt, trouve = false;
+    for (var essai = 0; essai < 500 && !trouve; essai++) {
+      q0 = alea(50, 300, 10); c0 = alea(400, 2000, 10); q1 = alea(100, 500, 50); c1 = c0 + alea(5, 60, 5); q2 = alea(100, 400, 50); qt = q0 + q1 + q2;
+      for (c2 = c1 + 5; c2 <= c1 + 80; c2++) { if ((q0 * c0 + q1 * c1 + q2 * c2) % qt === 0) { trouve = true; break; } }
+    }
+    if (!trouve) { q0 = 100; c0 = 1000; q1 = 200; c1 = 1030; q2 = 100; c2 = 1050; qt = 400; }
+    var s1 = alea(Math.round((q0 + q1) * 0.4 / 10) * 10, q0 + q1 - 10, 10), s2 = alea(Math.round((q0 + q1 - s1 + q2) * 0.4 / 10) * 10, q0 + q1 - s1 + q2 - 20, 10);
+    return { q0: q0, c0: c0, q1: q1, c1: c1, q2: q2, c2: c2, qt: qt, s1: s1, s2: s2, cmpC: (q0 * c0 + q1 * c1 + q2 * c2) / qt };
+  }
+  // Tableau corrigé : les cases à remplir apparaissent en gras.
+  function tableauHTML(tetes, lignes, champs) {
+    return '<div class="table-wrap"><table class="calc-table tableau-corrige"><tr>' + tetes.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr>' +
+      lignes.map(function (l) { return '<tr>' + l.map(function (x) {
+        if (x && typeof x === 'object') { var v = champs[x.i][1]; return '<td><b>' + (typeof v === 'string' ? v : fr(v, champs[x.i][2] === '€' ? 2 : (v % 1 ? 2 : 0))) + '</b></td>'; }
+        return '<td>' + (typeof x === 'number' ? fr(x, x % 1 ? 2 : 0) : x) + '</td>';
+      }).join('') + '</tr>'; }).join('') + '</table></div>';
+  }
+  // Regroupement des types d'exercices par matière, pour les boutons de choix.
+  var GROUPES = [['Gestion', ['variation', 'remises', 'marge', 'prixvente', 'elasticite', 'scoring']], ['Stocks', ['wilson', 'alerte', 'cadencier', 'cmp', 'fichestock', 'rotation', 'demarque']],
+    ['Management', ['paie', 'horaire']], ['ADOC', ['transformation']]];
+
+  function nombre(v) { return parseFloat(String(v).replace(/\s/g, '').replace(',', '.').replace('%', '').replace('€', '')); }
+  // Dates jj/mm (« 3/12 » vaut « 03/12 ») ; « — », « - », « aucune » ou « non » pour une case vide.
+  function texte(v) {
+    v = String(v).trim().toLowerCase();
+    var d = v.match(/^(\d{1,2})\s*[\/.\-]\s*(\d{1,2})/);
+    if (d) return ('0' + d[1]).slice(-2) + '/' + ('0' + d[2]).slice(-2);
+    return /^(—|–|-|aucune?|non|pas de commande|0)$/.test(v) ? '—' : v;
+  }
+  // Tableau à remplir : chaque case attendue devient un champ, corrigé individuellement.
+  function dansGrille(ex, i) { return ex.lignes.some(function (l) { return l.some(function (x) { return x && typeof x === 'object' && x.i === i; }); }); }
+  function grille(ex) {
+    return '<div class="table-wrap"><table class="calc-table tableau-saisie"><tr>' + ex.tetes.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join('') + '</tr>' +
+      ex.lignes.map(function (l) { return '<tr>' + l.map(function (x, j) {
+        if (x && typeof x === 'object') {
+          var c = ex.champs[x.i];
+          return '<td><input ' + (c[2] === 'date' ? 'inputmode="text" placeholder="jj/mm"' : 'inputmode="decimal" placeholder="?"') + ' data-i="' + x.i + '" aria-label="' + esc(c[0]) + '"></td>';
+        }
+        var v = typeof x === 'number' ? fr(x, x % 1 ? 2 : 0) : x;
+        return j === 0 ? '<th scope="row">' + v + '</th>' : '<td>' + v + '</td>';
+      }).join('') + '</tr>'; }).join('') + '</table></div>';
+  }
+  function proche(x, v) { return isFinite(x) && Math.abs(x - v) <= Math.max(0.011, Math.abs(v) * 0.005); }
+
+  function pageCalculs(app, type) {
+    document.title = 'Calculs à l’infini · Révisions BTS MCO';
+    var cles = Object.keys(EXOS), choisi = EXOS[type] ? type : null, session = (pageCalculs.session = pageCalculs.session || { ok: 0, faits: 0 });
+    var k = choisi || choisir(cles), ex = EXOS[k].gen(), essais = 0, reussi = false, vu = false, compte = false;
+    // Un exercice compte une seule fois dans le score de la session ; réussi seulement si la correction n'a pas été vue avant.
+    function compter(ok) { if (compte) return; compte = true; session.faits++; if (ok) session.ok++;
+      var sc = app.querySelector('.defi-score'); if (sc) sc.textContent = session.ok + '/' + session.faits + ' réussis'; }
+    app.innerHTML = fil('Calculs à l’infini') +
+      '<section class="defi calculs">' +
+        '<div class="defi-haut"><span>' + Icone('calculatrice') + ' Calculs à l’infini</span><span class="defi-score">' + session.ok + '/' + session.faits + ' réussis</span></div>' +
+        '<div class="calc-types"><a href="#/calculs"' + (!choisi ? ' class="actif"' : '') + '>' + Icone('des') + ' Au hasard</a></div>' +
+        GROUPES.map(function (g) {
+          return '<div class="calc-types"><span class="calc-groupe">' + g[0] + '</span>' + g[1].map(function (c) {
+            return '<a href="#/calculs/' + c + '"' + (choisi === c ? ' class="actif" aria-current="page"' : '') + '>' + esc(EXOS[c].titre) + '</a>';
+          }).join('') + '</div>';
+        }).join('') +
+        '<h2 class="defi-q">' + esc(EXOS[k].titre) + '</h2>' +
+        '<div class="situation">' + ex.situation + '</div>' +
+        '<form class="calc-form' + (ex.lignes ? ' calc-grille' : '') + '" autocomplete="off">' + (ex.lignes ? grille(ex) : '') + ex.champs.map(function (c, i) {
+          if (ex.lignes && dansGrille(ex, i)) return '';
+          return '<label><span>' + esc(c[0]) + '</span><span class="calc-saisie"><input inputmode="decimal" data-i="' + i + '" placeholder="?">' + (c[2] ? '<em>' + c[2] + '</em>' : '') + '</span></label>';
+        }).join('') +
+        (ex.choix ? '<label><span>' + esc(ex.choix[0]) + '</span><select data-choix><option value="">— choisir —</option>' + ex.choix[2].map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select></label>' : '') +
+        '<p class="calc-boutons"><button type="submit" class="defi-go">Vérifier</button><button type="button" class="defi-go secondaire voir">Voir la correction</button></p></form>' +
+        '<div class="calc-correction" hidden><p class="qcm-expl">' + ex.correction + '</p></div>' +
+        '<p class="calc-suivant" hidden><a class="defi-go" href="#/calculs' + (choisi ? '/' + choisi : '') + '" data-rejouer>Nouvel exercice ›</a></p>' +
+        '<p class="astuce">Arrondis à 2 décimales. Virgule ou point, comme tu veux.</p>' +
+      '</section>';
+    var actif = app.querySelector('.calc-types a.actif');
+    if (actif) { var rang = actif.parentNode; rang.scrollLeft = actif.offsetLeft - rang.offsetLeft - 20; } // sur mobile, le type choisi reste visible
+    var form = app.querySelector('.calc-form'), corr = app.querySelector('.calc-correction'), suite = app.querySelector('.calc-suivant');
+    function montrerCorrection() { if (!reussi) { vu = true; compter(false); } corr.hidden = false; suite.hidden = false; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      essais++;
+      var tout = true;
+      Array.prototype.forEach.call(form.querySelectorAll('input[data-i]'), function (inp) {
+        var attendu = ex.champs[+inp.dataset.i][1];
+        var ok = typeof attendu === 'string' ? texte(inp.value) === texte(attendu) : proche(nombre(inp.value), attendu);
+        inp.classList.toggle('ok', ok); inp.classList.toggle('ko', !ok);
+        if (!ok) tout = false;
+      });
+      var sel = form.querySelector('[data-choix]');
+      if (sel) { var okc = sel.value === ex.choix[1]; sel.classList.toggle('ok', okc); sel.classList.toggle('ko', !okc); if (!okc) tout = false; }
+      if (tout && !reussi && vu) {
+        reussi = true; // juste, mais après avoir vu la correction : pas de points
+        Jeu.sonner('bon');
+      } else if (tout && !reussi) {
+        reussi = true;
+        compter(true);
+        Jeu.sonner('bon');
+        Activites.stat('calculsOk');
+        Jeu.compter('calculEx');
+        Jeu.gagner(essais === 1 ? 12 : 6, essais === 1 ? 'calcul juste du premier coup' : 'calcul juste');
+        if (essais === 1) Jeu.confettis();
+        montrerCorrection();
+      } else if (!tout) {
+        Jeu.sonner('faux');
+        if (essais >= 2) montrerCorrection();
+      }
+    });
+    app.querySelector('.voir').addEventListener('click', montrerCorrection);
+    Activites.relancer(app, '#/calculs' + (choisi ? '/' + choisi : ''));
+  }
+
+  // ---------- Transfert de progression (téléphone ↔ ordinateur) ----------
+
+  var PREFIXE = 'RBTS1.';
+  function exporter() {
+    var json = JSON.stringify(Jeu.etat());
+    return PREFIXE + btoa(unescape(encodeURIComponent(json)));
+  }
+  function lire(code) {
+    code = String(code || '').trim();
+    if (code.indexOf(PREFIXE) === 0) code = code.slice(PREFIXE.length);
+    var o = JSON.parse(decodeURIComponent(escape(atob(code))));
+    if (!o || typeof o !== 'object' || typeof o.xp !== 'number') throw new Error('format');
+    return o;
+  }
+  // Lien de transfert : la progression compressée (gzip) voyage dans l'adresse, #/importer/<code>.
+  // Ouvrir ce lien sur l'autre appareil propose de l'importer : aucun code à copier-coller.
+  function b64url(octets) {
+    var s = '';
+    for (var i = 0; i < octets.length; i += 0x8000) s += String.fromCharCode.apply(null, octets.subarray(i, i + 0x8000));
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function depuisB64url(t) {
+    var s = atob(t.replace(/-/g, '+').replace(/_/g, '/')), o = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) o[i] = s.charCodeAt(i);
+    return o;
+  }
+  function lienProgression() {
+    var json = JSON.stringify(Jeu.etat()), base = location.origin + location.pathname + '#/importer/';
+    if (typeof CompressionStream === 'undefined') return Promise.resolve(base + encodeURIComponent(exporter()));
+    var flux = new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'));
+    return new Response(flux).arrayBuffer().then(function (b) { return base + 'z.' + b64url(new Uint8Array(b)); });
+  }
+  function lireLien(code) {
+    if (code.indexOf('z.') !== 0) return Promise.resolve(lire(decodeURIComponent(code)));
+    var flux = new Blob([depuisB64url(code.slice(2))]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(flux).text().then(function (t) {
+      var o = JSON.parse(t);
+      if (!o || typeof o !== 'object' || typeof o.xp !== 'number') throw new Error('format');
+      return o;
+    });
+  }
+  function marquerSauvegarde() { var E = Jeu.etat(); E.reglages = E.reglages || {}; E.reglages.sauvegarde = Jeu.jour(); Jeu.sauver(); }
+
+  function pageImporter(app) {
+    document.title = 'Importer une progression · Révisions BTS MCO';
+    var code = location.hash.split('/').slice(2).join('/');
+    app.innerHTML = fil('Importer une progression') + '<section class="defi defi-accueil"><div class="defi-eclair">' + Icone('telephone') + '</div><h1>Importer une progression</h1><p class="transfert-msg">Lecture du lien…</p></section>';
+    var msg = app.querySelector('.transfert-msg');
+    Promise.resolve().then(function () { return lireLien(code); }).then(function (o) { // erreurs de décodage comprises
+      msg.innerHTML = 'Ce lien contient une progression de <b>' + o.xp + ' XP</b> (' + Object.keys(o.badges || {}).length + ' badges). Sur cet appareil : ' + Jeu.etat().xp + ' XP.';
+      msg.insertAdjacentHTML('afterend', '<p class="calc-boutons"><button type="button" class="defi-go" data-oui>Remplacer par celle du lien</button><a class="defi-go secondaire" href="#/">Annuler</a></p>');
+      app.querySelector('[data-oui]').addEventListener('click', function () {
+        try { localStorage.setItem('revision-bts-jeu', JSON.stringify(o)); } catch (e) { msg.textContent = 'Impossible d’enregistrer.'; return; }
+        location.replace(location.pathname + '#/profil');
+        location.reload();
+      });
+    }).catch(function () { msg.textContent = 'Ce lien est abîmé ou incomplet. Renvoie-le depuis l’autre appareil (bouton « Envoyer par lien » du profil).'; });
+  }
+
+  function transfert(cible) {
+    if (!cible) return;
+    var der = (Jeu.etat().reglages || {}).sauvegarde, jours = der ? Math.round((new Date(Jeu.jour() + 'T12:00') - new Date(der + 'T12:00')) / 864e5) : null;
+    cible.innerHTML = '<section class="transfert"><h2 class="titre-section">Sauvegarder et changer d’appareil</h2>' +
+      '<p>Ta progression est gardée dans ce navigateur. Envoie-toi le lien (par message ou par mail) : l’ouvrir sur ton autre appareil y importe tout. Garde aussi ce message comme sauvegarde.</p>' +
+      '<p class="transfert-der' + (jours === null || jours > 7 ? ' alerte' : '') + '">' + (jours === null ? Icone('alerte') + ' Aucune sauvegarde pour l’instant.' : jours === 0 ? '✓ Sauvegardée aujourd’hui.' : (jours > 7 ? Icone('alerte') + ' ' : '') + 'Dernière sauvegarde il y a ' + jours + ' jour' + (jours > 1 ? 's' : '') + '.') + '</p>' +
+      '<p class="calc-boutons"><button type="button" class="installer-btn" data-lien>' + Icone('lien') + ' Envoyer par lien</button><button type="button" class="installer-btn secondaire" data-copier>' + Icone('pressePapier') + ' Copier mon code</button>' +
+      '<button type="button" class="installer-btn secondaire" data-fichier>' + Icone('disquette') + ' Télécharger un fichier</button></p>' +
+      '<details class="correction"><summary>Importer une progression</summary>' +
+        '<textarea id="codeImport" rows="3" aria-label="Code de progression à importer" placeholder="Colle ici ton code (il commence par RBTS1.)"></textarea>' +
+        '<p class="calc-boutons"><button type="button" class="installer-btn" data-importer>Importer le code</button>' +
+        '<label class="installer-btn secondaire fichier">' + Icone('dossierOuvert') + ' Choisir un fichier<input type="file" accept=".json,.txt,application/json,text/plain" hidden data-fichier-import></label></p>' +
+        '<p class="transfert-msg" aria-live="polite"></p></details></section>';
+    var msg = cible.querySelector('.transfert-msg');
+    // Le lien est préparé à l'avance : le partage doit partir directement du clic (sinon iPhone le refuse).
+    var lienPret = null;
+    lienProgression().then(function (u) { lienPret = u; });
+    cible.querySelector('[data-lien]').addEventListener('click', function (e) {
+      var b = e.target, url = lienPret;
+      if (!url) return;
+      var txt = 'Ma progression Révisions BTS MCO (' + Jeu.etat().xp + ' XP) : ouvre ce lien pour la récupérer.';
+      function fait(t) { b.textContent = t; marquerSauvegarde(); }
+      function montrer() { msg.innerHTML = 'Copie ce lien et envoie-le-toi :<br><input readonly value="' + esc(url) + '" onclick="this.select()">'; cible.querySelector('details').open = true; }
+      if (navigator.share) navigator.share({ title: 'Ma progression', text: txt, url: url }).then(function () { fait('✓ Lien envoyé'); }, function (err) { if (!err || err.name !== 'AbortError') montrer(); });
+      else if (navigator.clipboard) navigator.clipboard.writeText(txt + '\n' + url).then(function () { fait('✓ Lien copié : colle-le dans un message'); }, montrer);
+      else montrer();
+    });
+    cible.querySelector('[data-copier]').addEventListener('click', function (e) {
+      var code = exporter(), b = e.target;
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { b.textContent = '✓ Code copié'; marquerSauvegarde(); }, function () { b.textContent = 'Copie impossible : utilise le fichier'; });
+      else b.textContent = 'Copie impossible : utilise le fichier';
+    });
+    cible.querySelector('[data-fichier]').addEventListener('click', function () {
+      marquerSauvegarde();
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([exporter()], { type: 'text/plain' }));
+      a.download = 'progression-revisions-bts-' + Jeu.jour() + '.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+    function importer(code) {
+      var o;
+      try { o = lire(code); } catch (e) { msg.textContent = 'Ce code n’est pas valide.'; return; }
+      if (!confirm('Remplacer la progression de cet appareil (' + Jeu.etat().xp + ' XP) par celle importée (' + o.xp + ' XP) ?')) return;
+      try { localStorage.setItem('revision-bts-jeu', JSON.stringify(o)); } catch (e) { msg.textContent = 'Impossible d’enregistrer.'; return; }
+      msg.textContent = '✓ Progression importée, rechargement…';
+      setTimeout(function () { location.reload(); }, 600);
+    }
+    cible.querySelector('[data-importer]').addEventListener('click', function () { importer(cible.querySelector('#codeImport').value); });
+    cible.querySelector('[data-fichier-import]').addEventListener('change', function (e) {
+      var f = e.target.files[0];
+      if (!f) return;
+      var lec = new FileReader();
+      lec.onload = function () { importer(lec.result); };
+      lec.readAsText(f);
+    });
+  }
+  Jeu.surProfil(function (app) {
+    var d = document.createElement('div');
+    var raz = app.querySelector('.profil-raz');
+    if (raz) raz.parentNode.insertBefore(d, raz);
+    transfert(d);
+  });
+
+  // ---------- Simulateur d'oral avec Claude ----------
+
+  var ORAUX = {
+    e41: { nom: 'E5 · Vente conseil (DRCV)', role: 'client', scenarios: [
+      ['Premier semi-marathon', 'Un client de 35 ans qui se met à la course. Il prépare son premier semi-marathon dans 3 mois, a parfois mal aux genoux, et pense à un budget d’environ 100 €.'],
+      ['Cadeau pour un ado', 'Une mère qui cherche un cadeau d’anniversaire pour son fils de 14 ans, fan de foot. Elle n’y connaît rien et veut rester sous 60 €.'],
+      ['Vélo d’appartement', 'Un retraité de 68 ans qui veut rester en forme chez lui. Il hésite entre deux modèles et a peur de se faire mal ou de mal l’utiliser.'],
+      ['Le client qui a vu moins cher', 'Un client pressé qui veut une raquette de padel. Il a vu le même modèle 15 € moins cher sur Internet et le fait savoir.'],
+      ['Réclamation', 'Un client énervé qui revient avec des chaussures décollées après deux mois d’utilisation. Il veut être remboursé tout de suite.']
+    ] },
+    e42: { nom: 'E6 · Animation de l’offre (ADOC)', role: 'manager et jury', scenarios: [
+      ['Opération rentrée', 'Je dois proposer au manager une animation commerciale pour la rentrée (objectifs, cible, actions, budget, indicateurs de suivi).'],
+      ['Rayon running en perte de vitesse', 'Les ventes du rayon running baissent de 12 % sur un an. Je dois faire un diagnostic et proposer un réaménagement et une mise en avant (merchandising, PLV).'],
+      ['Lancement d’une marque de distributeur', 'Le magasin lance une gamme de textile de sport à sa marque. Je dois proposer comment la mettre en valeur en magasin et sur les réseaux sociaux.']
+    ] }
+  };
+  var NIVEAUX_ORAL = { facile: 'facile : tu es coopératif et tu révèles vite tes besoins', normal: 'normal : tu as quelques hésitations et une ou deux objections', exigeant: 'exigeant : tu es pressé, méfiant, tu fais plusieurs objections et tu ne révèles tes besoins que si on te questionne bien' };
+
+  function promptOral(ep, sc, niv) {
+    var o = ORAUX[ep], s = o.scenarios[sc];
+    if (ep === 'e41') {
+      return 'Simulation d’oral du BTS MCO, épreuve E5 (Développement de la relation client et vente conseil). Tu joues le CLIENT ; je suis le vendeur du magasin Sport’Tours, un magasin de sport indépendant à Tours.\n\n' +
+        'Ton personnage et la situation : ' + s[1] + '\nNiveau de difficulté : ' + NIVEAUX_ORAL[niv] + '.\n\n' +
+        'Règles : reste dans ton rôle ; une seule réplique courte à la fois, puis attends ma réponse ; ne m’aide pas ; fais des objections réalistes (prix, hésitation, concurrence) ; ne révèle tes besoins que si je te pose de bonnes questions.\n\n' +
+        'Quand j’écris « FIN », sors du rôle et évalue-moi comme un jury : prise de contact, découverte des besoins (questions ouvertes, reformulation, mobiles SONCASE), argumentation (méthode CAP, adaptée aux besoins), traitement des objections (méthode REPO), conclusion et vente additionnelle, attitude. Donne une note sur 20, mes 3 points forts, mes 3 axes de progrès, et des exemples de phrases que j’aurais pu dire.\n\n' +
+        'Commence : tu entres dans le magasin. Écris seulement ta première réplique.';
+    }
+    return 'Simulation d’oral du BTS MCO, épreuve E6 (Animation et dynamisation de l’offre commerciale). Tu joues le MANAGER du magasin Sport’Tours (magasin de sport indépendant à Tours), puis le jury.\n\n' +
+      'Le sujet : ' + s[1] + '\nNiveau de difficulté : ' + NIVEAUX_ORAL[niv].replace('révèles vite tes besoins', 'acceptes facilement').replace('tu ne révèles tes besoins que si on te questionne bien', 'tu demandes des chiffres précis') + '.\n\n' +
+      'Règles : je te présente mon projet ; pose-moi une seule question à la fois, comme un manager exigeant (diagnostic, cible, objectifs chiffrés, budget, rentabilité, indicateurs, faisabilité) ; ne fais pas le travail à ma place.\n\n' +
+      'Quand j’écris « FIN », sors du rôle et évalue-moi comme un jury : qualité du diagnostic, pertinence et cohérence des propositions, chiffrage (budget, objectifs, indicateurs), argumentation, communication. Donne une note sur 20, mes 3 points forts et mes 3 axes de progrès, avec des exemples concrets.\n\n' +
+      'Commence par m’accueillir et me demander de présenter mon projet.';
+  }
+
+  function pageOral(app) {
+    document.title = 'Simulateur d’oral · Révisions BTS MCO';
+    app.innerHTML = fil('Simulateur d’oral') +
+      '<section class="defi defi-accueil oral"><div class="defi-eclair">' + Icone('micro') + '</div><h1>Simulateur d’oral</h1>' +
+        '<p>Claude joue le client (E5) ou le manager (E6) au magasin Sport’Tours. Tu réponds comme le jour J. Écris <b>FIN</b> quand tu as terminé : Claude sort du rôle et te note sur 20 avec une grille d’évaluation.</p>' +
+        '<div class="duel-form">' +
+          '<label><span>Épreuve</span><select id="oEp">' + Object.keys(ORAUX).map(function (k) { return '<option value="' + k + '">' + esc(ORAUX[k].nom) + '</option>'; }).join('') + '</select></label>' +
+          '<label><span>Situation</span><select id="oSc"></select></label>' +
+          '<label><span>Difficulté</span><select id="oNiv"><option value="facile">Facile</option><option value="normal" selected>Normal</option><option value="exigeant">Exigeant</option></select></label>' +
+        '</div>' +
+        '<p class="oral-desc"></p>' +
+        '<p class="calc-boutons"><button type="button" class="defi-go secondaire" data-hasard>' + Icone('des') + ' Situation au hasard</button><button type="button" class="defi-go" data-lancer>Lancer l’oral avec Claude ↗</button></p>' +
+        '<p class="astuce">Claude s’ouvre dans un nouvel onglet. Il faut être connecté à ton compte. Si la consigne n’est pas envoyée toute seule, appuie sur Entrée.</p>' +
+      '</section>' +
+      '<a class="lien-profil ob-lien" href="#/oral/blanc"><span class="ico">' + Icone('chrono') + '</span><span><b>Oral blanc E6 chronométré</b><span>Sans Claude : questions du jury au hasard, chrono, enregistrement facultatif</span></span></a>' +
+      '<h2 class="titre-section">Ton mémo pendant l’oral</h2><div class="oral-memo"></div>';
+    var ep = app.querySelector('#oEp'), sc = app.querySelector('#oSc'), niv = app.querySelector('#oNiv');
+    function remplir() {
+      sc.innerHTML = ORAUX[ep.value].scenarios.map(function (s, i) { return '<option value="' + i + '">' + esc(s[0]) + '</option>'; }).join('');
+      decrire();
+      app.querySelector('.oral-memo').innerHTML = ep.value === 'e41'
+        ? '<ol class="oral-etapes"><li><b>Prise de contact</b> : sourire, bonjour, se rendre disponible.</li><li><b>Découverte</b> : questions ouvertes, reformulation, repérer le SONCASE.</li><li><b>Argumentation</b> : CAP, 2 ou 3 arguments liés aux besoins.</li><li><b>Objections</b> : REPO, sans contredire.</li><li><b>Conclusion</b> : proposer de conclure, vente additionnelle, prise de congé.</li></ol>'
+        : '<ol class="oral-etapes"><li><b>Diagnostic</b> : chiffres, constat, causes.</li><li><b>Objectifs</b> : chiffrés et datés.</li><li><b>Actions</b> : cible, offre, mise en avant, communication.</li><li><b>Budget</b> : coûts et rentabilité attendue.</li><li><b>Suivi</b> : indicateurs (CA, panier moyen, trafic, taux de transformation).</li></ol>';
+    }
+    function decrire() { app.querySelector('.oral-desc').innerHTML = '<b>Situation :</b> ' + esc(ORAUX[ep.value].scenarios[+sc.value][1]); }
+    ep.addEventListener('change', remplir);
+    sc.addEventListener('change', decrire);
+    app.querySelector('[data-hasard]').addEventListener('click', function () {
+      ep.value = Math.random() < 0.6 ? 'e41' : 'e42'; remplir();
+      sc.value = String(Math.floor(Math.random() * ORAUX[ep.value].scenarios.length)); decrire();
+    });
+    app.querySelector('[data-lancer]').addEventListener('click', function () {
+      var url = 'https://claude.ai/new?q=' + encodeURIComponent(promptOral(ep.value, +sc.value, niv.value));
+      window.open(url, '_blank', 'noopener');
+      Activites.stat('oraux');
+      Jeu.compter('oral');
+      Jeu.debloquer('oral');
+      Jeu.gagner(20, 'oral blanc');
+    });
+    remplir();
+  }
+
+  // ---------- Oral blanc E6 en autonomie : chrono, questions de jury, enregistrement local ----------
+
+  // [compétence, question, ce que le jury attend]
+  var JURY_E6 = [
+    ['Offre', 'Quels chiffres vous ont permis de poser votre diagnostic de départ ?', 'Des données datées : CA, évolution, panier moyen, trafic, taux de transformation, comparés à une période de référence.'],
+    ['Offre', 'Comment avez-vous analysé la demande de vos clients ? Avec quelles sources ?', 'Ventes passées, tendances, enquête ou questionnaire clients, remontées des vendeurs, avis en ligne.'],
+    ['Offre', 'Quels sont les points forts et les points faibles de l’offre existante ?', 'Produits qui tournent ou non, profondeur et largeur de gamme, prix face aux concurrents, ruptures.'],
+    ['Offre', 'Pourquoi avoir choisi cette famille de produits plutôt qu’une autre ?', 'Un lien avec le diagnostic : saison, marge, potentiel de ventes, attente des clients.'],
+    ['Offre', 'Comment votre offre se situe-t-elle face à la concurrence locale ?', 'Concurrents nommés, prix relevés, services en plus ou en moins, positionnement.'],
+    ['Offre', 'Quels services associés avez-vous proposés, ou auriez-vous pu proposer ?', 'Conseil, essai, retouche, livraison, carte de fidélité, atelier : ce qui crée de la valeur pour le client.'],
+    ['Espace', 'Où avez-vous implanté les produits, et pourquoi à cet endroit ?', 'Zone chaude ou froide, flux de circulation, complémentarité, visibilité depuis l’entrée.'],
+    ['Espace', 'Quelle PLV avez-vous utilisée, et qu’apportait-elle ?', 'Le support (kakémono, stop-rayon, affiche, écran), le message, l’emplacement, le coût.'],
+    ['Espace', 'Comment avez-vous respecté la sécurité et l’accessibilité dans votre aménagement ?', 'Allées dégagées, issues de secours, hauteur des produits, accès des personnes à mobilité réduite.'],
+    ['Espace', 'Comment avez-vous organisé le travail de l’équipe pour l’opération ?', 'Qui fait quoi et quand : planning, briefing, consignes, moyens matériels.'],
+    ['Performances', 'Quel était votre objectif chiffré, et comment l’avez-vous fixé ?', 'Un objectif SMART : chiffré, daté, réaliste, appuyé sur l’historique ou le diagnostic.'],
+    ['Performances', 'Quel budget avez-vous engagé ? L’opération a-t-elle été rentable ?', 'Le détail des coûts, la marge supplémentaire dégagée et le résultat : marge en plus − coût de l’action.'],
+    ['Performances', 'Quels leviers avez-vous utilisés pour augmenter le panier moyen ?', 'Vente additionnelle, montée en gamme, lots, offres « dès X € d’achat ».'],
+    ['Performances', 'Comment avez-vous géré le stock pendant l’opération ?', 'Commandes anticipées, stock de sécurité, suivi des ventes, pas de rupture sur les produits mis en avant.'],
+    ['Communication', 'Quelle cible visiez-vous, et quel message lui avez-vous adressé ?', 'Une cible précise, un message simple, un avantage client clair.'],
+    ['Communication', 'Pourquoi ces supports de communication plutôt que d’autres ?', 'Adaptés à la cible et au budget : réseaux sociaux, SMS, affichage, presse locale, en magasin.'],
+    ['Communication', 'Comment avez-vous relié communication en magasin et communication digitale ?', 'Le même message partout, un lien entre les deux (QR code, publication qui renvoie au magasin).'],
+    ['Communication', 'Comment avez-vous mesuré l’efficacité de votre communication ?', 'Trafic, portée et interactions des publications, codes promo utilisés, question « comment nous avez-vous connus ? ».'],
+    ['Communication', 'Quelles règles avez-vous respectées pour vos promotions et vos messages ?', 'Prix de référence, affichage des prix, durée de l’offre, consentement pour les SMS et les e-mails (RGPD).'],
+    ['Évaluation', 'Quels indicateurs avez-vous suivis pour évaluer l’action ?', 'Quantitatifs (CA, ventes, panier, transformation, marge) et qualitatifs (avis clients, retours de l’équipe).'],
+    ['Évaluation', 'Vos objectifs ont-ils été atteints ? Comment expliquez-vous les écarts ?', 'Résultat comparé à l’objectif, causes internes et externes, sans se cacher derrière la météo.'],
+    ['Évaluation', 'Si c’était à refaire, que changeriez-vous ?', 'Une ou deux améliorations concrètes : c’est une preuve de recul, pas un aveu d’échec.'],
+    ['Évaluation', 'Quelles actions correctives avez-vous proposées au manager ?', 'Des propositions réalistes et chiffrées, avec un délai.'],
+    ['Évaluation', 'Comment avez-vous recueilli l’avis des clients après l’opération ?', 'Questionnaire court, échanges en caisse, avis en ligne, taux de retour.'],
+    ['Posture', 'En quoi cette action respecte-t-elle la politique commerciale de l’enseigne ?', 'Cohérence avec le positionnement, les prix, l’image et les consignes du siège.'],
+    ['Posture', 'Qu’avez-vous fait vous-même, et qu’est-ce qui a été décidé par votre tuteur ?', 'Ta part réelle dans le projet, ce que tu as proposé, ce que tu as dû faire valider.'],
+    ['Posture', 'Quelles difficultés avez-vous rencontrées, et comment les avez-vous surmontées ?', 'Une difficulté réelle, la solution trouvée, ce que tu en retiens.'],
+    ['Posture', 'Qu’est-ce que ce projet vous a appris pour votre futur métier ?', 'Une compétence précise du référentiel, reliée à un exemple vécu.']
+  ];
+  var GRILLE_E6 = ['Diagnostic appuyé sur des chiffres', 'Actions cohérentes avec le diagnostic', 'Chiffrage : objectifs, budget, rentabilité', 'Évaluation : indicateurs et écarts', 'Expression : clarté, vocabulaire professionnel', 'Réponses aux questions du jury'];
+  var NIVEAUX_GRILLE = ['Insuffisant', 'Fragile', 'Satisfaisant', 'Très bien'];
+
+  function pageOralBlanc(app) {
+    document.title = 'Oral blanc E6 · Révisions BTS MCO';
+    var micro = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    var voix = 'speechSynthesis' in window;
+    app.innerHTML = '<nav class="fil"><a href="#/">Matières</a> › <a href="#/oral">Simulateur d’oral</a> › Oral blanc E6</nav>' +
+      '<section class="defi oral-blanc">' +
+        '<div class="defi-haut"><span>' + Icone('chrono') + ' Oral blanc E6 · ADOC</span><span class="ob-phase">Réglages</span></div>' +
+        '<div class="ob-reglages">' +
+          '<p>Tu présentes ton projet d’animation comme le jour J, puis le jury te pose des questions tirées au hasard. Le chrono tourne, tu réponds à voix haute.</p>' +
+          '<div class="duel-form">' +
+            '<label><span>Présentation</span><select id="obPres"><option value="5">5 min</option><option value="10" selected>10 min</option></select></label>' +
+            '<label><span>Entretien</span><select id="obEnt"><option value="10">10 min</option><option value="15">15 min</option><option value="20" selected>20 min</option></select></label>' +
+          '</div>' +
+          '<p class="ob-options">' +
+            (voix ? '<label><input type="checkbox" id="obVoix" checked> Le jury lit les questions à voix haute</label>' : '') +
+            (micro ? '<label><input type="checkbox" id="obMicro"> M’enregistrer (le son reste sur cet appareil, rien n’est envoyé)</label>' : '<span class="astuce">L’enregistrement n’est pas disponible sur ce navigateur.</span>') +
+          '</p>' +
+          '<p class="calc-boutons"><button type="button" class="defi-go" data-go>' + Icone('lecture') + ' Commencer la présentation</button></p>' +
+          '<p class="astuce">Repère habituel de l’épreuve : 30 minutes, environ 10 min de présentation puis 20 min d’échange. Vérifie le format exact (CCF ou ponctuel) avec ton professeur.</p>' +
+        '</div>' +
+        '<div class="ob-scene" hidden>' +
+          '<div class="ob-chrono" role="timer" aria-live="off"><span class="ob-temps">10:00</span><span class="ob-barre"><i></i></span></div>' +
+          '<p class="ob-rec" hidden><span class="ob-point"></span> Enregistrement en cours</p>' +
+          '<div class="ob-contenu"></div>' +
+          '<p class="calc-boutons ob-boutons"></p>' +
+        '</div>' +
+        '<div class="ob-bilan" hidden></div>' +
+      '</section>';
+
+    var $ = function (s) { return app.querySelector(s); };
+    var phase = 'reglages', reste = 0, total = 0, dernier = 0, tic = null, pause = false, questions = [], qi = -1, faites = 0;
+    var flux = null, enreg = null, morceaux = [], urlAudio = null;
+
+    function mmss(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+    function afficherTemps() {
+      $('.ob-temps').textContent = mmss(reste);
+      $('.ob-barre i').style.width = (total ? (1 - reste / total) * 100 : 0) + '%';
+      $('.ob-chrono').classList.toggle('fin-proche', reste <= 60);
+    }
+    function demarrer(sec) {
+      total = reste = sec; dernier = performance.now(); pause = false; afficherTemps();
+      $('.ob-chrono').classList.remove('en-pause');
+      if (enreg && enreg.state === 'paused') enreg.resume();
+      clearInterval(tic);
+      tic = setInterval(function () {
+        var t = performance.now(); if (!pause) reste -= (t - dernier) / 1000; dernier = t;
+        afficherTemps();
+        if (reste <= 0) { clearInterval(tic); Jeu.sonner('bon'); if (phase === 'presentation') entretien(); else bilan(); }
+      }, 250);
+    }
+    function dire(txt) {
+      var c = $('#obVoix'); if (!voix || !c || !c.checked) return;
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; u.rate = 1;
+      var v = speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0]; if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    }
+    function boutons(html) { $('.ob-boutons').innerHTML = html; }
+
+    function presentation() {
+      phase = 'presentation';
+      $('.ob-reglages').hidden = true; $('.ob-scene').hidden = false; $('.ob-phase').textContent = '1. Présentation';
+      $('.ob-contenu').innerHTML = '<h2 class="defi-q">Présente ton projet</h2><ol class="oral-etapes"><li><b>Contexte</b> : l’unité commerciale, ton rayon, ta mission.</li><li><b>Diagnostic</b> : les chiffres de départ, le constat, les causes.</li><li><b>Objectifs</b> : chiffrés et datés.</li><li><b>Actions</b> : offre, implantation, PLV, communication, équipe.</li><li><b>Budget et résultats</b> : coûts, marge en plus, indicateurs suivis.</li><li><b>Bilan</b> : ce qui a marché, ce que tu changerais.</li></ol>';
+      boutons('<button type="button" class="defi-go secondaire" data-pause>' + Icone('pause') + ' Pause</button><button type="button" class="defi-go" data-suite>J’ai fini, place aux questions ›</button>');
+      demarrer(+$('#obPres').value * 60);
+      dire('Bonjour. Nous vous écoutons, vous pouvez présenter votre projet.');
+    }
+    function entretien() {
+      phase = 'entretien'; $('.ob-phase').textContent = '2. Entretien';
+      // Un tirage équilibré : on mélange, puis on alterne les compétences.
+      var pool = JURY_E6.slice().sort(function () { return Math.random() - 0.5; }), vus = {}, ordre = [];
+      while (pool.length) { var k = pool.findIndex(function (q) { return !vus[q[0]]; }); if (k < 0) { vus = {}; k = 0; } vus[pool[k][0]] = 1; ordre.push(pool.splice(k, 1)[0]); }
+      questions = ordre; qi = -1;
+      boutons('<button type="button" class="defi-go secondaire" data-pause>' + Icone('pause') + ' Pause</button><button type="button" class="defi-go secondaire" data-piste>Ce que le jury attend</button><button type="button" class="defi-go" data-question>Question suivante ›</button><button type="button" class="defi-go secondaire" data-fin>Terminer l’oral</button>');
+      demarrer(+$('#obEnt').value * 60);
+      question();
+    }
+    function question() {
+      qi++; if (qi >= questions.length) { bilan(); return; }
+      faites = qi + 1;
+      var q = questions[qi];
+      $('.ob-contenu').innerHTML = '<p class="ob-num">Question ' + (qi + 1) + ' · ' + esc(q[0]) + '</p><h2 class="defi-q ob-question">' + esc(q[1]) + '</h2><p class="ob-piste" hidden>' + esc(q[2]) + '</p>';
+      dire(q[1]);
+    }
+    function bilan() {
+      if (phase === 'bilan') return;
+      phase = 'bilan'; clearInterval(tic); if (voix) speechSynthesis.cancel(); arreterMicro();
+      $('.ob-scene').hidden = true; $('.ob-phase').textContent = '3. Bilan';
+      var b = $('.ob-bilan'); b.hidden = false;
+      b.innerHTML = '<h2 class="defi-q">Ton auto-évaluation</h2><p>' + faites + ' question' + (faites > 1 ? 's' : '') + ' du jury. Réécoute-toi si tu t’es enregistré, puis évalue-toi honnêtement.</p>' +
+        '<div class="ob-audio"></div>' +
+        '<form class="ob-grille">' + GRILLE_E6.map(function (c, i) {
+          return '<fieldset><legend>' + esc(c) + '</legend>' + NIVEAUX_GRILLE.map(function (n, j) { return '<label><input type="radio" name="g' + i + '" value="' + j + '"> ' + n + '</label>'; }).join('') + '</fieldset>';
+        }).join('') + '<p class="ob-note"></p></form>' +
+        '<p class="calc-boutons"><a class="defi-go" href="#/oral/blanc" data-rejouer>Refaire un oral blanc</a><a class="defi-go secondaire" href="#/adoc">Revoir les fiches ADOC</a></p>';
+      function noter() {
+        var s = 0, manque = 0;
+        GRILLE_E6.forEach(function (c, i) { var r = b.querySelector('input[name="g' + i + '"]:checked'); if (r) s += +r.value; else manque++; });
+        if (manque) { b.querySelector('.ob-note').textContent = 'Coche un niveau pour chaque critère (' + manque + ' restant' + (manque > 1 ? 's' : '') + ') pour voir ta note indicative.'; return; }
+        var n = Math.round(s / (GRILLE_E6.length * 3) * 40) / 2;
+        b.querySelector('.ob-note').innerHTML = 'Note indicative : <b>' + fr(n, n % 1 ? 1 : 0) + ' / 20</b>. ' + (n >= 14 ? 'Solide : garde ce niveau de chiffrage.' : n >= 10 ? 'C’est la moyenne : travaille les critères notés « fragile ».' : 'Reprends les fiches ADOC et recommence avec un projet bien chiffré.');
+      }
+      b.querySelector('.ob-grille').addEventListener('change', noter); noter();
+      Activites.relancer(b, '#/oral/blanc');
+      if (!enreg) montrerAudio(); // avec un enregistrement, l'audio s'affiche à l'arrêt du micro (onstop)
+      Activites.stat('oraux'); Jeu.compter('oral'); Jeu.debloquer('oral'); Jeu.gagner(20, 'oral blanc E6');
+    }
+
+    // Micro : MediaRecorder, en mémoire seulement.
+    function lancerMicro() {
+      var c = $('#obMicro'); if (!micro || !c || !c.checked) return Promise.resolve();
+      return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (f) {
+        flux = f; morceaux = [];
+        enreg = new MediaRecorder(f);
+        enreg.ondataavailable = function (e) { if (e.data && e.data.size) morceaux.push(e.data); };
+        enreg.onstop = function () { montrerAudio(); };
+        enreg.start(1000);
+        $('.ob-rec').hidden = false;
+      }).catch(function () {
+        alerteMicro = true;
+      });
+    }
+    var alerteMicro = false;
+    function arreterMicro() {
+      if (enreg && enreg.state !== 'inactive') enreg.stop();
+      if (flux) flux.getTracks().forEach(function (t) { t.stop(); });
+      flux = null; var r = $('.ob-rec'); if (r) r.hidden = true;
+    }
+    function montrerAudio() {
+      var zone = $('.ob-audio'); if (!zone) return;
+      if (alerteMicro) { zone.innerHTML = '<p class="astuce">Le micro n’a pas été autorisé : pas d’enregistrement cette fois.</p>'; return; }
+      if (!morceaux.length || (enreg && enreg.state !== 'inactive')) return;
+      var type = morceaux[0].type || 'audio/webm', ext = /mp4|aac/.test(type) ? 'm4a' : /ogg/.test(type) ? 'ogg' : 'webm';
+      if (urlAudio) URL.revokeObjectURL(urlAudio);
+      urlAudio = URL.createObjectURL(new Blob(morceaux, { type: type }));
+      zone.innerHTML = '<audio controls src="' + urlAudio + '"></audio><p><a class="defi-go secondaire" href="' + urlAudio + '" download="oral-blanc-e42.' + ext + '">' + Icone('disquette') + ' Garder le fichier</a></p>';
+    }
+
+    // Tout couper si on quitte la page (chrono, voix, micro).
+    function quitter() {
+      clearInterval(tic); if (voix) speechSynthesis.cancel();
+      if (enreg) enreg.onstop = null; arreterMicro();
+      if (urlAudio) URL.revokeObjectURL(urlAudio);
+      window.removeEventListener('hashchange', quitter);
+    }
+    window.addEventListener('hashchange', quitter);
+
+    app.querySelector('.oral-blanc').addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      if (t.hasAttribute('data-go')) { t.disabled = true; lancerMicro().then(presentation); }
+      else if (t.hasAttribute('data-pause')) { pause = !pause; t.innerHTML = pause ? Icone('lecture') + ' Reprendre' : Icone('pause') + ' Pause'; $('.ob-chrono').classList.toggle('en-pause', pause); if (enreg) { if (pause && enreg.state === 'recording') enreg.pause(); else if (!pause && enreg.state === 'paused') enreg.resume(); } }
+      else if (t.hasAttribute('data-suite')) entretien();
+      else if (t.hasAttribute('data-question')) question();
+      else if (t.hasAttribute('data-piste')) { var p = $('.ob-piste'); if (p) p.hidden = !p.hidden; }
+      else if (t.hasAttribute('data-fin')) bilan();
+    });
+  }
+
+  // ---------- Branchements ----------
+
+  Activites.ajouterPageGlobale('bilan', pageBilan);
+  Activites.ajouterPageGlobale('calculs', function (app) {
+    var t = location.hash.split('/')[2];
+    pageCalculs(app, t);
+  });
+  Activites.ajouterPageGlobale('oral', function (app) {
+    if (location.hash.split('/')[2] === 'blanc') pageOralBlanc(app); else pageOral(app);
+  });
+  Activites.ajouterPageGlobale('importer', pageImporter);
+  Jeu.ajouterBadges([
+    ['calculs-10', Icone('calculatrice'), 'Calculatrice humaine', 'Réussir 10 exercices de calcul'],
+    ['oral', Icone('micro'), 'À l’oral', 'Faire un oral blanc avec Claude']
+  ], function (E) { return { 'calculs-10': (E.stats.calculsOk || 0) >= 10 }; });
+  Jeu.ajouterMissions([
+    { id: 'calculex', txt: 'Réussir 2 exercices de calcul', cle: 'calculEx', obj: 2, lien: '#/calculs' },
+    { id: 'oral', txt: 'Faire un oral blanc avec Claude', cle: 'oral', obj: 1, lien: '#/oral' }
+  ]);
+
+  return { pageBilan: pageBilan, pageCalculs: pageCalculs, pageOral: pageOral, exporter: exporter, lire: lire, exos: EXOS };
+})();
+;
+
+// ===== carnet.js =====
+// Carnet : compte à rebours et planning d'examen, lexique, mes notes, favoris, confort de lecture.
+var Carnet = (function () {
+  'use strict';
+
+  var esc = Jeu.esc;
+  function E() { return Jeu.etat(); }
+  function fichesDe(id) { return R.fiches.filter(function (f) { return f.matiere === id; }); }
+  function fil(txt) { return '<nav class="fil"><a href="#/">Matières</a> › ' + esc(txt) + '</nav>'; }
+  function joursEntre(a, b) { return Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5); }
+  function dateFr(d, long) {
+    var x = new Date(d + 'T12:00');
+    return x.toLocaleDateString('fr-FR', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short' });
+  }
+  function plusJours(d, n) { var x = new Date(d + 'T12:00'); x.setDate(x.getDate() + n); return Jeu.jour(x); }
+
+  // ---------- Compte à rebours et planning ----------
+
+  var EPREUVES = [
+    { id: 'e41', nom: 'E5 · DRCV (oral)', matieres: ['drcv'] },
+    { id: 'e42', nom: 'E6 · ADOC (oral)', matieres: ['adoc'] },
+    { id: 'e5', nom: 'E7 · Gestion opérationnelle (écrit)', matieres: ['gestion'] },
+    { id: 'e6', nom: 'E8 · Management (écrit)', matieres: ['management'] },
+    { id: 'e2', nom: 'E2 · Anglais', matieres: ['anglais'] },
+    { id: 'e3', nom: 'E3 · CEJM (écrit)', matieres: ['cejm'] },
+    { id: 'e1', nom: 'E1 · Culture générale (écrit)', matieres: ['cultureg'] }
+  ];
+  function dates() { var r = E().reglages || {}; return r.examens || {}; }
+  function prochaine() {
+    var auj = Jeu.jour(), d = dates(), best = null;
+    EPREUVES.forEach(function (e) {
+      if (d[e.id] && d[e.id] >= auj && (!best || d[e.id] < d[best.id])) best = e;
+    });
+    return best ? { e: best, date: d[best.id], j: joursEntre(auj, d[best.id]) } : null;
+  }
+
+  // Un jour de planning : une matière (rotation, priorité à l'épreuve qui approche), une fiche (la plus faible), une activité.
+  function planning(nb) {
+    var auj = Jeu.jour(), d = dates(), pf = E().parFiche || {}, lues = E().lues || {};
+    var actives = R.matieres.filter(function (m) { return fichesDe(m.id).length; });
+    var activites = [[Icone('livre'), 'Relire la fiche et faire son QCM', function (m, f) { return '#/' + m.id + '/' + f.id; }],
+      [Icone('cartes'), 'Cartes mémo', function (m) { return '#/' + m.id + '/cartes'; }],
+      [Icone('crayon'), 'Textes à trous', function (m) { return '#/' + m.id + '/trous'; }],
+      [Icone('loupe'), 'Chasse à l’erreur', function (m) { return '#/' + m.id + '/chasse'; }],
+      [Icone('couronne'), 'Affronter le boss', function (m) { return '#/' + m.id + '/boss'; }]];
+    function poids(f) { var t = pf[f.id]; return (t && t[1] ? t[0] / t[1] : 0.5) + (lues[f.id] ? 0.2 : 0); }
+    var jours = [];
+    for (var k = 0; k < nb; k++) {
+      var jour = plusJours(auj, k), urgent = null;
+      EPREUVES.forEach(function (e) {
+        if (!d[e.id]) return;
+        var reste = joursEntre(jour, d[e.id]);
+        if (reste >= 0 && reste <= 3 && (!urgent || reste < urgent.reste) && e.matieres.some(function (id) { return fichesDe(id).length; })) urgent = { e: e, reste: reste };
+      });
+      var enCours = actives.filter(function (m) {
+        var ep = EPREUVES.filter(function (e) { return e.matieres.indexOf(m.id) >= 0; })[0];
+        return !ep || !d[ep.id] || d[ep.id] >= jour;
+      });
+      if (!enCours.length) break;
+      var m = urgent ? R.matieres.filter(function (x) { return x.id === urgent.e.matieres[0]; })[0] : enCours[(joursEntre('2026-01-01', jour)) % enCours.length];
+      var fs = fichesDe(m.id).slice().sort(function (a, b) { return poids(a) - poids(b); });
+      var f = fs[Math.floor(k / enCours.length) % fs.length];
+      var act;
+      if (urgent && urgent.reste === 0) act = [Icone('cible'), 'Jour J : ' + urgent.e.nom + '. Relis l’essentiel, respire, tu es prêt.', function () { return '#/express'; }];
+      else if (urgent && urgent.reste === 1) act = [Icone('chrono'), 'Veille d’épreuve : l’essentiel en 1 minute', function () { return '#/express'; }];
+      else if (urgent && urgent.reste === 2) act = [Icone('copie'), 'Examen blanc', function (mm) { return '#/' + mm.id + '/examen'; }];
+      else if (urgent) act = [Icone('repeter'), 'Révision des erreurs', function () { return '#/revoir'; }];
+      else act = activites[joursEntre('2026-01-01', jour) % activites.length];
+      jours.push({ jour: jour, m: m, f: f, ico: act[0], txt: act[1], lien: act[2](m, f), urgent: urgent });
+    }
+    return jours;
+  }
+
+  // Niveau par matière : réussite aux questions (par fiche) et fiches lues.
+  function bilanMatieres() {
+    var pf = E().parFiche || {}, lues = E().lues || {};
+    return R.matieres.filter(function (m) { return fichesDe(m.id).length; }).map(function (m) {
+      var fs = fichesDe(m.id), ok = 0, tot = 0, testees = 0, nl = 0;
+      fs.forEach(function (f) { var t = pf[f.id]; if (t && t[1]) { ok += t[0]; tot += t[1]; testees++; } if (lues[f.id]) nl++; });
+      return { m: m, fiches: fs.length, testees: testees, lues: nl, taux: tot ? ok / tot : null };
+    });
+  }
+  // Fiches à travailler en priorité : d'abord celles où tu rates le plus, puis celles jamais testées.
+  function pointsFaibles(n) {
+    var pf = E().parFiche || {};
+    var testees = [], jamais = [];
+    R.fiches.forEach(function (f) {
+      var t = pf[f.id];
+      if (t && t[1] >= 2) { if (t[0] / t[1] < 0.75) testees.push({ f: f, taux: t[0] / t[1] }); }
+      else jamais.push({ f: f, taux: null });
+    });
+    testees.sort(function (a, b) { return a.taux - b.taux; });
+    return testees.concat(jamais).slice(0, n);
+  }
+  function lundi(d) { var x = new Date(d + 'T12:00'), j = (x.getDay() + 6) % 7; return plusJours(d, -j); }
+  // Vue semaine par semaine jusqu'à la dernière épreuve : épreuves de la semaine et matières à prioriser.
+  function semaines() {
+    var d = dates(), auj = Jeu.jour(), fins = EPREUVES.map(function (e) { return d[e.id]; }).filter(function (x) { return x && x >= auj; }).sort();
+    if (!fins.length) return [];
+    var bil = {}; bilanMatieres().forEach(function (b) { bil[b.m.id] = b; });
+    var out = [], debut = lundi(auj), fin = fins[fins.length - 1], recent = {};
+    function dateEp(e) { return d[e.id] || fin; } // matière sans date : on vise la dernière épreuve
+    for (var k = 0; k < 52; k++) {
+      var l = plusJours(debut, 7 * k), dim = plusJours(l, 6);
+      if (l > fin) break;
+      var ici = EPREUVES.filter(function (e) { return d[e.id] && d[e.id] >= l && d[e.id] <= dim && d[e.id] >= auj; })
+        .sort(function (a, b) { return d[a.id] < d[b.id] ? -1 : 1; });
+      // Score : matière faible + épreuve proche = priorité ; une matière vue les semaines précédentes laisse la place (rotation).
+      // Une matière dont l'épreuve est passée sort du programme.
+      var cand = EPREUVES.filter(function (e) { return dateEp(e) >= l && bil[e.matieres[0]]; }).map(function (e) {
+        var b = bil[e.matieres[0]], faib = b.taux === null ? 0.6 : 1 - b.taux, sem = Math.max(0, joursEntre(l, dateEp(e))) / 7;
+        // Épreuve dans moins de 2 semaines : pas de rotation, elle reste prioritaire.
+        return { e: e, m: b.m, score: faib + 1.2 / (sem + 1) - (d[e.id] && sem < 2 ? -1 : recent[b.m.id] || 0) };
+      }).sort(function (a, b) { return b.score - a.score; });
+      var focus = cand.slice(0, 2);
+      Object.keys(recent).forEach(function (id) { recent[id] /= 2; });
+      focus.forEach(function (c) { recent[c.m.id] = (recent[c.m.id] || 0) + 0.5; });
+      var avant = cand.filter(function (c) { if (!d[c.e.id]) return false; var r = joursEntre(dim, d[c.e.id]); return r > 0 && r <= 7; });
+      out.push({ lundi: l, epreuves: ici, focus: focus, blanc: avant.map(function (c) { return c.m; }) });
+    }
+    return out;
+  }
+
+  function pagePlanning(app) {
+    document.title = 'Mon planning · Révisions BTS MCO';
+    var d = dates(), p = prochaine(), jours = planning(14);
+    app.innerHTML = fil('Mon planning') +
+      '<section class="defi defi-accueil"><div class="defi-eclair">' + Icone('calendrier') + '</div><h1>Compte à rebours</h1>' +
+        (p ? '<p class="decompte"><b>J-' + p.j + '</b> avant ' + esc(p.e.nom) + ' (' + dateFr(p.date, true) + ')</p>' : '<p>Entre les dates de tes épreuves : le site te prépare un planning jour par jour.</p>') +
+        '<div class="duel-form">' + EPREUVES.map(function (e) {
+          return '<label><span>' + esc(e.nom) + '</span><input type="date" data-ep="' + e.id + '" value="' + (d[e.id] || '') + '"></label>';
+        }).join('') + '</div>' +
+      '</section>' +
+      blocDuJour() +
+      '<h2 class="titre-section">Les 14 prochains jours</h2>' +
+      '<div class="planning">' + jours.map(function (j, i) {
+        return '<a class="plan-jour' + (i === 0 ? ' aujourdhui' : '') + (j.urgent ? ' urgent' : '') + '" href="' + j.lien + '" style="--c:' + j.m.couleur + '">' +
+          '<span class="plan-date">' + (i === 0 ? 'Aujourd’hui' : i === 1 ? 'Demain' : dateFr(j.jour)) + '</span>' +
+          '<span class="plan-ico">' + j.ico + '</span>' +
+          '<span class="plan-txt"><b>' + esc(j.txt) + '</b><span>' + esc(j.m.nom) + ' · ' + esc(j.f.titre) + '</span></span></a>';
+      }).join('') + '</div>' +
+      '<p class="astuce">Le planning fait tourner les matières, commence par tes chapitres les plus faibles, et resserre les révisions dans les 3 jours avant chaque épreuve.</p>' +
+      blocFaibles() + blocSemaines();
+    Array.prototype.forEach.call(app.querySelectorAll('input[data-ep]'), function (inp) {
+      inp.addEventListener('change', function () {
+        var r = E().reglages = E().reglages || {};
+        r.examens = r.examens || {};
+        if (inp.value) r.examens[inp.dataset.ep] = inp.value; else delete r.examens[inp.dataset.ep];
+        Jeu.sauver();
+        pagePlanning(app);
+      });
+    });
+  }
+
+  function blocDuJour() {
+    var st = Activites.etatCartes(Activites.TOUT), n = st.dues.length, nv = Math.min(10, st.nouvelles.length);
+    return '<a class="plan-cartes" href="#/cartes"><span class="plan-ico">' + Icone('cartes') + '</span><span class="plan-txt"><b>Cartes du jour : ' + (n ? n + ' à revoir' : 'rien à revoir') + (nv ? ' + ' + nv + ' nouvelle' + (nv > 1 ? 's' : '') : '') + '</b>' +
+      '<span>Toutes matières mélangées. Les cartes ratées reviennent demain, les sues dans 3, 7, 14 puis 30 jours.</span></span></a>';
+  }
+  function pct(x) { return Math.round(x * 100) + ' %'; }
+  function blocFaibles() {
+    var b = bilanMatieres(), pf = pointsFaibles(6);
+    return '<h2 class="titre-section">Mes points faibles</h2>' +
+      '<div class="niveaux">' + b.map(function (x) {
+        var v = x.taux === null ? 0 : Math.round(x.taux * 100);
+        return '<a class="niveau" href="#/' + x.m.id + '/entrainement" style="--c:' + x.m.couleur + '"><span class="niveau-nom">' + esc(x.m.nom) + '</span>' +
+          '<span class="niveau-barre"><i style="width:' + v + '%"></i></span>' +
+          '<span class="niveau-val">' + (x.taux === null ? '—' : pct(x.taux)) + '</span>' +
+          '<span class="niveau-info">' + x.testees + '/' + x.fiches + ' fiches testées · ' + x.lues + ' lue' + (x.lues > 1 ? 's' : '') + '</span></a>';
+      }).join('') + '</div>' +
+      (pf.length ? '<p class="astuce">À travailler en priorité :</p><div class="planning">' + pf.map(function (x) {
+        var m = Activites.matiere(x.f.matiere);
+        return '<a class="plan-jour" href="#/' + m.id + '/' + x.f.id + '" style="--c:' + m.couleur + '"><span class="plan-date' + (x.taux === null ? ' brut' : ' faible') + '">' + (x.taux === null ? 'Jamais testée' : pct(x.taux) + ' juste') + '</span>' +
+          '<span class="plan-ico">' + Icone(x.taux === null ? 'livre' : 'repeter') + '</span><span class="plan-txt"><b>' + esc(x.f.titre) + '</b><span>' + esc(m.nom) + '</span></span></a>';
+      }).join('') + '</div>' : '<p class="astuce">Bravo : plus de 75 % de réussite partout. Continue les cartes du jour pour ne rien oublier.</p>');
+  }
+  function blocSemaines() {
+    var s = semaines(), d = dates();
+    if (!s.length) return '<h2 class="titre-section">Jusqu’au BTS</h2><p class="vide">Entre au moins une date d’épreuve en haut de la page : le site te prépare le programme semaine par semaine.</p>';
+    return '<h2 class="titre-section">Jusqu’au BTS · ' + s.length + ' semaine' + (s.length > 1 ? 's' : '') + '</h2><ol class="semaines">' + s.map(function (w, i) {
+      var quoi = w.epreuves.map(function (e) { return '<b class="sem-ep">' + Icone('cible') + ' ' + esc(e.nom) + ' · ' + dateFr(d[e.id]) + '</b>'; }).join('');
+      var foc = w.focus.map(function (c) { return '<a class="sem-mat" href="#/' + c.m.id + '/entrainement" style="--c:' + c.m.couleur + '">' + esc(c.m.nom) + '</a>'; }).join('');
+      var blanc = w.blanc.length ? '<span class="sem-blanc">' + Icone('copie') + '<span>Examen blanc : ' + w.blanc.map(function (m) { return '<a href="#/' + m.id + '/examen">' + esc(m.nom) + '</a>'; }).join(', ') + '</span></span>' : '';
+      return '<li class="semaine' + (i === 0 ? ' actuelle' : '') + '"><span class="sem-date">' + (i === 0 ? 'Cette semaine' : 'Semaine du ' + dateFr(w.lundi)) + '</span>' +
+        '<span class="sem-corps">' + quoi + (foc ? '<span class="sem-focus">Priorité : ' + foc + '</span>' : '') + blanc + '</span></li>';
+    }).join('') + '</ol>' +
+    '<p class="astuce">Priorité = matière où tu rates le plus + épreuve qui approche. Le programme se met à jour à chaque QCM.</p>';
+  }
+
+  // ---------- Lexique ----------
+
+  function entreesLexique() {
+    var t = [], vus = {};
+    function ajouter(terme, def, f) {
+      var cle = terme.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+      if (vus[cle] || terme.length <= 2 || /\?$/.test(terme)) return;
+      vus[cle] = true;
+      t.push({ terme: terme, def: def, f: f, cle: cle });
+    }
+    (R.lexique || []).forEach(function (x) { ajouter(x[0], x[1], R.fiches.filter(function (f) { return f.id === x[2]; })[0]); });
+    R.matieres.forEach(function (m) {
+      Activites.cartesDe(m).forEach(function (c) {
+        var d = document.createElement('div'); d.innerHTML = c.recto; var r = d.textContent.trim();
+        d.innerHTML = c.verso; ajouter(r, d.textContent.trim(), c.f);
+      });
+    });
+    return t.sort(function (a, b) { return a.cle.localeCompare(b.cle, 'fr'); });
+  }
+
+  function pageLexique(app) {
+    document.title = 'Lexique · Révisions BTS MCO';
+    var t = entreesLexique();
+    app.innerHTML = fil('Lexique') +
+      '<section class="express-tete"><div class="defi-eclair">' + Icone('bibliotheque') + '</div><h1>Lexique</h1><p>' + t.length + ' notions de A à Z. Touche une notion pour ouvrir sa fiche.</p></section>' +
+      '<div class="recherche"><input id="lq" type="search" placeholder="Chercher une notion" aria-label="Chercher dans le lexique" autocomplete="off"></div>' +
+      '<div class="lex-lettres"></div><div class="lexique"></div>';
+    var zone = app.querySelector('.lexique'), lettres = app.querySelector('.lex-lettres');
+    function afficher(q) {
+      var res = t.filter(function (x) { return !q || x.cle.indexOf(q) >= 0 || x.def.toLowerCase().indexOf(q) >= 0; }), courant = '', html = '', ls = [];
+      res.forEach(function (x) {
+        var l = x.cle.charAt(0).toUpperCase();
+        if (l !== courant) { courant = l; ls.push(l); html += '<h2 class="lex-lettre" id="lex-' + l + '">' + l + '</h2>'; }
+        html += '<a class="lex-entree" href="' + (x.f ? '#/' + x.f.matiere + '/' + x.f.id : '#/lexique') + '"><b>' + esc(x.terme) + '</b><span>' + esc(x.def) + '</span>' +
+          (x.f ? '<small>' + esc(x.f.titre) + ' ›</small>' : '') + '</a>';
+      });
+      zone.innerHTML = html || '<p class="vide">Aucune notion trouvée.</p>';
+      lettres.innerHTML = ls.map(function (l) { return '<button type="button" data-l="' + l + '">' + l + '</button>'; }).join('');
+    }
+    lettres.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-l]');
+      if (b) { var h = document.getElementById('lex-' + b.dataset.l); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+    app.querySelector('#lq').addEventListener('input', function (e) {
+      afficher(e.target.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim());
+    });
+    afficher('');
+  }
+
+  // ---------- Favoris et notes (sur la fiche) ----------
+
+  function estFavori(id) { return !!(E().favoris || {})[id]; }
+  function basculerFavori(id) {
+    var fv = E().favoris = E().favoris || {};
+    if (fv[id]) delete fv[id]; else fv[id] = Jeu.jour();
+    Jeu.sauver();
+    return !!fv[id];
+  }
+
+  function decorerFiche(app, m, f) {
+    var h1 = app.querySelector('.fiche h1');
+    if (h1) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'favori' + (estFavori(f.id) ? ' actif' : '');
+      function maj() { var on = estFavori(f.id); b.classList.toggle('actif', on); b.textContent = on ? '★' : '☆'; b.title = on ? 'Retirer des favoris' : 'Ajouter aux favoris'; b.setAttribute('aria-label', b.title); }
+      b.addEventListener('click', function () { var on = basculerFavori(f.id); maj(); Jeu.toast(on ? '★ Ajoutée à tes favoris' : 'Retirée des favoris'); });
+      maj();
+      h1.parentNode.insertBefore(b, h1);
+    }
+    var ia = app.querySelector('.ia');
+    if (ia) {
+      var n = document.createElement('section');
+      n.className = 'notes';
+      n.innerHTML = '<label class="notes-titre" for="noteFiche">Mes notes sur cette fiche</label>' +
+        '<textarea id="noteFiche" rows="3" placeholder="Tes remarques, exemples, astuces de mémorisation… (gardées sur cet appareil)"></textarea>' +
+        '<span class="notes-etat" aria-live="polite"></span>';
+      ia.parentNode.insertBefore(n, ia);
+      var zone = n.querySelector('textarea'), etat = n.querySelector('.notes-etat'), minuterie;
+      zone.value = (E().notes || {})[f.id] || '';
+      zone.addEventListener('input', function () {
+        etat.textContent = '…';
+        clearTimeout(minuterie);
+        minuterie = setTimeout(function () {
+          var nt = E().notes = E().notes || {};
+          if (zone.value.trim()) nt[f.id] = zone.value; else delete nt[f.id];
+          Jeu.sauver();
+          etat.textContent = '✓ Enregistré';
+        }, 500);
+      });
+    }
+  }
+
+  function decorerAccueil(app) {
+    var p = prochaine(), salut = app.querySelector('.hero-salut');
+    if (salut) {
+      var a = document.createElement('a');
+      a.className = 'hero-decompte'; a.href = '#/planning';
+      a.innerHTML = p ? Icone('calendrier') + ' <b>J-' + p.j + '</b> avant ' + esc(p.e.nom.split(' (')[0]) : Icone('calendrier') + ' Ajouter mes dates d’examen';
+      salut.appendChild(a);
+      var dues = Activites.etatCartes(Activites.TOUT).dues.length;
+      if (dues) {
+        var c = document.createElement('a');
+        c.className = 'hero-decompte'; c.href = '#/cartes';
+        c.innerHTML = Icone('cartes') + ' <b>' + dues + '</b> carte' + (dues > 1 ? 's' : '') + ' à revoir';
+        salut.appendChild(c);
+      }
+      // Rappel de sauvegarde quand il y a de quoi perdre et que la dernière date de plus de 2 semaines.
+      var der = (E().reglages || {}).sauvegarde;
+      if (E().xp >= 300 && (!der || joursEntre(der, Jeu.jour()) > 14)) {
+        var s = document.createElement('a');
+        s.className = 'hero-decompte'; s.href = '#/profil';
+        s.innerHTML = Icone('disquette') + ' Pense à <b>sauvegarder</b> ta progression';
+        salut.appendChild(s);
+      }
+    }
+    var fv = R.fiches.filter(function (f) { return estFavori(f.id); }), titre = app.querySelector('.titre-section');
+    if (fv.length && titre) {
+      var s = document.createElement('div');
+      s.innerHTML = '<h2 class="titre-section">Mes favoris</h2><div class="liste-fiches favoris-liste">' + fv.map(function (f) {
+        var m = R.matieres.filter(function (x) { return x.id === f.matiere; })[0];
+        return '<a class="carte-fiche" href="#/' + f.matiere + '/' + f.id + '" style="--c:' + m.couleur + '"><span class="tag">' + esc(m.nom) + '</span><span class="titre">' + esc(f.titre) + '</span></a>';
+      }).join('') + '</div>';
+      titre.parentNode.insertBefore(s, titre);
+    }
+  }
+
+  // Page qui regroupe favoris et notes.
+  function pageCarnet(app) {
+    document.title = 'Mon carnet · Révisions BTS MCO';
+    var notes = E().notes || {}, fv = R.fiches.filter(function (f) { return estFavori(f.id); });
+    var avecNotes = R.fiches.filter(function (f) { return notes[f.id]; });
+    app.innerHTML = fil('Mon carnet') +
+      '<section class="express-tete"><div class="defi-eclair">' + Icone('carnet') + '</div><h1>Mon carnet</h1><p>Tes fiches favorites et toutes tes notes, au même endroit.</p></section>' +
+      '<h2 class="titre-section">Favoris</h2>' + (fv.length ? '<div class="liste-fiches">' + fv.map(function (f) {
+        return '<a class="carte-fiche" href="#/' + f.matiere + '/' + f.id + '" style="--c:' + Activites.matiere(f.matiere).couleur + '"><span class="titre">' + esc(f.titre) + '</span></a>';
+      }).join('') + '</div>' : '<p class="vide">Touche l’étoile ☆ en haut d’une fiche pour l’ajouter ici.</p>') +
+      '<h2 class="titre-section">Mes notes</h2>' + (avecNotes.length ? avecNotes.map(function (f) {
+        return '<div class="express-fiche" style="--c:' + Activites.matiere(f.matiere).couleur + '"><a href="#/' + f.matiere + '/' + f.id + '"><b>' + esc(f.titre) + '</b> ›</a><p class="note-texte">' + esc(notes[f.id]) + '</p></div>';
+      }).join('') : '<p class="vide">Tu n’as pas encore pris de notes. Il y a un bloc « Mes notes » en bas de chaque fiche.</p>');
+  }
+
+  // ---------- Confort de lecture : taille du texte et mode confortable ----------
+  // Les réglages sont aussi lus dans le <head> (avant l'affichage) : clé séparée « revision-affichage ».
+
+  function reglagesAffichage() { try { return JSON.parse(localStorage.getItem('revision-affichage')) || {}; } catch (e) { return {}; } }
+  function appliquer(r) {
+    var h = document.documentElement;
+    h.style.fontSize = (r.taille || 100) + '%';
+    h.classList.toggle('confort', !!r.confort);
+    try { localStorage.setItem('revision-affichage', JSON.stringify(r)); } catch (e) {}
+  }
+  function panneauAffichage() {
+    var p = document.getElementById('affichage');
+    if (p) { p.remove(); return; }
+    var r = reglagesAffichage();
+    p = document.createElement('div');
+    p.id = 'affichage'; p.className = 'affichage';
+    p.innerHTML = '<b>Affichage</b>' +
+      '<div class="aff-taille"><button type="button" data-t="-10" aria-label="Texte plus petit">A−</button><span>' + (r.taille || 100) + ' %</span><button type="button" data-t="10" aria-label="Texte plus grand">A+</button></div>' +
+      '<label class="aff-confort"><input type="checkbox"' + (r.confort ? ' checked' : '') + '> Lecture confortable <small>(interligne et police plus lisibles)</small></label>' +
+      '<button type="button" class="aff-fermer">Fermer</button>';
+    document.body.appendChild(p);
+    p.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-t]');
+      if (b) {
+        r.taille = Math.max(80, Math.min(140, (r.taille || 100) + +b.dataset.t));
+        p.querySelector('.aff-taille span').textContent = r.taille + ' %';
+        appliquer(r);
+      }
+      if (e.target.closest('.aff-fermer')) p.remove();
+    });
+    p.querySelector('input').addEventListener('change', function (e) { r.confort = e.target.checked; appliquer(r); chargerPolice(r); });
+  }
+  // La police très lisible n'est chargée que si le mode confortable est activé.
+  function chargerPolice(r) {
+    if (!r.confort || document.getElementById('police-confort')) return;
+    var l = document.createElement('link');
+    l.id = 'police-confort'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap';
+    document.head.appendChild(l);
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest('#affBtn')) panneauAffichage(); });
+  chargerPolice(reglagesAffichage());
+
+  // ---------- Branchements ----------
+
+  // ---------- Tableau de bord avant l'examen : une carte par épreuve ----------
+
+  function pagePret(app) {
+    document.title = 'Suis-je prêt ? · Révisions BTS MCO';
+    var d = dates(), auj = Jeu.jour(), pf = E().parFiche || {}, lues = E().lues || {};
+    var cartes = EPREUVES.map(function (e) {
+      var fs = R.fiches.filter(function (f) { return e.matieres.indexOf(f.matiere) >= 0; });
+      if (!fs.length) return null;
+      var m = Activites.matiere(e.matieres[0]);
+      var ok = 0, tot = 0, testees = 0, nl = 0, faibles = [], nonLues = [];
+      fs.forEach(function (f) {
+        var t = pf[f.id];
+        if (t && t[1]) { ok += t[0]; tot += t[1]; testees++; if (t[1] >= 2 && t[0] / t[1] < 0.75) faibles.push({ f: f, taux: t[0] / t[1] }); }
+        if (lues[f.id]) nl++; else nonLues.push(f);
+      });
+      faibles.sort(function (a, b) { return a.taux - b.taux; });
+      var reussite = tot ? ok / tot : 0;
+      // Préparation : moitié réussite aux questions, un quart fiches lues, un quart fiches testées.
+      var prep = Math.round((reussite * 0.5 + nl / fs.length * 0.25 + testees / fs.length * 0.25) * 100);
+      var j = d[e.id] ? joursEntre(auj, d[e.id]) : null;
+      var sujets = (R.cas || []).filter(function (c) { return c.sujet && e.matieres.indexOf(c.matiere) >= 0; });
+      var conseil = j !== null && j < 0 ? 'Épreuve passée. Bravo !'
+        : !nl ? 'Commence par lire les fiches, une par jour.'
+        : faibles.length ? 'Retravaille d’abord « ' + faibles[0].f.titre + ' ».'
+        : nonLues.length ? 'Il te reste ' + nonLues.length + ' fiche' + (nonLues.length > 1 ? 's' : '') + ' à lire.'
+        : testees < fs.length ? 'Teste-toi sur les fiches pas encore testées (QCM).'
+        : sujets.length ? 'Tu es prêt : fais un sujet complet en conditions réelles.' : 'Tu es prêt : fais un examen blanc.';
+      function lien(f) { return '<a href="#/' + f.matiere + '/' + f.id + '">' + esc(f.titre) + '</a>'; }
+      return { j: j, html: '<article class="pret" style="--c:' + m.couleur + '">' +
+        '<header class="pret-tete"><b>' + esc(e.nom) + '</b><span class="pret-j' + (j !== null && j >= 0 && j <= 14 ? ' proche' : '') + '">' +
+          (j === null ? '<a href="#/planning">Ajouter la date</a>' : j < 0 ? 'Passée' : j === 0 ? 'Aujourd’hui' : 'J-' + j + ' · ' + dateFr(d[e.id])) + '</span></header>' +
+        '<div class="pret-jauge"><span class="niveau-barre"><i style="width:' + prep + '%"></i></span><b>' + prep + ' %</b></div>' +
+        '<p class="pret-chiffres">' + nl + '/' + fs.length + ' fiches lues · ' + testees + '/' + fs.length + ' testées · ' + (tot ? pct(reussite) + ' de réussite' : 'pas encore de QCM') + '</p>' +
+        '<p class="pret-conseil">' + Icone('cible') + ' ' + esc(conseil) + '</p>' +
+        (faibles.length ? '<p class="pret-liste"><span>Points faibles</span>' + faibles.slice(0, 3).map(function (x) { return lien(x.f) + ' (' + pct(x.taux) + ')'; }).join(' · ') + '</p>' : '') +
+        (nonLues.length ? '<p class="pret-liste"><span>Pas encore lues</span>' + nonLues.slice(0, 4).map(lien).join(' · ') + (nonLues.length > 4 ? ' · +' + (nonLues.length - 4) : '') + '</p>' : '') +
+        '<p class="pret-actions"><a href="#/' + m.id + '/examen">Examen blanc</a>' +
+          sujets.map(function (c) { return '<a href="#/cas/' + c.id + '">' + esc(c.sujet) + '</a>'; }).join('') +
+          '<a href="#/' + m.id + '/entrainement">S’entraîner</a></p>' +
+      '</article>' };
+    }).filter(Boolean).sort(function (a, b) {
+      // épreuves à venir d'abord (la plus proche en tête), puis sans date, puis passées
+      function rang(x) { return x.j === null ? 1e4 : x.j < 0 ? 2e4 - x.j : x.j; }
+      return rang(a) - rang(b);
+    });
+    app.innerHTML = fil('Suis-je prêt ?') +
+      '<section class="express-tete"><div class="defi-eclair">' + Icone('cible') + '</div><h1>Suis-je prêt ?</h1>' +
+      '<p>Une carte par épreuve, la plus proche en premier : jours restants, niveau de préparation, points faibles et fiches pas encore lues.</p></section>' +
+      '<div class="prets">' + cartes.map(function (c) { return c.html; }).join('') + '</div>' +
+      '<p class="astuce">Préparation = moitié réussite aux QCM, un quart fiches lues, un quart fiches testées. Les dates se règlent dans <a href="#/planning">Mon planning</a> ; le détail fiche par fiche est dans <a href="#/bilan">Mes points faibles</a>.</p>';
+  }
+
+  Activites.ajouterPageGlobale('pret', pagePret);
+  Activites.ajouterPageGlobale('planning', pagePlanning);
+  Activites.ajouterPageGlobale('cartes', function (app) { Activites.pageCartes(app, Activites.TOUT); });
+  Activites.ajouterPageGlobale('lexique', pageLexique);
+  Activites.ajouterPageGlobale('carnet', pageCarnet);
+
+  return { decorerFiche: decorerFiche, decorerAccueil: decorerAccueil, prochaine: prochaine, planning: planning, entreesLexique: entreesLexique };
+})();
+;
+
+// ===== bonus.js =====
+// Bonus : écouter les fiches (voix naturelle, fichiers MP3), méthodologie d'examen, études de cas, défi de la semaine.
+var Bonus = (function () {
+  'use strict';
+
+  var esc = Jeu.esc;
+  function fil(txt, parent) {
+    return '<nav class="fil"><a href="#/">Matières</a> › ' + (parent ? '<a href="' + parent[1] + '">' + esc(parent[0]) + '</a> › ' : '') + esc(txt) + '</nav>';
+  }
+  function mmss(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function fiche(id) { return R.fiches.filter(function (f) { return f.id === id; })[0]; }
+
+  // ---------- Écouter les fiches ----------
+  // Un seul lecteur pour tout le site : la lecture continue quand on change de page (mini-lecteur en bas de l'écran).
+
+  var audio = new Audio(), liste = [], pos = -1, vitesse = 1;
+  audio.preload = 'none';
+  // Deux voix au choix : Siwis (par défaut, audio/<id>.mp3) et Tom (audio/tom/<id>.mp3).
+  var VOIX = { siwis: { nom: 'Siwis', genre: 'voix féminine', dossier: 'audio/' }, tom: { nom: 'Tom', genre: 'voix masculine', dossier: 'audio/tom/' } };
+  function voix() { var v = (Jeu.etat().reglages || {}).voix; return VOIX[v] && R.audioVoix && R.audioVoix[v] ? v : 'siwis'; }
+  function durees() { return (R.audioVoix && R.audioVoix[voix()]) || R.audio || {}; }
+  function aAudio(id) { return !!(R.audio && R.audio[id]); }
+  // La durée sert de numéro de version : une fiche réenregistrée change d'adresse, l'ancienne copie hors-ligne n'est plus utilisée.
+  function src(id, v) { v = v || voix(); return VOIX[v].dossier + id + '.mp3?d=' + (((R.audioVoix && R.audioVoix[v]) || R.audio || {})[id] || 0); }
+  function dureeFiche(id) { return durees()[id] || (R.audio || {})[id] || 0; }
+  // Durée réelle si le navigateur la connaît, sinon celle enregistrée (certains serveurs ne la donnent pas).
+  function duree() {
+    if (isFinite(audio.duration) && audio.duration > 0) return audio.duration;
+    return dureeFiche(liste[pos]);
+  }
+  // Change de voix ; si une fiche est en cours, elle reprend au même endroit (en proportion) avec la nouvelle voix.
+  function choisirVoix(v) {
+    if (!VOIX[v]) return;
+    var E = Jeu.etat(), enCours = pos >= 0 && !audio.paused, ratio = duree() ? audio.currentTime / duree() : 0;
+    E.reglages = E.reglages || {}; E.reglages.voix = v; Jeu.sauver();
+    if (pos >= 0 && audio.src) {
+      audio.preload = 'metadata'; // même en pause, il faut la durée de la nouvelle voix pour reprendre au bon endroit
+      audio.src = src(liste[pos]);
+      audio.addEventListener('loadedmetadata', function reprise() { audio.removeEventListener('loadedmetadata', reprise); audio.currentTime = ratio * duree(); }, { once: true });
+      audio.playbackRate = vitesse;
+      if (enCours) audio.play().catch(function () {});
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-voix]'), function (b) { b.classList.toggle('actif', b.dataset.voix === v); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-audio-horsligne]'), etatHorsLigne);
+    majTout();
+  }
+  function choixVoix() {
+    if (!R.audioVoix) return '';
+    return '<div class="choix-voix"><span>Voix :</span>' + Object.keys(VOIX).filter(function (k) { return R.audioVoix[k]; }).map(function (k) {
+      return '<button type="button" data-voix="' + k + '"' + (voix() === k ? ' class="actif"' : '') + '>' + VOIX[k].nom + ' <small>' + VOIX[k].genre + '</small></button>';
+    }).join('') + '</div>';
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-voix]'); if (b) choisirVoix(b.dataset.voix); });
+
+  function jouer(ids, i) {
+    liste = ids; pos = i;
+    var f = fiche(liste[pos]);
+    if (!f) return;
+    audio.src = src(f.id);
+    audio.playbackRate = vitesse;
+    audio.play().catch(function () {});
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: f.titre, artist: 'Révisions BTS MCO', album: Activites.matiere(f.matiere).nom,
+        artwork: [{ src: 'icones/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+      navigator.mediaSession.setActionHandler('nexttrack', pos + 1 < liste.length ? suivant : null);
+      navigator.mediaSession.setActionHandler('previoustrack', pos > 0 ? function () { jouer(liste, pos - 1); } : null);
+      navigator.mediaSession.setActionHandler('seekbackward', function () { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+      navigator.mediaSession.setActionHandler('seekforward', function () { audio.currentTime = Math.min(duree(), audio.currentTime + 15); });
+    }
+    majTout();
+  }
+  function suivant() { if (pos + 1 < liste.length) jouer(liste, pos + 1); }
+  // Lecture refusée (fichier introuvable, hors-ligne, navigateur qui bloque) : pas d'erreur dans la console.
+  function lire() { audio.play().catch(function () {}); }
+  audio.addEventListener('ended', function () {
+    var f = fiche(liste[pos]);
+    if (f) { Jeu.compter('ecoute'); Activites.stat('ecoutes'); Jeu.gagner(10, 'fiche écoutée'); }
+    if (pos + 1 < liste.length) suivant(); else majTout();
+  });
+  ['play', 'pause', 'timeupdate', 'loadedmetadata'].forEach(function (ev) { audio.addEventListener(ev, majTout); });
+
+  function majTout() {
+    var f = fiche(liste[pos]), joue = !audio.paused && !audio.ended;
+    // Mini-lecteur fixe en bas de l'écran
+    var mini = document.getElementById('mini-lecteur');
+    if (f && (joue || audio.currentTime > 0) && !audio.ended) {
+      if (!mini) {
+        mini = document.createElement('div');
+        mini.id = 'mini-lecteur'; mini.className = 'mini-lecteur';
+        mini.innerHTML = '<button type="button" data-a="play" class="ml-play"></button><a class="ml-titre"></a><span class="ml-temps"></span>' +
+          '<button type="button" data-a="fermer" aria-label="Arrêter la lecture">✕</button><span class="ml-barre"><i></i></span>';
+        document.body.appendChild(mini);
+        document.body.classList.add('avec-lecteur');
+      }
+      mini.querySelector('.ml-play').innerHTML = Icone(joue ? 'pause' : 'lecture');
+      mini.querySelector('.ml-play').setAttribute('aria-label', joue ? 'Pause' : 'Lecture');
+      var t = mini.querySelector('.ml-titre');
+      t.textContent = f.titre; t.href = '#/' + f.matiere + '/' + f.id;
+      mini.querySelector('.ml-temps').textContent = mmss(audio.currentTime) + ' / ' + mmss(duree());
+      mini.querySelector('.ml-barre i').style.transform = 'scaleX(' + Math.min(1, audio.currentTime / (duree() || 1)) + ')';
+    } else if (mini) { mini.remove(); document.body.classList.remove('avec-lecteur'); }
+    // Lecteur de la fiche ouverte, s'il y en a un
+    Array.prototype.forEach.call(document.querySelectorAll('.ecoute'), function (el) {
+      var actif = f && el.dataset.id === f.id;
+      el.classList.toggle('en-cours', actif && joue);
+      el.querySelector('.ecoute-play').innerHTML = Icone(actif && joue ? 'pause' : 'lecture');
+      el.querySelector('.ecoute-barre i').style.transform = 'scaleX(' + (actif ? Math.min(1, audio.currentTime / (duree() || 1)) : 0) + ')';
+      el.querySelector('.ecoute-temps').textContent = actif ? mmss(audio.currentTime) + ' / ' + mmss(duree()) : mmss(dureeFiche(el.dataset.id));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.piste'), function (el) {
+      el.classList.toggle('en-cours', !!(f && el.dataset.id === f.id && joue));
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('#mini-lecteur [data-a]');
+    if (b) {
+      if (b.dataset.a === 'play') { if (audio.paused) lire(); else audio.pause(); }
+      else { audio.pause(); audio.currentTime = 0; pos = -1; majTout(); }
+    }
+  });
+
+  function lecteurFiche(f) {
+    if (!aAudio(f.id)) return '';
+    return '<div class="ecoute" data-id="' + f.id + '">' +
+      '<button type="button" class="ecoute-play" aria-label="Écouter la fiche">' + Icone('lecture') + '</button>' +
+      '<div class="ecoute-info"><b>' + Icone('casque') + ' Écouter la fiche</b><span class="ecoute-temps">' + mmss(dureeFiche(f.id)) + '</span>' +
+        '<span class="ecoute-barre"><i></i></span></div>' +
+      '<div class="ecoute-outils"><button type="button" data-saut="-15" aria-label="Reculer de 15 secondes">↺ 15</button>' +
+        '<button type="button" data-saut="15" aria-label="Avancer de 15 secondes">15 ↻</button>' +
+        '<button type="button" class="ecoute-vitesse" aria-label="Vitesse de lecture">' + vitesse + '×</button></div>' + choixVoix() +
+    '</div>';
+  }
+  function activerLecteur(app, f) {
+    var el = app.querySelector('.ecoute');
+    if (!el) return;
+    el.addEventListener('click', function (e) {
+      var actif = fiche(liste[pos]) && liste[pos] === f.id;
+      if (e.target.closest('.ecoute-play')) {
+        if (!actif) jouer([f.id], 0); else if (audio.paused) lire(); else audio.pause();
+      } else if (e.target.closest('[data-saut]')) {
+        if (!actif) return;
+        audio.currentTime = Math.max(0, Math.min(duree(), audio.currentTime + +e.target.closest('[data-saut]').dataset.saut));
+      } else if (e.target.closest('.ecoute-vitesse')) {
+        var v = [1, 1.25, 1.5, 0.85];
+        vitesse = v[(v.indexOf(vitesse) + 1) % v.length];
+        audio.playbackRate = vitesse;
+        e.target.closest('.ecoute-vitesse').textContent = vitesse + '×';
+      } else if (e.target.closest('.ecoute-barre') && actif && duree()) {
+        var r = e.target.closest('.ecoute-barre').getBoundingClientRect();
+        audio.currentTime = (e.clientX - r.left) / r.width * duree();
+      }
+    });
+    majTout();
+  }
+
+  // ---------- Audio hors-ligne ----------
+  // Les MP3 d'une voix sont rangés dans un cache à part (« rbts-audio »), que le service worker lit quand il n'y a pas de réseau.
+  var CACHE_AUDIO = 'rbts-audio';
+  function urlsVoix(v) {
+    return Object.keys(R.audio || {}).filter(function (id) { return fiche(id); }).map(function (id) { return new URL(src(id, v), location.href).href; });
+  }
+  function etatHorsLigne(btn) {
+    var v = voix(), urls = urlsVoix(v), mo = Math.max(1, Math.round(Object.keys(durees()).reduce(function (s, id) { return s + durees()[id]; }, 0) * 6 / 1024));
+    btn.disabled = false;
+    btn.textContent = '⬇ Écouter sans réseau : télécharger la voix ' + VOIX[v].nom + ' (≈ ' + mo + ' Mo)';
+    caches.open(CACHE_AUDIO).then(function (c) { return c.keys(); }).then(function (cles) {
+      var deja = cles.map(function (r) { return r.url; });
+      if (urls.every(function (u) { return deja.indexOf(u) >= 0; })) { btn.textContent = '✓ Voix ' + VOIX[v].nom + ' disponible sans réseau'; btn.disabled = true; }
+    }).catch(function () {});
+  }
+  function telechargerAudio(btn) {
+    var v = voix(), urls = urlsVoix(v), faits = 0, erreurs = 0;
+    btn.disabled = true;
+    caches.open(CACHE_AUDIO).then(function (c) {
+      function maj() { btn.textContent = 'Téléchargement de la voix ' + VOIX[v].nom + '… ' + Math.round(faits / urls.length * 100) + ' %'; }
+      maj();
+      var file = urls.slice();
+      return new Promise(function (fini) {
+        function suivant() {
+          var u = file.shift();
+          if (!u) return;
+          c.add(u).catch(function () { erreurs++; }).then(function () { faits++; maj(); if (faits === urls.length) fini(); else suivant(); });
+        }
+        suivant(); suivant(); // 2 à la fois : ce sont de gros fichiers
+      }).then(function () {
+        // On retire les anciennes versions (fiches réenregistrées) des deux voix.
+        var gardees = urlsVoix('siwis').concat(R.audioVoix && R.audioVoix.tom ? urlsVoix('tom') : []);
+        return c.keys().then(function (cles) { return Promise.all(cles.filter(function (r) { return gardees.indexOf(r.url) < 0; }).map(function (r) { return c.delete(r); })); });
+      });
+    }).then(function () {
+      if (erreurs) { btn.disabled = false; btn.textContent = erreurs + ' fichier(s) non téléchargé(s) : réessayer'; return; }
+      Jeu.toast('Fiches audio disponibles sans réseau', 'grand');
+      etatHorsLigne(btn);
+    }).catch(function () { btn.disabled = false; btn.textContent = 'Téléchargement impossible : réessayer'; });
+  }
+
+  function pageEcoute(app) {
+    document.title = 'Écouter les fiches · Révisions BTS MCO';
+    var total = 0;
+    var html = R.matieres.map(function (m) {
+      var fs = R.fiches.filter(function (f) { return f.matiere === m.id && aAudio(f.id); });
+      if (!fs.length) return '';
+      fs.forEach(function (f) { total += dureeFiche(f.id); });
+      return '<h2 class="titre-section titre-matiere" style="--c:' + m.couleur + '">' + esc(m.nom) +
+        ' <button type="button" class="tout-ecouter" data-m="' + m.id + '">' + Icone('lecture') + ' Tout écouter</button></h2>' +
+        fs.map(function (f) {
+          return '<button type="button" class="piste" data-id="' + f.id + '" style="--c:' + m.couleur + '"><span class="piste-play">' + Icone('lecture') + '</span>' +
+            '<span class="piste-titre">' + esc(f.titre) + '</span><span class="piste-duree">' + mmss(dureeFiche(f.id)) + '</span></button>';
+        }).join('');
+    }).join('');
+    app.innerHTML = fil('Écouter les fiches') +
+      '<section class="express-tete"><div class="defi-eclair">' + Icone('casque') + '</div><h1>Écouter les fiches</h1>' +
+      '<p>Chaque fiche lue par une voix naturelle, avec l’essentiel en premier. ' + Math.round(total / 60) + ' minutes au total : idéal dans le bus ou en marchant. La lecture continue si tu changes de page.</p>' + choixVoix() +
+      ('caches' in window ? '<p class="calc-boutons"><button type="button" class="installer-btn secondaire" data-audio-horsligne></button></p>' : '') + '</section>' +
+      '<div class="pistes">' + (html || '<p class="vide">Pas encore de fiche audio.</p>') + '</div>';
+    var bh = app.querySelector('[data-audio-horsligne]');
+    if (bh) { etatHorsLigne(bh); bh.addEventListener('click', function () { telechargerAudio(bh); }); }
+    // Écouteur posé sur la liste (recréée à chaque visite), pas sur #app qui reste en place : sinon il s'accumulerait.
+    app.querySelector('.pistes').addEventListener('click', function (e) {
+      var p = e.target.closest('.piste'), t = e.target.closest('.tout-ecouter');
+      if (p) {
+        if (fiche(liste[pos]) && liste[pos] === p.dataset.id) { if (audio.paused) lire(); else audio.pause(); return; }
+        var ids = R.fiches.filter(function (f) { return f.matiere === fiche(p.dataset.id).matiere && aAudio(f.id); }).map(function (f) { return f.id; });
+        jouer(ids, ids.indexOf(p.dataset.id));
+      } else if (t) {
+        var ids2 = R.fiches.filter(function (f) { return f.matiere === t.dataset.m && aAudio(f.id); }).map(function (f) { return f.id; });
+        jouer(ids2, 0);
+      }
+    });
+    majTout();
+  }
+
+  // ---------- Méthodologie d'examen ----------
+
+  var METHODO = [
+    { id: 'ecrit', titre: 'Les écrits (E7, E8)', ico: Icone('plume'), html: `
+      <div class="retenir">Le jury note ta capacité à <b>utiliser les annexes</b> et à <b>justifier avec le cours</b>. Une bonne réponse = une notion + l’application au cas + une conclusion.</div>
+      <h2>Méthode pour chaque question</h2>
+      <ol class="etapes">
+        <li><b>Lire la question</b><p>Repère le verbe : identifier, analyser, calculer, proposer, justifier… Il dit ce que le jury attend.</p></li>
+        <li><b>Chercher dans les annexes</b><p>Souligne les chiffres et les faits utiles. Ne recopie jamais une annexe : sers-t’en comme preuve.</p></li>
+        <li><b>Mobiliser le cours</b><p>Nomme la notion (ex. « matrice des compétences », « facteurs d’hygiène ») et définis-la en une phrase.</p></li>
+        <li><b>Appliquer au cas</b><p>Relie la notion à l’entreprise du sujet, avec ses chiffres et son contexte.</p></li>
+        <li><b>Conclure</b><p>Une phrase qui répond directement à la question. Pour « proposer », termine par une recommandation chiffrée et réaliste.</p></li>
+      </ol>
+      <h2>Présentation de la copie</h2>
+      <ul><li>Numérote les questions comme le sujet, saute une ligne entre chaque.</li><li>Des phrases courtes, un paragraphe par idée.</li><li>Les tableaux sont bienvenus pour comparer (fournisseurs, modalités de formation…).</li><li>Garde 10 minutes à la fin pour relire chiffres et unités.</li></ul>` },
+    { id: 'calculs', titre: 'Les calculs', ico: Icone('calculatrice'), html: `
+      <div class="retenir">Un calcul rapporte des points même si le résultat final est faux, <b>à condition de montrer la méthode</b>.</div>
+      <ol class="etapes">
+        <li><b>Écrire la formule</b><p>Ex. « Taux de marque = marge ÷ prix de vente HT × 100 ». Le correcteur voit que tu connais la méthode.</p></li>
+        <li><b>Poser le calcul</b><p>Remplace par les chiffres de l’annexe, sans sauter d’étape.</p></li>
+        <li><b>Donner le résultat avec l’unité</b><p>€, %, heures… arrondi à 2 décimales.</p></li>
+        <li><b>Interpréter</b><p>Une phrase : « La demande est très élastique : une hausse de prix ferait perdre beaucoup de ventes. »</p></li>
+      </ol>
+      <p class="exemple">Entraîne-toi sur la page <a href="#/calculs">Calculs à l’infini</a> : chiffres différents à chaque fois, correction détaillée.</p>` },
+    { id: 'oral', titre: 'Les oraux (E5, E6)', ico: Icone('micro'), html: `
+      <div class="retenir">À l’oral, on évalue autant <b>la posture</b> que <b>le contenu</b> : sourire, regard, vocabulaire professionnel, écoute.</div>
+      <h2>E5 : la négociation vente</h2>
+      <ol class="etapes">
+        <li><b>Prise de contact</b><p>Bonjour, sourire, se présenter, se rendre disponible. Les premières secondes comptent.</p></li>
+        <li><b>Découverte des besoins</b><p>Questions ouvertes, écoute, reformulation. Repère les mobiles SONCASE.</p></li>
+        <li><b>Argumentation</b><p>2 ou 3 arguments CAP, choisis selon les besoins découverts, pas une liste de caractéristiques.</p></li>
+        <li><b>Objections</b><p>REPO, sans jamais contredire frontalement le client.</p></li>
+        <li><b>Conclusion</b><p>Proposer de conclure, vente additionnelle, prise de congé chaleureuse.</p></li>
+      </ol>
+      <h2>E6 : présenter un projet d’animation</h2>
+      <ul><li><b>Diagnostic</b> chiffré (ventes, trafic, concurrence) avant toute proposition.</li><li><b>Objectifs</b> SMART : chiffrés et datés.</li><li><b>Actions</b> concrètes : offre, mise en avant, communication, planning.</li><li><b>Budget et rentabilité</b>, puis <b>indicateurs de suivi</b>.</li></ul>
+      <p class="exemple">Entraîne-toi avec le <a href="#/oral">simulateur d’oral</a> : Claude joue le client ou le manager, puis te note sur 20.</p>` },
+    { id: 'pieges', titre: 'Les pièges classiques', ico: Icone('alerte'), html: `
+      <div class="cartes">
+        <div><b>Taux de marge ou de marque ?</b><p>Marge : on divise par le coût d’achat. Marque : par le prix de vente. Vérifie toujours le dénominateur.</p></div>
+        <div><b>HT ou TTC ?</b><p>Les marges se calculent en HT. Le coefficient multiplicateur passe du coût d’achat HT au prix de vente TTC.</p></div>
+        <div><b>Cotisations salariales</b><p>Elles sont retenues sur le salaire du salarié, pas payées en plus par l’entreprise (erreur fréquente).</p></div>
+        <div><b>Heures sup</b><p>+25 % de la 36e à la 43e heure, +50 % à partir de la 44e. Ne majore pas les 35 premières.</p></div>
+        <div><b>Recopier l’annexe</b><p>Le jury veut une analyse : cite un chiffre puis explique ce qu’il signifie.</p></div>
+        <div><b>Réponse sans notion</b><p>Toujours nommer la notion du cours : c’est souvent là que sont les points.</p></div>
+        <div><b>Challenge ou concours ?</b><p>Challenge : tous ceux qui atteignent l’objectif gagnent. Concours : seuls les meilleurs.</p></div>
+        <div><b>Élasticité négative ?</b><p>On la donne en valeur absolue : E = 3, pas −3.</p></div>
+      </div>` },
+    { id: 'jourj', titre: 'Le jour J', ico: Icone('cible'), html: `
+      <h2>La veille</h2>
+      <ul><li>Relis <a href="#/express">l’essentiel en 1 minute</a> et tes <a href="#/carnet">notes</a>, pas de nouvelle notion.</li><li>Prépare convocation, pièce d’identité, calculatrice (autorisée ?), stylos.</li><li>Dors : la mémoire se consolide pendant le sommeil.</li></ul>
+      <h2>Pendant l’épreuve</h2>
+      <ul><li>Lis tout le sujet avant d’écrire, et répartis ton temps selon les points.</li><li>Commence par les questions que tu maîtrises le mieux.</li><li>Bloqué ? Écris la formule ou la notion : c’est déjà des points.</li></ul>
+      <div class="attention">Les durées et le format exact (contrôle en cours de formation ou épreuve ponctuelle) dépendent de ton établissement : vérifie-les avec ton professeur.</div>` }
+  ];
+
+  function pageMethodo(app, onglet) {
+    document.title = 'Méthodologie d’examen · Révisions BTS MCO';
+    var t = METHODO.filter(function (x) { return x.id === onglet; })[0] || METHODO[0];
+    app.innerHTML = fil('Méthodologie') +
+      '<section class="express-tete"><div class="defi-eclair">' + Icone('boussole') + '</div><h1>Méthodologie d’examen</h1><p>Comment répondre pour aller chercher tous les points.</p></section>' +
+      '<div class="calc-types methodo-onglets">' + METHODO.map(function (x) {
+        return '<a href="#/methodo/' + x.id + '"' + (x === t ? ' class="actif"' : '') + '>' + x.ico + ' ' + esc(x.titre) + '</a>';
+      }).join('') + '</div>' +
+      '<article class="fiche" style="--c:var(--rouille)"><h1>' + t.ico + ' ' + esc(t.titre) + '</h1><div class="contenu">' + t.html + '</div></article>';
+    Composants.activer(app);
+  }
+
+  // ---------- Études de cas ----------
+
+  // Barème détaillé d'une question : [[critère, points], …], à cocher soi-même après avoir lu le corrigé.
+  function baremeHTML(q, i) {
+    if (!q.bareme) return '';
+    return '<div class="bareme"><b>Barème : coche ce que ta réponse contient</b>' + q.bareme.map(function (b) {
+      return '<label><input type="checkbox" data-pts="' + b[1] + '" data-q="' + i + '"> <span>' + b[0] + '</span><em>' + String(b[1]).replace('.', ',') + ' pt' + (b[1] > 1 ? 's' : '') + '</em></label>';
+    }).join('') + '<p class="bareme-q">Ta note : <b>0</b> / ' + q.points + '</p></div>';
+  }
+  function activerBareme(root, total) {
+    var cases = root.querySelectorAll('.bareme input');
+    if (!cases.length) return;
+    function maj() {
+      var tot = 0;
+      Array.prototype.forEach.call(root.querySelectorAll('.bareme'), function (b) {
+        var n = 0;
+        Array.prototype.forEach.call(b.querySelectorAll('input:checked'), function (x) { n += +x.dataset.pts; });
+        tot += n; b.querySelector('.bareme-q b').textContent = String(Math.round(n * 100) / 100).replace('.', ',');
+      });
+      Array.prototype.forEach.call(root.querySelectorAll('.bareme-total b'), function (x) {
+        x.textContent = String(Math.round(tot * 100) / 100).replace('.', ',') + ' / ' + total + (total === 20 ? '' : ' (soit ' + String(Math.round(tot / total * 200) / 10).replace('.', ',') + ' / 20)');
+      });
+    }
+    Array.prototype.forEach.call(cases, function (x) { x.addEventListener('change', maj); });
+  }
+
+  function pageCasListe(app) {
+    document.title = 'Études de cas · Révisions BTS MCO';
+    var cas = R.cas || [];
+    app.innerHTML = fil('Études de cas') +
+      '<section class="express-tete"><div class="defi-eclair">' + Icone('dossier') + '</div><h1>Études de cas</h1><p>Des cas comme à l’examen : contexte, annexes, questions. Réponds, puis compare avec le corrigé ou fais-toi corriger par Claude.</p></section>' +
+      (R.annales ? '<details class="annales"><summary>' + Icone('dossier') + ' Annales officielles en ligne (' + R.annales.length + ' liens)</summary>' +
+        '<p class="astuce">Les sujets propres au MCO (E7, E8) sont publiés sans corrigé : envoie-en un, il sera ajouté ici corrigé pas à pas avec barème.</p>' +
+        R.matieres.slice().sort(function (a, b) { return a.code.localeCompare(b.code); }).filter(function (m) { return R.annales.some(function (a) { return a[0] === m.id; }); }).map(function (m) {
+          return '<h3>' + esc(m.code + ' · ' + m.nom) + '</h3><ul>' + R.annales.filter(function (a) { return a[0] === m.id; }).map(function (a) {
+            return '<li><a href="' + esc(a[2]) + '" target="_blank" rel="noopener">' + esc(a[1]) + ' ↗</a> <span class="annale-tag">' + esc(a[3]) + '</span></li>';
+          }).join('') + '</ul>';
+        }).join('') + '</details>' : '') +
+      (cas.some(function (c) { return c.sujet; }) ? '<h2 class="titre-section">Sujets complets corrigés, avec barème</h2>' : '') +
+      (cas.length ? '<div class="activites">' + cas.slice().sort(function (a, b) { return (b.sujet ? 1 : 0) - (a.sujet ? 1 : 0); }).map(function (c) {
+        var m = Activites.matiere(c.matiere);
+        return '<a class="activite" href="#/cas/' + c.id + '" style="--c:' + m.couleur + '"><span class="activite-ico">' + Icone('dossier') + '</span><span><b>' + esc(c.titre) + '</b>' +
+          '<span>' + esc(m.nom) + ' · ' + (c.sujet ? esc(c.sujet) + ' · ' + dureeExamen(c) + ' min · ' : '') + c.questions.length + ' questions' + (c.exemple ? ' · exemple' : c.source ? ' · ta copie' : '') + '</span></span></a>';
+      }).join('') + '</div>' : '<p class="vide">Pas encore d’étude de cas.</p>') +
+      '<p class="astuce">Envoie tes études de cas vues en cours : elles seront ajoutées ici avec leur corrigé.</p>';
+  }
+
+  function pageCas(app, id) {
+    var c = (R.cas || []).filter(function (x) { return x.id === id; })[0];
+    if (!c) { pageCasListe(app); return; }
+    var m = Activites.matiere(c.matiere), E = Jeu.etat(), total = c.questions.reduce(function (s, q) { return s + (q.points || 0); }, 0);
+    document.title = c.titre + ' · Études de cas';
+    app.innerHTML = fil(c.titre, ['Études de cas', '#/cas']) +
+      '<article class="fiche" style="--c:' + m.couleur + '"><span class="defi-tag">' + esc(m.nom) + (c.exemple ? ' · cas d’exemple' : c.source ? ' · d’après ta copie' : '') + '</span><h1>' + esc(c.titre) + '</h1>' +
+        '<div class="contenu">' + c.contexte + (c.annexes ? '<details class="annexes" open><summary>' + Icone('trombone') + ' Annexes</summary>' + c.annexes + '</details>' : '') + '</div></article>' +
+      '<p class="calc-boutons cas-outils"><button type="button" class="imprimer-btn" data-imp="sujet">' + Icone('imprimante') + ' Imprimer le sujet</button><button type="button" class="imprimer-btn" data-imp="corrige">' + Icone('imprimante') + ' Sujet + corrigé</button></p>' +
+      '<a class="lien-profil cas-examen-lien" href="#/cas/' + c.id + '/examen"><span class="ico">' + Icone('chrono') + '</span><span><b>Mode sujet d’examen</b><span>' + dureeExamen(c) + ' minutes chrono, sans corrigé, puis note de toute ta copie par Claude</span></span></a>' +
+      c.questions.map(function (q, i) {
+        var cle = 'cas:' + c.id + ':' + i;
+        return '<section class="cas-q" data-i="' + i + '"><div class="cas-q-tete"><span class="cas-num">' + (i + 1) + '</span><b>' + esc(q.q) + '</b>' + (q.points ? '<span class="cas-pts">' + q.points + ' pts</span>' : '') + '</div>' +
+          '<textarea rows="4" placeholder="Ta réponse… (gardée sur cet appareil)">' + esc((E.notes || {})[cle] || '') + '</textarea>' +
+          '<p class="calc-boutons"><button type="button" class="installer-btn secondaire" data-corrige>Voir le corrigé</button>' +
+          '<button type="button" class="installer-btn" data-claude>Faire corriger par Claude ↗</button></p>' +
+          '<div class="cas-corrige" hidden><div class="qcm-expl">' + q.corrige + '</div>' + baremeHTML(q, i) + '</div></section>';
+      }).join('') +
+      (c.questions.some(function (q) { return q.bareme; }) ? '<p class="bareme-total">Ta note sur les corrigés ouverts : <b>0 / ' + total + '</b></p>' : '') +
+      (total ? '<p class="astuce">Barème total : ' + total + ' points.</p>' : '');
+    Composants.activer(app);
+    activerBareme(app, total);
+    Array.prototype.forEach.call(app.querySelectorAll('[data-imp]'), function (b) {
+      b.addEventListener('click', function () {
+        var corrige = b.dataset.imp === 'corrige';
+        Composants.imprimer(esc(c.titre), esc(m.nom) + ' · étude de cas' + (total ? ' · ' + total + ' points' : ''),
+          c.contexte + (c.annexes ? '<h2>Annexes</h2>' + c.annexes : '') + '<h2>Questions</h2>' + c.questions.map(function (q, i) {
+            return '<h3>' + (i + 1) + '. ' + esc(q.q) + (q.points ? ' (' + q.points + ' pts)' : '') + '</h3>' + (corrige ? '<div class="imp-corrige">' + q.corrige + (q.bareme ? '<p><b>Barème :</b> ' + q.bareme.map(function (b) { return b[0] + ' (' + b[1] + ')'; }).join(' ; ') + '</p>' : '') + '</div>' : '<div class="imp-lignes"></div>');
+          }).join(''));
+      });
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('.cas-q'), function (sec) {
+      var i = +sec.dataset.i, q = c.questions[i], zone = sec.querySelector('textarea'), cle = 'cas:' + c.id + ':' + i, minut;
+      zone.addEventListener('input', function () {
+        clearTimeout(minut);
+        minut = setTimeout(function () { var n = E.notes = E.notes || {}; if (zone.value.trim()) n[cle] = zone.value; else delete n[cle]; Jeu.sauver(); }, 500);
+      });
+      sec.querySelector('[data-corrige]').addEventListener('click', function (e) {
+        var d = sec.querySelector('.cas-corrige');
+        d.hidden = !d.hidden;
+        e.target.textContent = d.hidden ? 'Voir le corrigé' : 'Masquer le corrigé';
+        if (!d.hidden && !E.corr[cle]) { E.corr[cle] = true; Jeu.compter('cas'); Jeu.gagner(8, 'étude de cas'); }
+      });
+      sec.querySelector('[data-claude]').addEventListener('click', function () {
+        if (!zone.value.trim()) { zone.focus(); zone.classList.add('ia-vide'); return; }
+        var tmp = document.createElement('div');
+        tmp.innerHTML = c.contexte + (c.annexes || '');
+        var msg = sec.querySelector('.cas-msg');
+        if (!msg) { msg = document.createElement('p'); msg.className = 'transfert-msg cas-msg'; sec.querySelector('.calc-boutons').after(msg); }
+        ouvrirClaude('Je révise le BTS MCO (2e année). Corrige ma réponse à une question d’étude de cas, comme un correcteur d’examen.\n\nContexte et annexes :\n',
+          tmp.textContent.replace(/\s+/g, ' ').trim(),
+          '\n\nQuestion' + (q.points ? ' (' + q.points + ' points)' : '') + ' : ' + q.q + '\n\nMa réponse :\n' + zone.value.trim() +
+          '\n\nDonne-moi une note sur ' + (q.points || 'le barème') + ', ce qui est juste, ce qui manque (notions du cours, utilisation des annexes, justification), et une version améliorée de ma réponse. Réponds en français, simplement.', msg);
+      });
+    });
+  }
+
+  // ---------- Mode sujet d'examen ----------
+  // Toutes les questions d'un cas, chronométrées (2 minutes par point, 20 minutes minimum), sans corrigé.
+  // Les réponses sont gardées à part (casx:…) pour ne pas mélanger avec l'entraînement. À la fin : corrigés et note par Claude.
+  function dureeExamen(c) { return c.duree || Math.max(20, c.questions.reduce(function (s, q) { return s + (q.points || 0); }, 0) * 2); }
+  var chronoCas = null;
+  function stopCas() { if (chronoCas) { clearInterval(chronoCas); chronoCas = null; } }
+  Activites.surQuitter(stopCas);
+
+  function pageCasExamen(app, c) {
+    var m = Activites.matiere(c.matiere), E = Jeu.etat(), duree = dureeExamen(c) * 60, total = c.questions.reduce(function (s, q) { return s + (q.points || 0); }, 0);
+    function cle(i) { return 'casx:' + c.id + ':' + i; }
+    document.title = 'Sujet d’examen · ' + c.titre;
+    app.innerHTML = fil('Mode examen', ['Études de cas', '#/cas']) +
+      '<section class="defi defi-accueil"><div class="defi-eclair">' + Icone('chrono') + '</div><h1>Sujet d’examen</h1>' +
+        '<p><b>' + esc(c.titre) + '</b> · ' + c.questions.length + ' questions · ' + total + ' points</p>' +
+        '<ul><li><b>' + dureeExamen(c) + ' minutes</b> pour tout le sujet</li><li>Pas de corrigé pendant l’épreuve, comme le jour J</li><li>À la fin : les corrigés et la note de toute ta copie par Claude</li></ul>' +
+        (c.questions.some(function (q, i) { return (E.notes || {})[cle(i)]; })
+          ? '<p class="calc-boutons"><button type="button" class="defi-go" data-nouveau>Nouvelle copie</button><button type="button" class="defi-go secondaire" data-go>Reprendre ma dernière copie</button></p>'
+          : '<button type="button" class="defi-go" data-go>Commencer l’épreuve</button>') + '</section>';
+    var nouveau = app.querySelector('[data-nouveau]');
+    if (nouveau) nouveau.addEventListener('click', function () {
+      c.questions.forEach(function (q, i) { delete E.notes[cle(i)]; });
+      Jeu.sauver();
+      app.querySelector('[data-go]').click();
+    });
+    app.querySelector('[data-go]').addEventListener('click', function () {
+      var debut = Date.now();
+      app.innerHTML = fil('Mode examen', ['Études de cas', '#/cas']) +
+        '<div class="cas-chrono"><span>' + Icone('chrono') + ' <b></b></span><button type="button" class="installer-btn" data-rendre>Rendre ma copie</button></div>' +
+        '<article class="fiche" style="--c:' + m.couleur + '"><span class="defi-tag">' + esc(m.nom) + ' · sujet d’examen</span><h1>' + esc(c.titre) + '</h1>' +
+          '<div class="contenu">' + c.contexte + (c.annexes ? '<details class="annexes" open><summary>' + Icone('trombone') + ' Annexes</summary>' + c.annexes + '</details>' : '') + '</div></article>' +
+        c.questions.map(function (q, i) {
+          return '<section class="cas-q" data-i="' + i + '"><div class="cas-q-tete"><span class="cas-num">' + (i + 1) + '</span><b>' + esc(q.q) + '</b>' + (q.points ? '<span class="cas-pts">' + q.points + ' pts</span>' : '') + '</div>' +
+            '<textarea rows="5" placeholder="Ta réponse…">' + esc((E.notes || {})[cle(i)] || '') + '</textarea></section>';
+        }).join('') +
+        '<p class="calc-boutons"><button type="button" class="defi-go" data-rendre>Rendre ma copie</button></p>';
+      Array.prototype.forEach.call(app.querySelectorAll('.cas-q textarea'), function (z, i) {
+        var minut;
+        z.addEventListener('input', function () {
+          clearTimeout(minut);
+          minut = setTimeout(function () { var n = E.notes = E.notes || {}; if (z.value.trim()) n[cle(i)] = z.value; else delete n[cle(i)]; Jeu.sauver(); }, 500);
+        });
+      });
+      var aff = app.querySelector('.cas-chrono b');
+      function tic() {
+        var reste = duree - (Date.now() - debut) / 1000;
+        aff.textContent = Math.floor(Math.max(0, reste) / 60) + ':' + ('0' + Math.floor(Math.max(0, reste) % 60)).slice(-2);
+        aff.parentNode.classList.toggle('urgent', reste < 300);
+        if (reste <= 0) rendre(true);
+      }
+      stopCas(); tic(); chronoCas = setInterval(tic, 1000);
+      Array.prototype.forEach.call(app.querySelectorAll('[data-rendre]'), function (b) {
+        b.addEventListener('click', function () { if (confirm('Rendre ta copie maintenant ?')) rendre(false); });
+      });
+      function rendre(tempsEcoule) {
+        stopCas();
+        var reps = Array.prototype.map.call(app.querySelectorAll('.cas-q textarea'), function (z) { return z.value.trim(); });
+        var n = E.notes = E.notes || {};
+        reps.forEach(function (r, i) { if (r) n[cle(i)] = r; else delete n[cle(i)]; });
+        var min = Math.round((Date.now() - debut) / 60000);
+        Activites.stat('sujets');
+        Jeu.compter('cas');
+        Jeu.gagner(10 + 3 * reps.filter(Boolean).length, 'sujet d’examen');
+        app.innerHTML = fil('Mode examen', ['Études de cas', '#/cas']) +
+          '<section class="defi defi-fin"><div class="defi-eclair">' + Icone('copie') + '</div><h1>Copie rendue</h1>' +
+            '<p>' + (tempsEcoule ? 'Temps écoulé. ' : min < 1 ? 'En moins d’une minute. ' : 'En ' + min + ' minute' + (min > 1 ? 's' : '') + '. ') + reps.filter(Boolean).length + '/' + reps.length + ' questions traitées.</p>' +
+            '<p class="calc-boutons"><button type="button" class="defi-go" data-noter>Faire noter ma copie par Claude ↗</button></p><p class="transfert-msg" aria-live="polite"></p></section>' +
+          '<h2 class="titre-section">Ta copie et le corrigé</h2>' +
+          c.questions.map(function (q, i) {
+            return '<section class="cas-q"><div class="cas-q-tete"><span class="cas-num">' + (i + 1) + '</span><b>' + esc(q.q) + '</b>' + (q.points ? '<span class="cas-pts">' + q.points + ' pts</span>' : '') + '</div>' +
+              '<p class="cas-copie">' + (reps[i] ? esc(reps[i]).replace(/\n/g, '<br>') : '<i>Pas de réponse.</i>') + '</p>' +
+              '<details class="correction"><summary>Voir le corrigé</summary><div class="qcm-expl">' + q.corrige + '</div>' + baremeHTML(q, i) + '</details></section>';
+          }).join('') +
+          (c.questions.some(function (q) { return q.bareme; }) ? '<p class="bareme-total">Ta note avec le barème : <b>0 / ' + total + '</b></p>' : '') +
+          '<p><a class="defi-go secondaire" href="#/cas/' + c.id + '">Retour au cas</a></p>';
+        Composants.activer(app);
+        activerBareme(app, total);
+        app.querySelector('[data-noter]').addEventListener('click', function () {
+          var copie = c.questions.map(function (q, i) { return 'Question ' + (i + 1) + (q.points ? ' (' + q.points + ' points)' : '') + ' : ' + q.q + '\nMa réponse : ' + (reps[i] || '(pas de réponse)'); }).join('\n\n');
+          var tmp = document.createElement('div');
+          tmp.innerHTML = c.contexte + (c.annexes || '');
+          ouvrirClaude('Je révise le BTS MCO (2e année). Voici ma copie d’un sujet d’étude de cas. Corrige-la comme un correcteur d’examen.\n\nContexte et annexes :\n',
+            tmp.textContent.replace(/\s+/g, ' ').trim(),
+            '\n\n' + copie + '\n\nPour chaque question : une note sur son barème, ce qui est juste, ce qui manque (notions du cours, utilisation des annexes, justification). Puis ma note totale sur ' + total + ' et mes 3 priorités pour progresser. Réponds en français, simplement.',
+            app.querySelector('.transfert-msg'));
+        });
+      }
+    });
+  }
+
+  // Ouvre Claude avec un message déjà écrit. Le contexte (jamais la question ni la réponse) est raccourci si l'adresse est trop longue ;
+  // si c'est encore trop long, le texte est copié et il suffit de le coller.
+  function ouvrirClaude(debut, ctx, fin, msg) {
+    var url;
+    for (var n = 0; n < 12; n++) {
+      url = 'https://claude.ai/new?q=' + encodeURIComponent(debut + ctx + fin);
+      if (url.length <= 7000 || ctx.length < 200) break;
+      ctx = ctx.slice(0, Math.floor(ctx.length * 0.75)).replace(/\s+\S*$/, '') + ' […]';
+    }
+    if (url.length <= 7000) { window.open(url, '_blank', 'noopener'); return; }
+    // Le nouvel onglet est ouvert par un second clic : ouvert tout de suite, il ferait perdre la main au presse-papiers.
+    var texte = debut + ctx + fin;
+    function afficher(ok) {
+      if (!msg) return;
+      msg.innerHTML = ok ? Icone('pressePapier') + ' Ta copie est trop longue pour un lien : elle est copiée. <a href="https://claude.ai/new" target="_blank" rel="noopener">Ouvre Claude ↗</a> puis colle-la (Ctrl+V ou appui long › Coller).'
+        : 'Copie automatique impossible : sélectionne tes réponses, copie-les, puis <a href="https://claude.ai/new" target="_blank" rel="noopener">ouvre Claude ↗</a>.';
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(texte).then(function () { afficher(true); }, function () { afficher(false); });
+    else afficher(false);
+  }
+
+  // ---------- Défi de la semaine ----------
+
+  var DEFIS_SEMAINE = [
+    { id: 'calculs', ico: Icone('calculatrice'), titre: 'Semaine des calculs', txt: 'Réussir 10 exercices de calcul', cle: 'calculEx', obj: 10, lien: '#/calculs' },
+    { id: 'marathon', ico: Icone('rythme'), titre: 'Semaine marathon', txt: 'Réviser 5 jours différents', jours: true, obj: 5, lien: '#/planning' },
+    { id: 'sansfaute', ico: Icone('sansFaute'), titre: 'Semaine sans faute', txt: 'Réussir 3 QCM sans faute', cle: 'parfait', obj: 3, lien: '#/' },
+    { id: 'memoire', ico: Icone('cartes'), titre: 'Semaine mémoire', txt: 'Faire 4 paquets de cartes mémo', cle: 'cartes', obj: 4, lien: Activites.lienEntrainement },
+    { id: 'boss', ico: Icone('couronne'), titre: 'Semaine des boss', txt: 'Battre 2 boss', cle: 'bossGagne', obj: 2, lien: Activites.lienEntrainement },
+    { id: 'eclair', ico: Icone('eclair'), titre: 'Semaine éclair', txt: 'Jouer 5 Défis éclair', cle: 'defi', obj: 5, lien: '#/defi' },
+    { id: 'cent', ico: Icone('doubleCoche'), titre: 'Semaine des 100', txt: 'Donner 100 bonnes réponses', cle: 'bonnes', obj: 100, lien: '#/defi' },
+    { id: 'oral', ico: Icone('micro'), titre: 'Semaine de l’oral', txt: 'Faire 2 oraux blancs avec Claude', cle: 'oral', obj: 2, lien: '#/oral' },
+    { id: 'ecoute', ico: Icone('casque'), titre: 'Semaine audio', txt: 'Écouter 4 fiches en entier', cle: 'ecoute', obj: 4, lien: '#/ecoute' }
+  ];
+  function defiSemaine() {
+    var sid = Jeu.semaineId(), num = parseInt(sid.split('-S')[1], 10);
+    var d = DEFIS_SEMAINE[num % DEFIS_SEMAINE.length], S = Jeu.etat().semaine || {};
+    var meme = S.id === sid;
+    var n = !meme ? 0 : d.jours ? Object.keys(S.jours || {}).length : (S.c || {})[d.cle] || 0;
+    var auj = new Date(), reste = (7 - (auj.getDay() || 7));
+    return { d: d, n: Math.min(n, d.obj), fait: meme && S.fait, reste: reste };
+  }
+  // Vérifie à chaque gain de progression si le défi de la semaine vient d'être réussi.
+  Jeu.surChangement(function () {
+    var x = defiSemaine(), E = Jeu.etat();
+    if (x.fait || x.n < x.d.obj || !E.semaine || E.semaine.id !== Jeu.semaineId()) return;
+    E.semaine.fait = true;
+    E.stats.semaines = (E.stats.semaines || 0) + 1;
+    Jeu.sauver();
+    Jeu.debloquer('semaine');
+    setTimeout(function () { Jeu.toast('Défi de la semaine réussi : ' + x.d.titre, 'grand'); Jeu.confettis(); Jeu.gagner(100, 'défi de la semaine', true); }, 600);
+  });
+
+  function decorerAccueil(app) {
+    var cible = app.querySelector('.hero-revoir'), x = defiSemaine();
+    if (!cible) return;
+    var a = document.createElement('a');
+    a.className = 'hero-semaine' + (x.fait ? ' faite' : '');
+    a.href = x.d.lien;
+    a.innerHTML = '<span class="ico">' + x.d.ico + '</span><span class="hs-txt"><small>Défi de la semaine</small><b>' + esc(x.d.titre) + ' : ' + esc(x.d.txt.toLowerCase()) + '</b>' +
+      '<span class="mission-barre"><i style="width:' + Math.round(x.n / x.d.obj * 100) + '%"></i></span></span>' +
+      '<span class="hs-n">' + (x.fait ? '✓' : x.n + '/' + x.d.obj) + '<small>' + (x.fait ? 'réussi' : x.reste ? 'J-' + x.reste : 'dernier jour') + '</small></span>';
+    cible.parentNode.insertBefore(a, cible);
+  }
+
+  // ---------- Branchements ----------
+
+  Activites.ajouterPageGlobale('ecoute', pageEcoute);
+  Activites.ajouterPageGlobale('methodo', function (app) { pageMethodo(app, location.hash.split('/')[2]); });
+  Activites.ajouterPageGlobale('cas', function (app) {
+    var p = location.hash.split('/'), id = p[2] && decodeURIComponent(p[2]);
+    var c = id && (R.cas || []).filter(function (x) { return x.id === id; })[0];
+    if (c && p[3] === 'examen') pageCasExamen(app, c); else if (id) pageCas(app, id); else pageCasListe(app);
+  });
+  Jeu.ajouterBadges([
+    ['semaine', Icone('drapeau'), 'Champion de la semaine', 'Réussir un défi de la semaine'],
+    ['semaine-4', Icone('calendrierOk'), 'Régularité de pro', 'Réussir 4 défis de la semaine'],
+    ['auditeur', Icone('casque'), 'Bonne oreille', 'Écouter 5 fiches en entier']
+  ], function (E) { return { 'semaine-4': (E.stats.semaines || 0) >= 4, 'auditeur': (E.stats.ecoutes || 0) >= 5 }; });
+  Jeu.ajouterMissions([
+    { id: 'ecoute', txt: 'Écouter une fiche en entier', cle: 'ecoute', obj: 1, lien: '#/ecoute', si: function () { return !!R.audio; } },
+    { id: 'cas', txt: 'Travailler une question d’étude de cas', cle: 'cas', obj: 1, lien: '#/cas', si: function () { return !!(R.cas && R.cas.length); } }
+  ]);
+
+  return { decorerAccueil: decorerAccueil, lecteurFiche: lecteurFiche, activerLecteur: activerLecteur, defiSemaine: defiSemaine };
+})();
+;
+
+// ===== ambiance.js =====
+// Ambiance : sons légers (désactivables, générés par le navigateur, aucun fichier audio),
+// animation d'entrée des pages et compteur d'XP qui défile.
+var Ambiance = (function () {
+  'use strict';
+
+  var reduit = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Sons ----------
+
+  var ctx = null;
+  function actif() { var r = Jeu.etat().reglages || {}; return r.son !== false; }
+  function notes(liste, type, volume) {
+    if (!actif()) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      var t0 = ctx.currentTime;
+      liste.forEach(function (n) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type || 'sine';
+        o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t0 + n[1]);
+        g.gain.exponentialRampToValueAtTime(volume || 0.08, t0 + n[1] + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[1] + n[2]);
+        o.connect(g).connect(ctx.destination);
+        o.start(t0 + n[1]);
+        o.stop(t0 + n[1] + n[2] + 0.05);
+      });
+    } catch (e) {}
+  }
+  var SONS = {
+    bon: function () { notes([[660, 0, 0.1], [880, 0.08, 0.16]], 'triangle', 0.07); },
+    faux: function () { notes([[230, 0, 0.16], [175, 0.1, 0.22]], 'sawtooth', 0.025); },
+    badge: function () { notes([[523, 0, 0.12], [659, 0.1, 0.12], [784, 0.2, 0.12], [1047, 0.3, 0.3]], 'triangle', 0.07); },
+    niveau: function () { notes([[392, 0, 0.14], [523, 0.13, 0.14], [659, 0.26, 0.14], [784, 0.39, 0.16], [1047, 0.55, 0.4]], 'square', 0.03); },
+    clic: function () { notes([[1200, 0, 0.04]], 'sine', 0.03); }
+  };
+  Jeu.definirSon(function (t) { if (SONS[t]) SONS[t](); });
+
+  function majBouton() {
+    var b = document.getElementById('sonBtn');
+    if (!b) return;
+    b.innerHTML = Icone(actif() ? 'sonOui' : 'sonNon');
+    b.setAttribute('aria-label', actif() ? 'Couper les sons' : 'Activer les sons');
+    b.title = b.getAttribute('aria-label');
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#sonBtn')) return;
+    var E = Jeu.etat();
+    E.reglages = E.reglages || {};
+    E.reglages.son = !actif();
+    Jeu.sauver();
+    majBouton();
+    if (actif()) SONS.bon();
+  });
+  majBouton();
+
+  // ---------- Animations ----------
+
+  // Rejoue l'animation d'entrée de la page à chaque changement de route.
+  // retour : page retrouvée par le bouton retour, sans animation (on reprend où on était).
+  function entree(app, retour) {
+    app.classList.remove('entree');
+    if (reduit || retour) return;
+    void app.offsetWidth;
+    app.classList.add('entree');
+  }
+
+  // Le compteur d'XP du bandeau défile depuis la dernière valeur vue.
+  function compteurXP() {
+    var el = document.querySelector('.hero-grade small');
+    if (!el) return;
+    var xp = Jeu.etat().xp, avant;
+    try { avant = +sessionStorage.getItem('xpVu'); } catch (e) {}
+    try { sessionStorage.setItem('xpVu', xp); } catch (e) {}
+    if (reduit || !avant || avant >= xp) return;
+    var debut = performance.now(), duree = Math.min(1500, 400 + (xp - avant) * 4);
+    el.classList.add('monte');
+    (function pas(t) {
+      var p = Math.min(1, (t - debut) / duree), v = Math.round(avant + (xp - avant) * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v + ' XP';
+      if (p < 1) requestAnimationFrame(pas); else el.classList.remove('monte');
+    })(debut);
+  }
+
+  return { entree: entree, compteurXP: compteurXP, son: function (t) { if (SONS[t]) SONS[t](); } };
+})();
+;
+
+// ===== composants.js =====
+// Composants interactifs des fiches. Le HTML des fiches reste lisible sans eux (impression, recherche).
+//   <ol class="etapes"><li><b>Titre</b><p>Détail</p></li>…</ol>         étapes cliquables
+//   <ol class="pyramide"><li><b>Haut</b><p>…</p></li>…</ol>             pyramide cliquable (du haut vers le bas)
+//   <div class="cartes"><div><b>Recto</b><p>Verso</p></div>…</div>     cartes à retourner
+//   <div class="barre" data-parts="Libellé|valeur|détail;…"></div>     barre de répartition
+//   <div data-calc="elasticite|paie|marge|prixvente|wilson|rotation|action|scoring"></div>  calculatrices
+//   <div data-anim="stock|wilson|pareto|zones|entonnoir"></div>         schémas animés (joués à l'apparition)
+var Composants = (function () {
+  'use strict';
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function nombre(v) { return parseFloat(String(v).replace(',', '.').replace(/\s/g, '')); }
+  function fr(n, dec) {
+    if (!isFinite(n)) return '—';
+    return n.toLocaleString('fr-FR', { minimumFractionDigits: dec == null ? 2 : dec, maximumFractionDigits: dec == null ? 2 : dec });
+  }
+
+  // ---------- Étapes ----------
+  function etapes(ol) {
+    var items = Array.prototype.slice.call(ol.children).map(function (li) {
+      var b = li.querySelector('b'), p = li.querySelector('p');
+      return { titre: b ? b.innerHTML : li.innerHTML, detail: p ? p.innerHTML : '' };
+    });
+    var ui = el('div', 'etapes-ui');
+    // Une suite ordonnée devient une frise (étapes reliées) ; une liste libre reste une grille.
+    var liste = el('div', 'etapes-liste' + (ol.hasAttribute('data-libre') ? '' : ' frise'));
+    var detail = el('div', 'etapes-detail');
+    items.forEach(function (it, i) {
+      var b = el('button', 'etape', '<span class="num">' + (i + 1) + '</span><span>' + it.titre + '</span>');
+      b.type = 'button';
+      b.addEventListener('click', function () { montrer(i); });
+      liste.appendChild(b);
+    });
+    function montrer(i) {
+      Array.prototype.forEach.call(liste.children, function (b, j) {
+        b.classList.toggle('active', j === i);
+        b.classList.toggle('vue', j < i);
+      });
+      // Dans une frise qui déborde (téléphone), on garde l'étape active visible.
+      var a = liste.children[i];
+      if (liste.scrollWidth > liste.clientWidth) liste.scrollTo({ left: a.offsetLeft - (liste.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+      detail.innerHTML =
+        '<div class="etapes-titre"><span class="num">' + (i + 1) + '/' + items.length + '</span> ' + items[i].titre + '</div>' +
+        '<p>' + items[i].detail + '</p>' +
+        '<div class="etapes-nav">' +
+          '<button type="button" ' + (i === 0 ? 'disabled' : '') + ' data-i="' + (i - 1) + '">‹ Précédente</button>' +
+          '<button type="button" ' + (i === items.length - 1 ? 'disabled' : '') + ' data-i="' + (i + 1) + '">Suivante ›</button>' +
+        '</div>';
+      Array.prototype.forEach.call(detail.querySelectorAll('[data-i]'), function (b) {
+        b.addEventListener('click', function () { montrer(+b.dataset.i); });
+      });
+    }
+    ui.appendChild(liste);
+    ui.appendChild(detail);
+    ol.parentNode.replaceChild(ui, ol);
+    montrer(0);
+  }
+
+  // ---------- Pyramide (dessinée en SVG, un étage par élément, du haut vers le bas) ----------
+  var TEINTES = [['#e8a33d', '#172340'], ['#e39158', '#172340'], ['#b85c1e', '#fff'], ['#2d3f6b', '#fff'], ['#172340', '#f5f2ec'], ['#111a31', '#f5f2ec']];
+  function pyramide(ol) {
+    var lis = Array.prototype.slice.call(ol.children), n = lis.length;
+    var H = 250, L = 300, top = 8, h = (H - top) / n;
+    // Demi-largeur à la hauteur y : la pointe est tronquée pour que le nom du dernier étage tienne.
+    function demi(y) { return 40 + (y - top) / (H - top) * (L / 2 - 46); }
+    var svg = '<svg class="pyramide-svg" viewBox="0 0 ' + L + ' ' + (H + 4) + '" role="group" aria-label="Pyramide">';
+    lis.forEach(function (li, i) {
+      var y1 = top + i * h, y2 = y1 + h, c = TEINTES[Math.min(i, TEINTES.length - 1)];
+      var pts = [[L / 2 - demi(y1), y1], [L / 2 + demi(y1), y1], [L / 2 + demi(y2), y2], [L / 2 - demi(y2), y2]]
+        .map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+      var nom = li.querySelector('b').textContent, taille = i === 0 ? 11 : 12.5;
+      svg += '<g class="etage-svg" data-i="' + i + '" tabindex="0" role="button" aria-label="' + nom + '">' +
+        '<polygon points="' + pts + '" fill="' + c[0] + '" stroke="var(--surface)" stroke-width="2"/>' +
+        '<text x="' + L / 2 + '" y="' + (y1 + h / 2 + 4).toFixed(1) + '" text-anchor="middle" font-size="' + taille + '" font-weight="700" fill="' + c[1] + '">' + nom + '</text></g>';
+    });
+    svg += '</svg>';
+    var ui = el('div', 'pyramide-ui', svg);
+    var detail = el('p', 'pyramide-detail', 'Touche un étage de la pyramide.');
+    ui.appendChild(detail);
+    function choisir(g) {
+      Array.prototype.forEach.call(ui.querySelectorAll('.etage-svg'), function (x) { x.classList.toggle('active', x === g); });
+      var li = lis[+g.dataset.i];
+      detail.innerHTML = '<b>' + li.querySelector('b').innerHTML + '</b> : ' + li.querySelector('p').innerHTML;
+    }
+    ui.addEventListener('click', function (e) { var g = e.target.closest('.etage-svg'); if (g) choisir(g); });
+    ui.addEventListener('keydown', function (e) {
+      var g = e.target.closest('.etage-svg');
+      if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choisir(g); }
+    });
+    ol.parentNode.replaceChild(ui, ol);
+  }
+
+  // ---------- Jauge d'élasticité (0 à 4, aiguille sur la valeur) ----------
+  function jauge(e) {
+    if (!isFinite(e)) return '';
+    var v = Math.min(Math.max(e, 0), 4), ang = Math.PI * (1 - v / 4), cx = 110, cy = 100, r = 80;
+    function pt(val, rr) { var a = Math.PI * (1 - val / 4); return (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy - rr * Math.sin(a)).toFixed(1); }
+    function arc(a, b, col) { return '<path d="M' + pt(a, r) + ' A' + r + ' ' + r + ' 0 0 1 ' + pt(b, r) + '" stroke="' + col + '" stroke-width="16" fill="none"/>'; }
+    return '<svg class="jauge" viewBox="0 0 220 140" role="img" aria-label="Élasticité ' + fr(e) + '">' +
+      arc(0, 0.92, '#2fa36b') + arc(0.92, 1.08, '#8a93a6') + arc(1.08, 4, '#c4462b') +
+      '<text x="' + (cx - r) + '" y="116" font-size="10" text-anchor="middle" fill="currentColor">0</text>' +
+      '<text x="' + cx + '" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>' +
+      '<text x="' + (cx + r) + '" y="116" font-size="10" text-anchor="middle" fill="currentColor">4+</text>' +
+      '<text x="' + (cx - 52) + '" y="74" font-size="9" fill="#2fa36b" text-anchor="middle">peu</text>' +
+      '<text x="' + (cx + 52) + '" y="74" font-size="9" fill="#c4462b" text-anchor="middle">très</text>' +
+      '<line class="aiguille" x1="' + cx + '" y1="' + cy + '" x2="' + (cx + (r - 14) * Math.cos(ang)).toFixed(1) + '" y2="' + (cy - (r - 14) * Math.sin(ang)).toFixed(1) + '" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="currentColor"/>' +
+      '<text x="' + cx + '" y="' + (cy + 34) + '" font-size="16" font-weight="700" text-anchor="middle" fill="currentColor">E = ' + fr(e) + '</text></svg>';
+  }
+
+  // ---------- Cartes à retourner ----------
+  function cartes(div) {
+    var bloc = Array.prototype.slice.call(div.children);
+    var grille = el('div', 'cartes-grille');
+    bloc.forEach(function (c) {
+      var b = el('button', 'carte',
+        '<span class="carte-in"><span class="face recto">' + c.querySelector('b').innerHTML + '</span>' +
+        '<span class="face verso">' + c.querySelector('p').innerHTML + '</span></span>');
+      b.type = 'button';
+      b.addEventListener('click', function () { b.classList.toggle('retournee'); });
+      grille.appendChild(b);
+    });
+    var barre = el('div', 'cartes-outils', '<span>Essaie de deviner avant de retourner.</span>');
+    var tout = el('button', '', 'Tout retourner');
+    tout.type = 'button';
+    tout.addEventListener('click', function () {
+      var cs = grille.querySelectorAll('.carte');
+      var ouvrir = grille.querySelectorAll('.carte.retournee').length < cs.length;
+      Array.prototype.forEach.call(cs, function (c) { c.classList.toggle('retournee', ouvrir); });
+    });
+    barre.appendChild(tout);
+    div.innerHTML = '';
+    div.appendChild(barre);
+    div.appendChild(grille);
+  }
+
+  // ---------- Barre de répartition ----------
+  var COULEURS = ['#172340', '#1d6b6b', '#b85c1e', '#e8a33d', '#8a93a6', '#6b4fa0'];
+  function barre(div) {
+    var parts = div.dataset.parts.split(';').map(function (s) {
+      var p = s.split('|');
+      return { nom: p[0], val: nombre(p[1]), detail: p[2] || '' };
+    });
+    var piste = el('div', 'barre-piste');
+    var legende = el('div', 'barre-legende');
+    var info = el('p', 'barre-info', 'Clique sur une part pour la détailler.');
+    function choisir(i) {
+      Array.prototype.forEach.call(piste.children, function (s, j) { s.classList.toggle('active', j === i); s.classList.toggle('terne', j !== i); });
+      Array.prototype.forEach.call(legende.children, function (s, j) { s.classList.toggle('active', j === i); });
+      info.innerHTML = '<b>' + parts[i].nom + ' : ' + fr(parts[i].val, parts[i].val % 1 ? 1 : 0) + ' %</b>' + (parts[i].detail ? ' · ' + parts[i].detail : '');
+    }
+    parts.forEach(function (p, i) {
+      var c = COULEURS[i % COULEURS.length];
+      var s = el('button', 'barre-part');
+      s.type = 'button';
+      s.style.flex = p.val;
+      s.style.background = c;
+      s.title = p.nom + ' ' + fr(p.val, p.val % 1 ? 1 : 0) + ' %';
+      s.addEventListener('click', function () { choisir(i); });
+      piste.appendChild(s);
+      var l = el('button', 'barre-cle', '<i style="background:' + c + '"></i>' + p.nom + ' <b>' + fr(p.val, p.val % 1 ? 1 : 0) + ' %</b>');
+      l.type = 'button';
+      l.addEventListener('click', function () { choisir(i); });
+      legende.appendChild(l);
+    });
+    div.appendChild(piste);
+    div.appendChild(legende);
+    div.appendChild(info);
+  }
+
+  // ---------- Calculatrices ----------
+  function champs(def) {
+    return '<div class="calc-champs">' + def.map(function (d) {
+      return '<label><span>' + d[1] + '</span><input inputmode="decimal" name="' + d[0] + '" value="' + d[2] + '"></label>';
+    }).join('') + '</div>';
+  }
+  // Valeurs de départ propres à une page : data-valeurs="p0=9,99;p1=7,99" et titre : data-titre="…".
+  function calculatrice(div, titre, def, calcul) {
+    var perso = {};
+    (div.dataset.valeurs || '').split(';').forEach(function (x) { var p = x.split('='); if (p[1] != null) perso[p[0].trim()] = p[1].trim(); });
+    def = def.map(function (d) { return perso[d[0]] != null ? [d[0], d[1], perso[d[0]]] : d; });
+    if (div.dataset.titre) titre = div.dataset.titre;
+    div.className = 'calc';
+    div.innerHTML = '<div class="calc-titre">' + titre + '</div>' + champs(def) + '<div class="calc-res"></div>';
+    var res = div.querySelector('.calc-res');
+    function maj() {
+      var v = {};
+      Array.prototype.forEach.call(div.querySelectorAll('input'), function (i) { v[i.name] = nombre(i.value); });
+      res.innerHTML = calcul(v);
+    }
+    div.addEventListener('input', maj);
+    maj();
+  }
+  function ligne(lib, calc, val, fort) {
+    return '<tr' + (fort ? ' class="fort"' : '') + '><td>' + lib + '</td><td>' + calc + '</td><td>' + val + '</td></tr>';
+  }
+  function tableau(lignes) {
+    return '<div class="table-wrap"><table class="calc-table"><tr><th>Étape</th><th>Calcul</th><th>Résultat</th></tr>' + lignes.join('') + '</table></div>';
+  }
+
+  var CALCS = {
+    elasticite: function (div) {
+      calculatrice(div, 'Calculatrice : élasticité-prix',
+        [['p0', 'Prix avant (€)', '10'], ['p1', 'Prix après (€)', '10,5'], ['d0', 'Ventes avant', '1000'], ['d1', 'Ventes après', '850']],
+        function (v) {
+          var vp = (v.p1 - v.p0) / v.p0 * 100, vd = (v.d1 - v.d0) / v.d0 * 100, e = Math.abs(vd / vp);
+          var verdict = !isFinite(e) ? 'Entre des valeurs valides (le prix doit changer).'
+            : Math.abs(e - 1) < 0.005 ? 'E = 1 : la demande varie autant que le prix.'
+            : e > 1 ? 'E > 1 : demande <b>très élastique</b>, les clients réagissent fort au prix.'
+            : 'E < 1 : demande <b>peu élastique</b>, les clients réagissent peu au prix.';
+          return tableau([
+            ligne('% variation du prix', '(' + fr(v.p1) + ' − ' + fr(v.p0) + ') ÷ ' + fr(v.p0), fr(vp) + ' %'),
+            ligne('% variation de la demande', '(' + fr(v.d1, 0) + ' − ' + fr(v.d0, 0) + ') ÷ ' + fr(v.d0, 0), fr(vd) + ' %'),
+            ligne('Élasticité', '|' + fr(vd) + ' ÷ ' + fr(vp) + '|', fr(e), true)
+          ]) + '<div class="calc-jauge">' + jauge(e) + '<p class="calc-verdict">' + verdict + '</p></div>';
+        });
+    },
+    paie: function (div) {
+      calculatrice(div, 'Calculatrice : paie de la semaine',
+        [['taux', 'Taux horaire brut (€)', '12'], ['h', 'Heures travaillées', '46'], ['ca', 'CA réalisé (€)', '2000'],
+         ['com', 'Commission (%)', '2'], ['prime', 'Prime (€)', '0'], ['cs', 'Cotisations salariales (%)', '22'], ['cp', 'Cotisations patronales (%)', '42']],
+        function (v) {
+          var n = Math.min(v.h, 35), h25 = Math.max(0, Math.min(v.h, 43) - 35), h50 = Math.max(0, v.h - 43);
+          var bn = n * v.taux, b25 = h25 * v.taux * 1.25, b50 = h50 * v.taux * 1.5, com = v.ca * v.com / 100;
+          var brut = bn + b25 + b50 + com + (v.prime || 0);
+          var l = [ligne('Heures normales', fr(n, 0) + ' h × ' + fr(v.taux), fr(bn) + ' €')];
+          if (h25) l.push(ligne('Heures sup à +25 %', fr(h25, 0) + ' h × ' + fr(v.taux) + ' × 1,25', fr(b25) + ' €'));
+          if (h50) l.push(ligne('Heures sup à +50 %', fr(h50, 0) + ' h × ' + fr(v.taux) + ' × 1,5', fr(b50) + ' €'));
+          if (com) l.push(ligne('Commission', fr(v.ca, 0) + ' × ' + fr(v.com, 1) + ' %', fr(com) + ' €'));
+          if (v.prime) l.push(ligne('Prime', '', fr(v.prime) + ' €'));
+          l.push(ligne('Salaire brut', 'somme', fr(brut) + ' €', true));
+          l.push(ligne('Salaire net', fr(brut) + ' × (1 − ' + fr(v.cs, 0) + ' %)', fr(brut * (1 - v.cs / 100)) + ' €', true));
+          l.push(ligne('Coût employeur', fr(brut) + ' × (1 + ' + fr(v.cp, 0) + ' %)', fr(brut * (1 + v.cp / 100)) + ' €', true));
+          return tableau(l) + '<p class="calc-verdict">De la 36<sup>e</sup> à la 43<sup>e</sup> heure : +25 %. À partir de la 44<sup>e</sup> : +50 %.</p>';
+        });
+    },
+    marge: function (div) {
+      calculatrice(div, 'Calculatrice : marge et coefficient',
+        [['pa', 'Coût d’achat HT (€)', '40'], ['pv', 'Prix de vente HT (€)', '60'], ['tva', 'TVA (%)', '20']],
+        function (v) {
+          var m = v.pv - v.pa, ttc = v.pv * (1 + v.tva / 100);
+          return tableau([
+            ligne('Marge', fr(v.pv) + ' − ' + fr(v.pa), fr(m) + ' €'),
+            ligne('Taux de marge', fr(m) + ' ÷ ' + fr(v.pa) + ' × 100', fr(m / v.pa * 100) + ' %', true),
+            ligne('Taux de marque', fr(m) + ' ÷ ' + fr(v.pv) + ' × 100', fr(m / v.pv * 100) + ' %', true),
+            ligne('Prix de vente TTC', fr(v.pv) + ' × (1 + ' + fr(v.tva, 1) + ' %)', fr(ttc) + ' €'),
+            ligne('Coefficient multiplicateur', fr(ttc) + ' ÷ ' + fr(v.pa), fr(ttc / v.pa), true)
+          ]) + '<p class="calc-verdict">Taux de marge : on divise par le <b>coût d’achat</b>. Taux de marque : par le <b>prix de vente</b>.</p>';
+        });
+    },
+    // Fixer un prix à partir d'un taux : le piège marque / marge.
+    prixvente: function (div) {
+      calculatrice(div, 'Calculatrice : fixer un prix de vente',
+        [['pa', 'Coût d’achat HT (€)', '32'], ['t', 'Taux voulu (%)', '36'], ['tva', 'TVA (%)', '20']],
+        function (v) {
+          var t = v.t / 100, pvMarque = v.pa / (1 - t), pvMarge = v.pa * (1 + t);
+          return tableau([
+            ligne('Avec un taux de <b>marque</b>', fr(v.pa) + ' ÷ (1 − ' + fr(t) + ')', fr(pvMarque) + ' € HT', true),
+            ligne('Prix TTC', fr(pvMarque) + ' × (1 + ' + fr(v.tva, 1) + ' %)', fr(pvMarque * (1 + v.tva / 100)) + ' €'),
+            ligne('Avec un taux de <b>marge</b>', fr(v.pa) + ' × (1 + ' + fr(t) + ')', fr(pvMarge) + ' € HT', true),
+            ligne('Écart par article', fr(pvMarque) + ' − ' + fr(pvMarge), fr(pvMarque - pvMarge) + ' €')
+          ]) + '<p class="calc-verdict">Le taux de marque se calcule sur le prix de vente : le coût d’achat en représente donc (1 − taux).</p>';
+        });
+    },
+    // Modèle de Wilson : N = √(C × PU × T ÷ 2P), Q = C ÷ N, avec les deux entiers voisins.
+    wilson: function (div) {
+      calculatrice(div, 'Calculatrice : modèle de Wilson',
+        [['c', 'Consommation annuelle (unités)', '3600'], ['pu', 'Coût d’achat unitaire (€)', '5'], ['t', 'Taux de possession (%)', '20'], ['p', 'Coût de passation (€)', '18']],
+        function (v) {
+          var t = v.t / 100, num = v.c * v.pu * t, n = Math.sqrt(num / (2 * v.p));
+          function cout(k) { return { k: k, q: v.c / k, pos: v.c / k / 2 * v.pu * t, pas: k * v.p }; }
+          var l = [
+            ligne('C × PU × T', fr(v.c, 0) + ' × ' + fr(v.pu) + ' × ' + fr(t), fr(num)),
+            ligne('2 × P', '2 × ' + fr(v.p), fr(2 * v.p)),
+            ligne('N', '√(' + fr(num) + ' ÷ ' + fr(2 * v.p) + ')', fr(n) + ' commandes', true)
+          ];
+          if (!isFinite(n) || n <= 0) return tableau(l);
+          var entier = Math.abs(n - Math.round(n)) < 1e-9, choix = entier ? [Math.round(n)] : [Math.floor(n), Math.ceil(n)].filter(function (k) { return k > 0; });
+          var res = choix.map(cout);
+          res.forEach(function (r) {
+            l.push(ligne('Pour ' + r.k + ' commande' + (r.k > 1 ? 's' : '') + ' : Q = ' + fr(r.q, r.q % 1 ? 2 : 0),
+              'possession ' + fr(r.pos) + ' + passation ' + fr(r.pas), fr(r.pos + r.pas) + ' €', true));
+          });
+          var verdict = entier
+            ? 'Résultat entier : à l’optimum, possession = passation (' + fr(res[0].pos) + ' €).'
+            : 'N n’est pas entier. Règle d’examen : arrondir à l’entier supérieur (' + Math.ceil(n) + '), sauf consigne contraire. En entreprise, on garde le coût total le plus bas.';
+          return tableau(l) + '<p class="calc-verdict">' + verdict + '</p>';
+        });
+    },
+    // Évaluer une action commerciale : semaine de référence contre semaine de l'opération.
+    action: function (div) {
+      calculatrice(div, 'Calculatrice : évaluer une action commerciale',
+        [['v0', 'Visiteurs, référence', '900'], ['t0', 'Tickets, référence', '180'], ['ca0', 'CA HT, référence (€)', '10800'],
+         ['v1', 'Visiteurs, opération', '1300'], ['t1', 'Tickets, opération', '312'], ['ca1', 'CA HT, opération (€)', '21840'],
+         ['tm', 'Taux de marque (%)', '40'], ['cout', 'Coût de l’opération (€)', '1500']],
+        function (v) {
+          var tr0 = v.t0 / v.v0 * 100, tr1 = v.t1 / v.v1 * 100, pm0 = v.ca0 / v.t0, pm1 = v.ca1 / v.t1;
+          var dca = v.ca1 - v.ca0, marge = dca * v.tm / 100, res = marge - v.cout;
+          return tableau([
+            ligne('Taux de transformation', fr(v.t0, 0) + ' ÷ ' + fr(v.v0, 0) + ' → ' + fr(v.t1, 0) + ' ÷ ' + fr(v.v1, 0), fr(tr0, 1) + ' % → ' + fr(tr1, 1) + ' %', true),
+            ligne('Panier moyen', fr(v.ca0, 0) + ' ÷ ' + fr(v.t0, 0) + ' → ' + fr(v.ca1, 0) + ' ÷ ' + fr(v.t1, 0), fr(pm0) + ' € → ' + fr(pm1) + ' €', true),
+            ligne('Évolution du CA', fr(dca, 0) + ' ÷ ' + fr(v.ca0, 0), (dca >= 0 ? '+' : '') + fr(dca / v.ca0 * 100, 1) + ' %'),
+            ligne('Marge supplémentaire', fr(dca, 0) + ' × ' + fr(v.tm, 0) + ' %', fr(marge) + ' €'),
+            ligne('Résultat de l’opération', fr(marge) + ' − ' + fr(v.cout), fr(res) + ' €', true)
+          ]) + '<p class="calc-verdict">' + (res >= 0 ? 'L’opération est <b>rentable</b> : la marge gagnée couvre son coût.' : 'L’opération <b>n’est pas rentable</b> : elle coûte plus que la marge gagnée.') + '</p>';
+        });
+    },
+    // Indicateurs de stock : stock moyen, rotation, durée moyenne de stockage.
+    rotation: function (div) {
+      calculatrice(div, 'Calculatrice : indicateurs de stock',
+        [['si', 'Stock en début de période', '200'], ['sf', 'Stock en fin de période', '160'], ['v', 'Quantité vendue', '3600'], ['j', 'Jours de la période', '360']],
+        function (v) {
+          var sm = (v.si + v.sf) / 2, r = v.v / sm, d = sm / v.v * v.j;
+          return tableau([
+            ligne('Stock moyen', '(' + fr(v.si, 0) + ' + ' + fr(v.sf, 0) + ') ÷ 2', fr(sm, sm % 1 ? 1 : 0), true),
+            ligne('Ratio de rotation', fr(v.v, 0) + ' ÷ ' + fr(sm, sm % 1 ? 1 : 0), fr(r), true),
+            ligne('Durée moyenne de stockage', '(' + fr(sm, sm % 1 ? 1 : 0) + ' ÷ ' + fr(v.v, 0) + ') × ' + fr(v.j, 0), fr(d, 1) + ' jours', true)
+          ]) + '<p class="calc-verdict">Rotation à augmenter, durée à réduire… sans tomber en rupture.</p>';
+        });
+    },
+    scoring: function (div) {
+      // data-config='{"crit":[["Qualité",2],…],"four":[["A",[4,3,5,2]],…],"sur":10}' pour un autre jeu de données.
+      var conf = {};
+      try { conf = JSON.parse(div.dataset.config || '{}'); } catch (e) {}
+      var crit = conf.crit || [['Qualité', 2], ['Prix', 2], ['Délais', 1], ['Service', 1]];
+      var four = conf.four || [['A', [4, 3, 5, 2]], ['B', [3, 5, 2, 4]], ['C', [5, 4, 3, 3]]];
+      div.className = 'calc';
+      div.innerHTML = '<div class="calc-titre">' + (div.dataset.titre || 'Calculatrice : scoring fournisseurs') + '</div>' +
+        '<p class="calc-aide">Change les coefficients et les notes (sur ' + (conf.sur || 5) + ') : le total se recalcule.</p>' +
+        '<div class="table-wrap"><table class="calc-table scoring"><tr><th>Critère</th><th>Coef.</th>' +
+        four.map(function (f) { return '<th>' + f[0] + '</th>'; }).join('') + '</tr>' +
+        crit.map(function (c, i) {
+          return '<tr><td>' + c[0] + '</td><td><input inputmode="decimal" data-coef="' + i + '" aria-label="Coefficient : ' + c[0] + '" value="' + c[1] + '"></td>' +
+            four.map(function (f, j) { return '<td><input inputmode="decimal" data-n="' + i + '-' + j + '" aria-label="Note de ' + f[0] + ' : ' + c[0] + '" value="' + f[1][i] + '"></td>'; }).join('') + '</tr>';
+        }).join('') +
+        '<tr class="fort"><td>Total pondéré</td><td></td>' + four.map(function (f, j) { return '<td data-t="' + j + '"></td>'; }).join('') + '</tr>' +
+        '</table></div><p class="calc-verdict"></p>';
+      function maj() {
+        var tot = four.map(function (f, j) {
+          return crit.reduce(function (s, c, i) {
+            return s + (nombre(div.querySelector('[data-coef="' + i + '"]').value) || 0) * (nombre(div.querySelector('[data-n="' + i + '-' + j + '"]').value) || 0);
+          }, 0);
+        });
+        var max = Math.max.apply(null, tot);
+        tot.forEach(function (t, j) {
+          var c = div.querySelector('[data-t="' + j + '"]');
+          c.textContent = fr(t, t % 1 ? 1 : 0);
+          c.classList.toggle('gagnant', t === max);
+        });
+        var g = four.filter(function (f, j) { return tot[j] === max; }).map(function (f) { return f[0]; });
+        div.querySelector('.calc-verdict').innerHTML = g.length > 1
+          ? 'Égalité entre ' + g.join(' et ') + ' : il faut un critère pour les départager.'
+          : 'On retient le fournisseur <b>' + g[0] + '</b> (' + fr(max, max % 1 ? 1 : 0) + ' points).';
+      }
+      div.addEventListener('input', maj);
+      maj();
+    }
+  };
+
+  // ---------- QCM ----------
+  // banque : [énoncé, [bonne, fausse…], explication]. Tire n questions au hasard et mélange les réponses,
+  // à chaque affichage et à chaque clic sur « Nouveau QCM ».
+  function melanger(t) {
+    t = t.slice();
+    for (var i = t.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), x = t[i];
+      t[i] = t[j]; t[j] = x;
+    }
+    return t;
+  }
+  var BRAVO = ['Bonne réponse', 'Exact', 'Bien vu', 'Dans le mille', 'Parfait', 'C’est ça'];
+  var RATE = ['Raté.', 'Pas tout à fait.', 'Presque…', 'Non, mais tu vas la retenir.'];
+  function auHasard(t) { return t[Math.floor(Math.random() * t.length)]; }
+
+  // banque : [{ id, q: [énoncé, [bonne, fausses…], explication] }] (voir Jeu.questionsDe).
+  // cle : identifiant du QCM pour garder le meilleur score (ex. « fiche:repo »).
+  function qcm(div, banque, n, cle) {
+    var J = typeof Jeu !== 'undefined' ? Jeu : null;
+    function tirer() {
+      var items = melanger(banque).slice(0, Math.min(n, banque.length));
+      var faites = 0, bonnes = 0;
+      div.className = 'qcm';
+      div.innerHTML =
+        '<div class="qcm-tete"><span class="qcm-titre">QCM · ' + items.length + ' questions</span>' +
+        '<span class="qcm-score" aria-live="polite"></span>' +
+        '<button type="button" class="qcm-nouveau">↻ Nouveau QCM</button></div>' +
+        items.map(function (it, i) {
+          var q = it.q;
+          var reps = melanger(q[1].map(function (r, k) { return { txt: r, ok: k === 0 }; }));
+          return '<fieldset class="qcm-q" data-id="' + it.id + '"><legend><span class="num">' + (i + 1) + '.</span> ' + q[0] + '</legend>' +
+            '<div class="qcm-reps">' + reps.map(function (r, k) {
+              return '<button type="button" data-ok="' + (r.ok ? 1 : 0) + '"><span class="qcm-lettre">' + 'ABCD'[k] + '</span>' + r.txt + '</button>';
+            }).join('') + '</div>' +
+            '<p class="qcm-expl" hidden>' + (q[2] || '') + '</p></fieldset>';
+        }).join('') +
+        '<div class="qcm-fin" hidden></div>';
+
+      Array.prototype.forEach.call(div.querySelectorAll('.qcm-q'), function (fs) {
+        fs.addEventListener('click', function (e) {
+          var b = e.target.closest('button[data-ok]');
+          if (!b || fs.classList.contains('repondue')) return;
+          fs.classList.add('repondue');
+          var juste = b.dataset.ok === '1';
+          b.classList.add(juste ? 'bonne' : 'fausse');
+          Array.prototype.forEach.call(fs.querySelectorAll('button[data-ok]'), function (x) {
+            x.disabled = true;
+            if (x.dataset.ok === '1') x.classList.add('bonne');
+          });
+          var ex = fs.querySelector('.qcm-expl');
+          ex.innerHTML = '<b>' + auHasard(juste ? BRAVO : RATE) + '</b> ' + ex.innerHTML;
+          ex.hidden = false;
+          faites++;
+          if (juste) bonnes++;
+          var serie = J ? J.reponse(juste, false, fs.dataset.id) : 0;
+          div.querySelector('.qcm-score').innerHTML = bonnes + ' / ' + faites + (serie >= 2 ? ' <span class="qcm-serie">' + Icone('flamme') + ' ' + serie + '</span>' : '');
+          if (faites === items.length) {
+            var fin = div.querySelector('.qcm-fin'), r = bonnes / items.length;
+            fin.innerHTML = '<b>' + bonnes + ' / ' + items.length + '</b> · ' +
+              (r === 1 ? '★★★ Parfait, tout est su.' : r >= 0.8 ? '★★ Bien joué, presque parfait.' : r >= 0.6 ? '★ C’est en bonne voie, retente pour les étoiles.' : 'Relis la fiche, puis relance un QCM.') +
+              ' <button type="button" class="qcm-nouveau">↻ Nouveau QCM</button>';
+            fin.hidden = false;
+            if (J && cle) J.qcmFini(cle, bonnes, items.length);
+          }
+        });
+      });
+    }
+    // Un seul écouteur pour les deux boutons « Nouveau QCM » (en haut et dans le bilan, créé après coup).
+    div.addEventListener('click', function (e) {
+      if (!e.target.closest('.qcm-nouveau')) return;
+      tirer();
+      div.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    tirer();
+  }
+
+  // ---------- Impression (ou « Enregistrer en PDF ») ----------
+  // On imprime le HTML d'origine (pas les composants interactifs) dans un bloc à part, mis en page pour le papier.
+  function imprimer(titre, sousTitre, html) {
+    var d = document.getElementById('impression');
+    if (!d) { d = el('div'); d.id = 'impression'; document.body.appendChild(d); }
+    d.innerHTML = '<header class="imp-tete"><span>Révisions BTS MCO</span>' + (sousTitre ? '<span>' + sousTitre + '</span>' : '') + '</header><h1>' + titre + '</h1>' + html;
+    Array.prototype.forEach.call(d.querySelectorAll('[data-calc], script, button'), function (x) { x.remove(); });
+    Array.prototype.forEach.call(d.querySelectorAll('[data-anim]'), function (x) { anim(x, true); }); // schéma fixe, dans son état final
+    Array.prototype.forEach.call(d.querySelectorAll('details'), function (x) { x.open = true; });
+    // La barre de répartition devient une liste lisible sur papier.
+    Array.prototype.forEach.call(d.querySelectorAll('div.barre'), function (b) {
+      b.outerHTML = '<ul>' + b.dataset.parts.split(';').map(function (s) {
+        var p = s.split('|');
+        return '<li><b>' + p[0] + ' : ' + p[1] + ' %</b>' + (p[2] ? ' · ' + p[2] : '') + '</li>';
+      }).join('') + '</ul>';
+    });
+    document.body.classList.add('imprime');
+    function fin() { document.body.classList.remove('imprime'); window.removeEventListener('afterprint', fin); }
+    window.addEventListener('afterprint', fin);
+    window.print();
+  }
+
+  // ---------- Schémas animés ----------
+  // Chaque schéma est un SVG dont l'état « au repos » est l'état final (lisible à l'impression et sans animation).
+  // Les animations ne jouent qu'avec la classe .joue, ajoutée quand le schéma entre à l'écran.
+  // Classes d'animation (style.css) : a-trace (trait qui se dessine, pathLength="1"), a-fondu, a-pop, a-monte (barre qui pousse vers le haut),
+  // a-large (barre qui s'élargit depuis le centre). Délai : style="--d:1.2s", durée : --t.
+  function d(s) { return ' style="--d:' + s + 's"'; }
+  function txt(x, y, t, cls, extra) { return '<text x="' + x + '" y="' + y + '" class="' + (cls || '') + '"' + (extra || '') + '>' + t + '</text>'; }
+  function pts(l) { return l.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L'); }
+
+  var ANIMS = {
+    // Stock en dents de scie : le stock baisse, la commande part au stock d'alerte, la livraison arrive au stock de sécurité.
+    stock: {
+      legende: 'Le stock baisse avec les ventes. Au <b>stock d’alerte</b>, on commande ; pendant le délai de livraison, on puise dans le stock minimum ; la livraison arrive quand il ne reste que le <b>stock de sécurité</b>.',
+      svg: function () {
+        var cmd = [[96.8, .64], [186.8, 2.38], [276.8, 4.13]], liv = [[130, 1.01], [220, 2.76]];
+        return '<svg viewBox="0 0 340 200" role="img" aria-label="Courbe du stock en dents de scie avec stock d’alerte et stock de sécurité">' +
+          '<path class="axe" d="M40 18 V165 H325"/>' + txt(44, 14, 'Stock', 'petit') + txt(325, 182, 'Temps', 'petit', ' text-anchor="end"') +
+          '<path class="seuil alerte" d="M40 100 H325"/>' + txt(322, 90, 'Stock d’alerte', 'petit or', ' text-anchor="end"') +
+          '<path class="seuil secu" d="M40 135 H325"/>' + txt(322, 150, 'Stock de sécurité', 'petit', ' text-anchor="end"') +
+          '<path class="courbe a-trace" pathLength="1" style="--t:4.5s" d="M40 40 L130 135 L130 40 L220 135 L220 40 L310 135"/>' +
+          cmd.map(function (c, i) { return '<circle class="point or a-pop" cx="' + c[0] + '" cy="100" r="5"' + d(c[1]) + '/>' + (i === 0 ? txt(c[0] - 4, 88, 'commande', 'petit or a-fondu', ' text-anchor="end"' + d(c[1])) : ''); }).join('') +
+          liv.map(function (l, i) { return '<path class="fleche a-fondu" d="M' + l[0] + ' 128 V50 m-5 7 l5 -7 l5 7"' + d(l[1]) + '/>' + (i === 0 ? txt(l[0] + 6, 60, 'livraison', 'petit a-fondu', d(l[1])) : ''); }).join('') +
+          '<path class="accolade a-fondu" d="M97 110 V116 H130 V110"' + d(1.1) + '/>' + txt(113, 127, 'délai', 'petit a-fondu', ' text-anchor="middle"' + d(1.1)) +
+          '</svg>';
+      }
+    },
+    // Courbe en U du modèle de Wilson (café de l'Épicerie des Halles).
+    wilson: {
+      legende: 'Café : quand on commande plus souvent, le <b>coût de passation</b> monte et le <b>coût de possession</b> baisse. Le <b>coût total</b> est au plus bas là où les deux se croisent : 10 commandes, 360 €.',
+      svg: function () {
+        function X(n) { return 40 + (n - 3) / 27 * 280; }
+        function Y(c) { return 165 - c / 700 * 145; }
+        var pos = [], pas = [], tot = [];
+        for (var n = 3; n <= 30.001; n += 0.5) { pos.push([X(n), Y(1800 / n)]); pas.push([X(n), Y(18 * n)]); tot.push([X(n), Y(1800 / n + 18 * n)]); }
+        return '<svg viewBox="0 0 340 200" role="img" aria-label="Courbe en U du coût total, minimum à 10 commandes">' +
+          '<path class="axe" d="M40 15 V165 H325"/>' + txt(44, 12, 'Coût (€)', 'petit') + txt(325, 194, 'Commandes par an', 'petit', ' text-anchor="end"') +
+          [5, 10, 20, 30].map(function (k) { return txt(X(k), 178, k, 'petit', ' text-anchor="middle"'); }).join('') +
+          '<path class="courbe douce a-trace" pathLength="1" style="--t:1.3s" d="M' + pts(pos) + '"/>' + txt(X(13), 152, 'possession', 'petit a-fondu', d(1.2)) +
+          '<path class="courbe douce2 a-trace" pathLength="1" style="--t:1.3s;--d:1.4s" d="M' + pts(pas) + '"/>' + txt(X(30), Y(540) + 16, 'passation', 'petit or a-fondu', ' text-anchor="end"' + d(2.6)) +
+          '<path class="courbe a-trace" pathLength="1" style="--t:1.6s;--d:2.8s" d="M' + pts(tot) + '"/>' + txt(X(22), Y(1800 / 22 + 396) - 10, 'coût total', 'petit fort a-fondu', ' text-anchor="middle"' + d(4.3)) +
+          '<path class="seuil a-fondu" d="M' + X(10) + ' ' + Y(360) + ' V165"' + d(4.4) + '/>' +
+          '<circle class="point or a-pop" cx="' + X(10) + '" cy="' + Y(360) + '" r="6"' + d(4.4) + '/>' +
+          txt(X(10) + 10, Y(360) + 22, 'N = 10 · 360 €', 'petit fort a-fondu', d(4.6)) +
+          txt(X(10) + 10, Y(360) + 35, '180 € + 180 €', 'petit a-fondu', d(4.8)) +
+          '</svg>';
+      }
+    },
+    // Méthode des 20/80 sur le rayon thés.
+    pareto: {
+      legende: 'Rayon thés : les références sont classées par CA décroissant. La courbe du <b>cumul</b> atteint <b>80 %</b> dès la 2<sup>e</sup> référence : 20 % de l’assortiment fait 80 % des ventes.',
+      svg: function () {
+        var data = [['Earl Grey', 45], ['Menthe', 35], ['Darjeeling', 5], ['Rooibos', 4], ['Blanc', 3], ['5 autres', 8]], cum = 0, ligne = [];
+        function Y(p) { return 165 - p * 1.4; }
+        var barres = data.map(function (b, i) {
+          var x = 50 + i * 46, h = b[1] * 1.4;
+          cum += b[1]; ligne.push([x + 18, Y(cum)]);
+          return '<rect class="barre-svg a-monte' + (i < 2 ? ' fort' : '') + '" x="' + x + '" y="' + (165 - h) + '" width="36" height="' + h + '"' + d(i * .15) + '/>' +
+            (h > 30 ? txt(x + 18, 182 - h, b[1] + ' %', 'blanc a-fondu', ' text-anchor="middle"' + d(.4 + i * .15)) : txt(x + 18, 160 - h, b[1] + ' %', 'petit a-fondu', ' text-anchor="middle"' + d(.4 + i * .15))) +
+            txt(x + 18, 179, b[0], 'mini', ' text-anchor="middle"');
+        }).join('');
+        return '<svg viewBox="0 0 340 200" role="img" aria-label="Diagramme de Pareto du rayon thés">' +
+          '<path class="axe" d="M40 20 V165 H325"/>' +
+          '<path class="seuil alerte a-fondu" d="M40 ' + Y(80) + ' H325"' + d(1.1) + '/>' + txt(325, Y(80) - 5, '80 %', 'petit or a-fondu', ' text-anchor="end"' + d(1.1)) +
+          barres +
+          '<path class="courbe a-trace" pathLength="1" style="--t:1.4s;--d:1.2s" d="M' + pts(ligne) + '"/>' +
+          ligne.map(function (p, i) { return '<circle class="point' + (i === 1 ? ' or' : '') + ' a-pop" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i === 1 ? 5 : 3) + '"' + d(1.3 + i * .22) + '/>'; }).join('') +
+          txt(ligne[1][0] + 8, ligne[1][1] + 16, 'cumul 80 %', 'petit fort a-fondu', d(1.8)) +
+          '</svg>';
+      }
+    },
+    // Plan d'un magasin : zones chaudes, zones froides et circuit du client.
+    zones: {
+      legende: 'Le client entre, longe le magasin et finit aux caisses. Les <b>zones chaudes</b> (entrée, caisses, têtes de gondole) sont vues par tous ; les <b>zones froides</b> (fond, angles) doivent être « réchauffées ».',
+      svg: function () {
+        return '<svg viewBox="0 0 340 215" role="img" aria-label="Plan de magasin avec zones chaudes, zones froides et circuit client">' +
+          '<rect class="zone froide a-fondu" x="22" y="22" width="70" height="50" rx="6"' + d(.2) + '/>' + txt(57, 51, 'zone froide', 'mini', ' text-anchor="middle"') +
+          '<rect class="zone froide a-fondu" x="248" y="22" width="70" height="50" rx="6"' + d(.3) + '/>' + txt(283, 51, 'zone froide', 'mini', ' text-anchor="middle"') +
+          '<rect class="zone chaude a-pulse" x="150" y="150" width="168" height="38" rx="6"' + d(.5) + '/>' +
+          '<rect class="mur" x="20" y="20" width="300" height="170" rx="4"/>' +
+          '<path class="porte" d="M262 190 H306"/>' + txt(284, 205, 'Entrée', 'petit', ' text-anchor="middle"') +
+          [100, 155, 210].map(function (x) { return '<rect class="gondole" x="' + x + '" y="72" width="26" height="58" rx="2"/><rect class="tete a-pop" x="' + (x - 2) + '" y="130" width="30" height="9" rx="2"' + d(.7 + (x - 100) / 300) + '/>'; }).join('') +
+          txt(169, 152, 'têtes de gondole', 'mini', ' text-anchor="middle"') +
+          '<rect class="caisse" x="170" y="168" width="22" height="12" rx="2"/><rect class="caisse" x="200" y="168" width="22" height="12" rx="2"/>' + txt(196, 165, 'caisses', 'mini', ' text-anchor="middle"') +
+          '<path class="circuit a-trace" pathLength="1" style="--t:4s;--d:.9s" d="M284 196 V150 H300 V40 H40 V150 H150 L196 166"/>' +
+          '<circle class="client a-client" r="6"/>' +
+          '<rect class="leg chaude" x="30" y="198" width="12" height="9" rx="2"/>' + txt(46, 206, 'zone chaude', 'mini') +
+          '<rect class="leg froide" x="110" y="198" width="12" height="9" rx="2"/>' + txt(126, 206, 'zone froide', 'mini') +
+          '</svg>';
+      }
+    },
+    // Entonnoir : des visiteurs aux acheteurs, puis au panier moyen (Semaine du trail).
+    entonnoir: {
+      legende: 'Semaine du trail : sur 1 300 visiteurs, 312 achètent (<b>taux de transformation</b> 24 %) et dépensent en moyenne 70 € (<b>panier moyen</b>).',
+      svg: function () {
+        var w2 = 280 * 312 / 1300;
+        return '<svg viewBox="0 0 340 200" role="img" aria-label="Entonnoir des visiteurs aux acheteurs">' +
+          '<rect class="barre-svg a-large" x="30" y="20" width="280" height="34" rx="4"/>' + txt(170, 42, '1 300 visiteurs', 'fort', ' text-anchor="middle"') +
+          '<path class="entonnoir a-fondu" d="M30 54 L' + (170 - w2 / 2) + ' 92 H' + (170 + w2 / 2) + ' L310 54 Z"' + d(.6) + '/>' +
+          '<rect class="barre-svg fort a-large" x="' + (170 - w2 / 2) + '" y="92" width="' + w2 + '" height="34" rx="4"' + d(.9) + '/>' +
+          txt(170, 114, '312', 'blanc fort', ' text-anchor="middle"') +
+          txt(170 + w2 / 2 + 10, 106, 'acheteurs', 'petit a-fondu', d(1.1)) + txt(170 + w2 / 2 + 10, 120, '312 ÷ 1 300 = 24 %', 'petit or a-fondu', d(1.3)) +
+          txt(170, 152, '21 840 € ÷ 312 tickets', 'petit a-fondu', ' text-anchor="middle"' + d(1.7)) +
+          txt(170, 176, 'panier moyen : 70 €', 'grand a-pop', ' text-anchor="middle"' + d(2)) +
+          '</svg>';
+      }
+    },
+    // Le cycle de vente en 5 étapes, en boucle vers le suivi et la fidélisation.
+    cycle: {
+      legende: 'Les 5 étapes s’enchaînent dans l’ordre : on n’argumente pas avant d’avoir <b>découvert les besoins</b>. Après la conclusion, le <b>suivi</b> fait revenir le client : le cycle recommence.',
+      svg: function () {
+        var cx = 170, cy = 110, r = 72, et = [
+          ['Prise de contact', 0, -16, 'middle'], ['Découverte|des besoins', 14, -4, 'start'], ['Argumentation|(CAP)', 10, 18, 'start'],
+          ['Objections|(REPO)', -10, 18, 'end'], ['Conclusion', -14, 4, 'end']];
+        return '<svg viewBox="0 0 340 210" role="img" aria-label="Cycle de vente en 5 étapes">' +
+          '<path class="courbe douce a-trace" pathLength="1" style="--t:3.2s" d="M' + cx + ' ' + (cy - r) + ' A' + r + ' ' + r + ' 0 1 1 ' + cx + ' ' + (cy + r) + ' A' + r + ' ' + r + ' 0 1 1 ' + cx + ' ' + (cy - r) + '"/>' +
+          [0, 1, 2, 3, 4].map(function (i) { // chevrons de sens, à mi-chemin entre deux étapes
+            var a = (-54 + 72 * i) * Math.PI / 180, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a), ux = -Math.sin(a), uy = Math.cos(a), nx = Math.cos(a), ny = Math.sin(a);
+            function p(k, m) { return (x + ux * k + nx * m).toFixed(1) + ' ' + (y + uy * k + ny * m).toFixed(1); }
+            return '<path class="fleche a-fondu" d="M' + p(-4, 5) + ' L' + p(3, 0) + ' L' + p(-4, -5) + '"' + d(.5 + i * .64) + '/>';
+          }).join('') +
+          txt(cx, cy - 4, 'Vente conseil', 'fort a-fondu', ' text-anchor="middle"') +
+          txt(cx, cy + 12, 'puis suivi', 'petit a-fondu', ' text-anchor="middle"' + d(3.2)) + txt(cx, cy + 24, 'et fidélisation', 'petit a-fondu', ' text-anchor="middle"' + d(3.2)) +
+          et.map(function (e, i) {
+            var a = (-90 + 72 * i) * Math.PI / 180, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a), l = e[0].split('|'), t = .2 + i * .64;
+            return '<circle class="noeud plein a-pop" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11"' + d(t) + '/>' +
+              txt(x.toFixed(1), (y + 4).toFixed(1), i + 1, 'blanc num a-fondu', ' text-anchor="middle"' + d(t)) +
+              l.map(function (s, k) { return txt((x + e[1]).toFixed(1), (y + e[2] + k * 12).toFixed(1), s, (k ? 'petit' : 'fort') + ' a-fondu', ' text-anchor="' + e[3] + '"' + d(t + .15)); }).join('');
+          }).join('') +
+          '</svg>';
+      }
+    },
+    // CAP : de la caractéristique technique à la preuve.
+    cap: {
+      legende: 'Un argument CAP part d’un <b>fait</b> sur le produit, le traduit en <b>bénéfice pour ce client</b>, puis le <b>prouve</b>. Le client achète l’avantage, pas la fiche technique.',
+      svg: function () {
+        var b = [['C', 'Caractéristique', 'Cette veste|est en Gore-Tex', 'un fait technique'], ['A', 'Avantage', 'Vous restez au sec|sous la pluie', 'le bénéfice client'], ['P', 'Preuve', 'Regardez : l’eau|glisse dessus', 'la démonstration']];
+        return '<svg viewBox="0 0 340 160" role="img" aria-label="Méthode CAP : caractéristique, avantage, preuve">' +
+          b.map(function (x, i) {
+            var X = 8 + i * 112, t = i * .9;
+            return '<rect class="boite a-pop" x="' + X + '" y="34" width="100" height="78" rx="10"' + d(t) + '/>' +
+              txt(X + 50, 26, x[1], 'fort a-fondu', ' text-anchor="middle"' + d(t)) +
+              txt(X + 50, 62, x[0], 'grand a-fondu', ' text-anchor="middle"' + d(t + .2)) +
+              x[2].split('|').map(function (s, k) { return txt(X + 50, 82 + k * 13, s, 'petit a-fondu', ' text-anchor="middle"' + d(t + .35)); }).join('') +
+              txt(X + 50, 130, x[3], 'mini a-fondu', ' text-anchor="middle"' + d(t + .35)) +
+              (i < 2 ? '<path class="fleche a-fondu" d="M' + (X + 102) + ' 73 H' + (X + 110) + ' m-4 -4 l4 4 l-4 4"' + d(t + .6) + '/>' : '');
+          }).join('') +
+          txt(170, 154, '« Vous restez au sec », c’est ce que le client retient.', 'petit or a-fondu', ' text-anchor="middle"' + d(2.8)) +
+          '</svg>';
+      }
+    },
+    // Du brut au net, et du brut au coût employeur (exemple : 2 000 € brut, 22 % et 42 %).
+    salaire: {
+      legende: 'Exemple : 2 000 € brut. Le salarié touche <b>1 560 € net</b> (22 % de cotisations salariales retenues sur son salaire) ; le magasin paie <b>2 840 €</b> (42 % de cotisations patronales en plus). Taux indicatifs, les mêmes que la calculatrice.',
+      svg: function () {
+        var k = 280 / 2840, x0 = 20, brut = 2000 * k, net = 1560 * k;
+        function barre(y, w, cls, t, x) { return '<rect class="' + cls + '" x="' + ((x || x0)).toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="24" rx="3"' + d(t) + '/>'; }
+        return '<svg viewBox="0 0 340 200" role="img" aria-label="Décomposition du salaire : brut, net et coût employeur">' +
+          '<path class="repere a-fondu" d="M' + (x0 + brut).toFixed(1) + ' 22 V182"' + d(.6) + '/>' +
+          txt(x0, 22, 'Salaire brut : 2 000 €', 'fort') +
+          barre(28, brut, 'barre-svg fort a-droite', 0) +
+          txt(x0, 84, 'Salaire net : 1 560 €', 'fort a-fondu', d(.9)) +
+          barre(90, net, 'barre-svg fort a-droite', .9) +
+          barre(90, brut - net, 'retenue a-fondu', 1.5, x0 + net) +
+          txt(x0 + brut + 6, 101, '− 440 €', 'petit or a-fondu', d(1.6)) + txt(x0 + brut + 6, 113, 'cotisations salariales', 'mini a-fondu', d(1.6)) +
+          txt(x0, 146, 'Coût pour l’employeur : 2 840 €', 'fort a-fondu', d(2.1)) +
+          barre(152, brut, 'barre-svg fort a-droite', 2.1) +
+          barre(152, 840 * k, 'barre-svg or a-droite', 2.8, x0 + brut) +
+          txt(x0 + brut + 840 * k / 2, 168, '+ 840 €', 'fort sombre a-fondu', ' text-anchor="middle"' + d(3.3)) +
+          txt(x0 + 280, 192, 'cotisations patronales', 'mini a-fondu', ' text-anchor="end"' + d(3.3)) +
+          '</svg>';
+      }
+    },
+    // Sélection d'un fournisseur : 8 étapes en serpentin.
+    selection: {
+      legende: 'Les 8 étapes dans l’ordre : on fixe les <b>critères</b> et le <b>cahier des charges</b> avant l’appel d’offres. Le <b>scoring</b> sert à l’étape 4 ; la négociation vient ensuite, avant le choix final.',
+      svg: function () {
+        var L = ['Critères|de sélection', 'Cahier|des charges', 'Appel|d’offres', 'Examen des offres|(scoring)', 'Négociation', 'Choix du|fournisseur', 'Signature|du contrat', 'Début de|la relation'];
+        var P = [[45, 40], [125, 40], [205, 40], [285, 40], [285, 128], [205, 128], [125, 128], [45, 128]];
+        return '<svg viewBox="0 0 340 190" role="img" aria-label="Les 8 étapes de la sélection d’un fournisseur">' +
+          '<path class="courbe douce a-trace" pathLength="1" style="--t:3.6s" d="M45 40 H285 C330 40 330 128 285 128 H45"/>' +
+          P.map(function (p, i) {
+            var t = i * .45, fort = i === 3;
+            return '<circle class="noeud' + (fort ? ' plein' : '') + ' a-pop" cx="' + p[0] + '" cy="' + p[1] + '" r="12"' + d(t) + '/>' +
+              txt(p[0], p[1] + 4, i + 1, (fort ? 'blanc ' : '') + 'num a-fondu', ' text-anchor="middle"' + d(t)) +
+              L[i].split('|').map(function (s, k) { return txt(p[0], p[1] + 28 + k * 12, s, (k ? 'petit' : 'fort') + ' a-fondu', ' text-anchor="middle"' + d(t + .15)); }).join('');
+          }).join('') +
+          '</svg>';
+      }
+    },
+    // CEJM : les 3 piliers de l'économie numérique, posés sur les données.
+    piliers: {
+      legende: 'L’économie numérique repose sur les <b>données codées en nombres</b>. Trois piliers la portent : <b>technologique</b> (les outils), <b>économique</b> (les acteurs et secteurs) et <b>social</b> (les usages).',
+      svg: function () {
+        var col = [['Technologique', 'stocker, traiter,', 'transmettre'], ['Économique', 'GAFAM,', 'pure players'], ['Social', 'nouveaux usages,', 'réseaux sociaux']];
+        return '<svg viewBox="0 0 340 210" role="img" aria-label="Les trois piliers de l’économie numérique">' +
+          '<rect class="barre-svg fort a-large" x="16" y="172" width="308" height="26" rx="4"/>' + txt(170, 189, 'Données numériques · big data', 'blanc', ' text-anchor="middle"') +
+          col.map(function (c, i) {
+            var x = 26 + i * 103, t = .4 + i * .3;
+            return '<rect class="barre-svg a-monte" x="' + x + '" y="72" width="82" height="100" rx="3"' + d(t) + '/>' +
+              txt(x + 41, 108, c[0], 'fort a-fondu', ' text-anchor="middle"' + d(t + .4)) +
+              txt(x + 41, 130, c[1], 'mini a-fondu', ' text-anchor="middle"' + d(t + .5)) + txt(x + 41, 142, c[2], 'mini a-fondu', ' text-anchor="middle"' + d(t + .5));
+          }).join('') +
+          '<path class="barre-svg fort a-fondu" d="M14 68 L170 14 L326 68 Z"' + d(1.5) + '/>' +
+          txt(170, 56, 'Économie numérique', 'blanc a-fondu', ' text-anchor="middle"' + d(1.7)) +
+          '</svg>';
+      }
+    },
+    // CEJM : une plateforme multiface (YouTube, 3 faces).
+    faces: {
+      legende: 'YouTube a <b>3 faces</b> : ceux qui regardent, ceux qui publient et les annonceurs. La plateforme gagne à attirer <b>chaque</b> face, car chacune attire les autres.',
+      svg: function () {
+        var F = [[8, 14, 'Spectateurs', 'cherchent du contenu', 'vues'], [222, 14, 'Créateurs', 'publient des vidéos', 'vidéos'], [115, 168, 'Annonceurs', 'paient la publicité', '€ pub']];
+        return '<svg viewBox="0 0 340 214" role="img" aria-label="Plateforme multiface : YouTube et ses trois faces">' +
+          F.map(function (f, i) {
+            var bx = f[0] + 55, by = f[1] + 20, t = .5 + i * .5;
+            return '<path class="courbe a-trace" pathLength="1" style="--t:.5s;--d:' + t + 's" d="M170 100 L' + bx + ' ' + by + '"/>' +
+              txt((170 + bx) / 2 + (i === 2 ? 8 : 0), (100 + by) / 2 - (i === 2 ? 0 : 4), f[4], 'petit or a-fondu', (i === 2 ? '' : ' text-anchor="middle"') + d(t + .4));
+          }).join('') +
+          '<circle class="noeud plein a-pop" cx="170" cy="100" r="34"/>' + txt(170, 97, 'YouTube', 'blanc', ' text-anchor="middle"') + txt(170, 111, 'plateforme', 'blanc mini', ' text-anchor="middle"') +
+          F.map(function (f, i) {
+            var t = .8 + i * .5;
+            return '<rect class="boite a-pop" x="' + f[0] + '" y="' + f[1] + '" width="110" height="40" rx="8"' + d(t) + '/>' +
+              txt(f[0] + 55, f[1] + 17, f[2], 'fort a-fondu', ' text-anchor="middle"' + d(t)) + txt(f[0] + 55, f[1] + 31, f[3], 'mini a-fondu', ' text-anchor="middle"' + d(t));
+          }).join('') +
+          '</svg>';
+      }
+    },
+    // CEJM : l'effet de réseau, les connexions possibles explosent avec le nombre d'utilisateurs.
+    reseau: {
+      legende: 'Avec <b>n</b> utilisateurs, il y a n × (n − 1) ÷ 2 mises en relation possibles : 2 utilisateurs, 1 lien ; 8 utilisateurs, <b>28 liens</b>. Chaque nouveau venu rend le service plus utile à tous : c’est l’<b>effet de réseau</b>.',
+      svg: function () {
+        var G = [[42, 2, 0], [122, 3, 16], [208, 5, 24], [294, 8, 30]], out = '';
+        G.forEach(function (g, k) {
+          var cx = g[0], cy = 82, n = g[1], r = g[2] || 14, P = [], t = .3 + k * .9, liens = '';
+          for (var i = 0; i < n; i++) { var a = (-90 + 360 / n * i) * Math.PI / 180; P.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+          for (var i2 = 0; i2 < n; i2++) for (var j = i2 + 1; j < n; j++) liens += 'M' + P[i2][0].toFixed(1) + ' ' + P[i2][1].toFixed(1) + ' L' + P[j][0].toFixed(1) + ' ' + P[j][1].toFixed(1) + ' ';
+          out += '<path class="courbe douce a-fondu" style="stroke-width:1.2;--d:' + (t + .3).toFixed(1) + 's" d="' + liens + '"/>' +
+            P.map(function (p) { return '<circle class="point a-pop" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5"' + d(t) + '/>'; }).join('') +
+            txt(cx, 136, n + ' utilisateurs', 'petit a-fondu', ' text-anchor="middle"' + d(t)) +
+            txt(cx, 154, n * (n - 1) / 2 + ' lien' + (n > 2 ? 's' : ''), 'fort a-fondu', ' text-anchor="middle"' + d(t + .3));
+        });
+        return '<svg viewBox="0 0 340 196" role="img" aria-label="Effet de réseau : le nombre de liens possibles grandit plus vite que le nombre d’utilisateurs">' + out +
+          '<path class="fleche a-fondu" d="M20 176 H320 m-7 -5 l7 5 l-7 5"' + d(3.4) + '/>' + txt(170, 192, 'plus d’utilisateurs = plus de valeur pour chacun', 'petit or a-fondu', ' text-anchor="middle"' + d(3.5)) +
+          '</svg>';
+      }
+    },
+    // CEJM : le cercle qui renforce la plateforme dominante.
+    monopole: {
+      legende: 'Le cercle se renforce tout seul : plus d’utilisateurs attirent plus d’offres, le service s’améliore, le coût moyen baisse… et encore plus d’utilisateurs arrivent. Au bout : un <b>monopole numérique</b>.',
+      svg: function () {
+        var cx = 170, cy = 112, rx = 104, ry = 86, B = [['Plus', 'd’utilisateurs', 0, -1], ['Plus d’offres', 'et de données', 1, 0], ['Un meilleur', 'service', 0, 1], ['Un coût moyen', 'plus bas', -1, 0]];
+        return '<svg viewBox="0 0 340 226" role="img" aria-label="Cercle des effets de réseau et des rendements croissants">' +
+          '<path class="courbe douce a-trace" pathLength="1" style="--t:2.8s" d="M' + cx + ' ' + (cy - ry) + ' A' + rx + ' ' + ry + ' 0 1 1 ' + cx + ' ' + (cy + ry) + ' A' + rx + ' ' + ry + ' 0 1 1 ' + cx + ' ' + (cy - ry) + '"/>' +
+          [0, 1, 2, 3].map(function (i) {
+            var a = (-45 + 90 * i) * Math.PI / 180, x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a), ux = -rx * Math.sin(a), uy = ry * Math.cos(a), L = Math.hypot(ux, uy); ux /= L; uy /= L;
+            var nx = uy, ny = -ux;
+            function p(k, m) { return (x + ux * k + nx * m).toFixed(1) + ' ' + (y + uy * k + ny * m).toFixed(1); }
+            return '<path class="fleche a-fondu" d="M' + p(-4, 5) + ' L' + p(3, 0) + ' L' + p(-4, -5) + '"' + d(.6 + i * .7) + '/>';
+          }).join('') +
+          B.map(function (b, i) {
+            var x = cx + rx * b[2], y = cy + ry * b[3], t = .1 + i * .7;
+            return '<rect class="boite a-pop" x="' + (x - 56) + '" y="' + (y - 19) + '" width="112" height="38" rx="8"' + d(t) + '/>' +
+              txt(x, y - 3, b[0], 'fort a-fondu', ' text-anchor="middle"' + d(t)) + txt(x, y + 11, b[1], 'petit a-fondu', ' text-anchor="middle"' + d(t));
+          }).join('') +
+          txt(cx, cy - 2, 'Position', 'grand a-fondu', ' text-anchor="middle"' + d(3)) + txt(cx, cy + 16, 'dominante', 'grand a-fondu', ' text-anchor="middle"' + d(3)) +
+          '</svg>';
+      }
+    }
+  };
+
+  // Joue un schéma quand il devient visible (une fois), ou tout de suite si l'observateur n'existe pas.
+  var vu = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.remove('anim-attente');
+      e.target.classList.add('joue');
+      vu.unobserve(e.target);
+    });
+  }, { threshold: 0.35 }) : null;
+
+  function anim(div, statique) {
+    var a = ANIMS[div.dataset.anim];
+    if (!a) return;
+    div.className = 'anim';
+    div.innerHTML = a.svg() + '<p class="anim-legende">' + a.legende + '</p>' +
+      (statique ? '' : '<button type="button" class="anim-rejouer">↻ Rejouer</button>');
+    if (statique) return;
+    div.querySelector('.anim-rejouer').addEventListener('click', function () {
+      div.classList.remove('joue');
+      void div.offsetWidth;
+      div.classList.add('joue');
+    });
+    if (vu) { div.classList.add('anim-attente', 'joue'); vu.observe(div); } else div.classList.add('joue');
+  }
+
+  // ---------- Petites scènes animées des en-têtes de matière ----------
+  var SCENES = {
+    drcv: '<rect class="sc-bulle" x="6" y="12" width="58" height="30" rx="10"/><path class="sc-bulle" d="M18 41 l-4 10 l12 -9z"/>' +
+      '<circle class="sc-point s1" cx="23" cy="27" r="3.5"/><circle class="sc-point s2" cx="35" cy="27" r="3.5"/><circle class="sc-point s3" cx="47" cy="27" r="3.5"/>' +
+      '<rect class="sc-bulle2 sc-pop" x="60" y="40" width="54" height="30" rx="10"/><path class="sc-bulle2 sc-pop" d="M100 69 l6 9 l-14 -8z"/><path class="sc-coche sc-pop" d="M76 55 l6 6 l12 -12"/>',
+    adoc: '<path class="sc-trait" d="M10 70 H110 M10 44 H110"/>' +
+      '<rect class="sc-produit sc-tombe t1" x="18" y="50" width="16" height="20" rx="2"/><rect class="sc-produit2 sc-tombe t2" x="40" y="54" width="14" height="16" rx="2"/><rect class="sc-produit sc-tombe t3" x="60" y="48" width="16" height="22" rx="2"/>' +
+      '<rect class="sc-produit2 sc-tombe t2" x="24" y="26" width="14" height="18" rx="2"/><rect class="sc-produit sc-tombe t3" x="46" y="30" width="20" height="14" rx="2"/>' +
+      '<g class="sc-etiquette"><path class="sc-fil" d="M95 8 V20"/><path class="sc-tag" d="M84 20 H106 V40 L95 48 L84 40 Z"/><text x="95" y="35" text-anchor="middle">%</text></g>',
+    management: '<rect class="sc-barre b1" x="14" y="44" width="16" height="26" rx="2"/><rect class="sc-barre b2" x="52" y="30" width="16" height="40" rx="2"/><rect class="sc-barre b3" x="90" y="16" width="16" height="54" rx="2"/>' +
+      '<circle class="sc-tete" cx="22" cy="34" r="6"/><circle class="sc-tete" cx="60" cy="20" r="6"/><circle class="sc-tete" cx="98" cy="6" r="6"/>' +
+      '<path class="sc-etoile sc-pop" d="M60 0 l2 4 4 .5 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -.5z" transform="translate(-2 -2)"/>',
+    gestion: '<rect class="sc-produit sc-tombe t1" x="12" y="52" width="22" height="18" rx="2"/><rect class="sc-produit2 sc-tombe t2" x="36" y="52" width="22" height="18" rx="2"/><rect class="sc-produit sc-tombe t3" x="24" y="34" width="22" height="18" rx="2"/>' +
+      '<path class="sc-courbe" pathLength="1" d="M66 62 L80 50 L92 56 L110 26"/><circle class="sc-fin" cx="110" cy="26" r="4"/>',
+    anglais: '<rect class="sc-bulle" x="6" y="8" width="70" height="30" rx="10"/><text class="sc-mot haut m1" x="41" y="28" text-anchor="middle">Hello</text><text class="sc-mot haut m2" x="41" y="28" text-anchor="middle">Bonjour</text>' +
+      '<rect class="sc-bulle2" x="44" y="44" width="70" height="28" rx="10"/><text class="sc-mot bas m1" x="79" y="63" text-anchor="middle">Deal?</text><text class="sc-mot bas m2" x="79" y="63" text-anchor="middle">Marché ?</text>',
+    cultureg: '<rect class="sc-bulle" x="6" y="8" width="70" height="30" rx="10"/><text class="sc-mot haut m1" x="41" y="28" text-anchor="middle">VRAI</text><text class="sc-mot haut m2" x="41" y="28" text-anchor="middle">FAUX ?</text>' +
+      '<rect class="sc-bulle2" x="44" y="44" width="70" height="28" rx="10"/><text class="sc-mot bas m1" x="79" y="63" text-anchor="middle">Truman</text><text class="sc-mot bas m2" x="79" y="63" text-anchor="middle">Show</text>',
+    cejm: '<path class="sc-courbe" pathLength="1" d="M48 26 L16 14 M72 26 L104 14 M48 52 L16 66 M72 52 L104 66"/>' +
+      '<rect class="sc-bulle2" x="46" y="8" width="28" height="62" rx="6"/><rect class="sc-bulle" x="50" y="15" width="20" height="44" rx="2"/>' +
+      '<circle class="sc-tete sc-pop" cx="14" cy="13" r="6"/><circle class="sc-etoile sc-pop" cx="106" cy="13" r="6"/><circle class="sc-etoile sc-pop" cx="14" cy="67" r="6"/><circle class="sc-tete sc-pop" cx="106" cy="67" r="6"/>'
+  };
+  function scene(id) {
+    return SCENES[id] ? '<svg class="scene" viewBox="0 0 120 80" aria-hidden="true" focusable="false">' + SCENES[id] + '</svg>' : '';
+  }
+
+  function activer(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-anim]'), function (x) { anim(x); });
+    Array.prototype.forEach.call(root.querySelectorAll('ol.etapes'), etapes);
+    Array.prototype.forEach.call(root.querySelectorAll('ol.pyramide'), pyramide);
+    Array.prototype.forEach.call(root.querySelectorAll('div.cartes'), cartes);
+    Array.prototype.forEach.call(root.querySelectorAll('div.barre'), barre);
+    Array.prototype.forEach.call(root.querySelectorAll('[data-calc]'), function (d) {
+      if (CALCS[d.dataset.calc]) CALCS[d.dataset.calc](d);
+    });
+  }
+
+  // ---------- Carte mentale d'une matière ----------
+  // Construite à partir des fiches (titre, « l'essentiel », titres h2) : elle suit le contenu sans rien saisir à la main.
+  function couper(t, max) {
+    var mots = t.split(' '), l = [], c = '';
+    mots.forEach(function (w) { if (c && (c + ' ' + w).length > max) { l.push(c); c = w; } else c = c ? c + ' ' + w : w; });
+    if (c) l.push(c);
+    if (l.length > 3) { l = l.slice(0, 3); l[2] = (l[2].length > max - 2 ? l[2].replace(/\s*\S*$/, '') : l[2]) + '…'; }
+    return l;
+  }
+  function court(f) { return f.titre.split(' : ')[0].replace(/\s*\(.*\)$/, ''); }
+  function esc2(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function carte(m, fiches) {
+    var W = 360, H = 285, cx = 180, cy = 145, n = fiches.length, R = n > 6 ? 125 : 118;
+    var noeuds = fiches.map(function (f, i) {
+      var a = (-90 + 360 / n * i) * Math.PI / 180;
+      return { f: f, x: cx + R * 1.05 * Math.cos(a), y: cy + R * .86 * Math.sin(a), l: couper(court(f), 18) };
+    });
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Carte mentale : ' + esc2(m.nom) + '">' +
+      noeuds.map(function (p, i) {
+        var mx = (cx + p.x) / 2 + (p.y - cy) * .12, my = (cy + p.y) / 2 - (p.x - cx) * .12;
+        return '<path class="courbe a-trace" pathLength="1" style="--t:.6s;--d:' + (.2 + i * .18).toFixed(2) + 's" d="M' + cx + ' ' + cy + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + '"/>';
+      }).join('') +
+      '<g class="carte-centre a-pop"><rect x="' + (cx - 58) + '" y="' + (cy - 22) + '" width="116" height="44" rx="22"/>' +
+        txt(cx, cy - 2, esc2(m.code), 'mini', ' text-anchor="middle"') + txt(cx, cy + 12, esc2(m.nom.length > 20 ? m.nom.split(' ')[0] : m.nom), 'fort', ' text-anchor="middle"') + '</g>' +
+      noeuds.map(function (p, i) {
+        var h = 14 + p.l.length * 12, t = (.5 + i * .18).toFixed(2);
+        return '<g class="carte-noeud a-pop" tabindex="0" role="button" data-i="' + i + '" aria-label="' + esc2(p.f.titre) + '"' + ' style="--d:' + t + 's">' +
+          '<rect x="' + (p.x - 56).toFixed(1) + '" y="' + (p.y - h / 2).toFixed(1) + '" width="112" height="' + h + '" rx="10"/>' +
+          p.l.map(function (s, k) { return txt(p.x.toFixed(1), (p.y - h / 2 + 18 + k * 12).toFixed(1), esc2(s), 'carte-txt', ' text-anchor="middle"'); }).join('') + '</g>';
+      }).join('') + '</svg>';
+    return '<div class="anim carte-mentale" style="--c:' + m.couleur + '">' + svg +
+      '<p class="anim-legende">Touche une fiche pour voir son essentiel et ses grandes parties.</p></div><div class="carte-detail" aria-live="polite"></div>';
+  }
+  function activerCarte(root, fiches) {
+    var bloc = root.querySelector('.carte-mentale'), detail = root.querySelector('.carte-detail');
+    if (!bloc) return;
+    function choisir(i) {
+      var f = fiches[i], ess = (R.essentiel || {})[f.id] || [], d = document.createElement('div');
+      d.innerHTML = f.contenu;
+      var parties = Array.prototype.map.call(d.querySelectorAll('h2'), function (h) { return h.textContent.trim(); }).filter(function (t) { return !/^Pour aller plus loin/.test(t); });
+      Array.prototype.forEach.call(bloc.querySelectorAll('.carte-noeud'), function (g) { g.classList.toggle('actif', +g.dataset.i === i); g.setAttribute('aria-pressed', +g.dataset.i === i); });
+      detail.innerHTML = '<h2><a href="#/' + f.matiere + '/' + f.id + '">' + esc2(f.titre) + ' ›</a></h2>' +
+        (ess.length ? '<ul class="carte-ess">' + ess.map(function (e) { return '<li>' + esc2(e) + '</li>'; }).join('') + '</ul>' : '<p>' + esc2(f.resume || '') + '</p>') +
+        (parties.length ? '<p class="carte-parties">' + parties.map(function (p) { return '<span>' + esc2(p) + '</span>'; }).join('') + '</p>' : '');
+    }
+    bloc.addEventListener('click', function (e) { var g = e.target.closest('.carte-noeud'); if (g) choisir(+g.dataset.i); });
+    bloc.addEventListener('keydown', function (e) {
+      var g = e.target.closest('.carte-noeud'); if (!g || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault(); choisir(+g.dataset.i);
+    });
+    choisir(0);
+    if (vu) { bloc.classList.add('anim-attente', 'joue'); vu.observe(bloc); } else bloc.classList.add('joue');
+  }
+
+  return { activer: activer, qcm: qcm, imprimer: imprimer, scene: scene, carte: carte, activerCarte: activerCarte };
+})();
+;
+
+// ===== app.js =====
+(function () {
+  'use strict';
+
+  var app = document.getElementById('app');
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function matiere(id) { return R.matieres.filter(function (m) { return m.id === id; })[0]; }
+  function fichesDe(id) { return R.fiches.filter(function (f) { return f.matiere === id; }); }
+  function visuelsDe(id) { return R.visuels.filter(function (v) { return v.matiere === id; }); }
+  function dateFr(d) {
+    if (!d) return '';
+    var p = d.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+  }
+  function pluriel(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
+
+  // Texte brut d'une fiche, lisible (listes, tableaux) : sert à la recherche et à la question posée à Claude.
+  function enTexte(html) {
+    var d = document.createElement('div');
+    d.innerHTML = html;
+    var out = '';
+    (function parcourir(n) {
+      if (n.nodeType === 3) { out += n.nodeValue.replace(/\s+/g, ' '); return; }
+      if (n.nodeType !== 1) return;
+      var t = n.tagName;
+      if (t === 'H2' || t === 'H3') out += '\n\n## ';
+      else if (t === 'LI') out += '\n- ';
+      else if (t === 'TR') out += '\n';
+      else if (t === 'TD' || t === 'TH') out += ' | ';
+      else if (t === 'BR') out += '\n';
+      else if (/^(P|DIV|TABLE|UL|OL)$/.test(t)) out += '\n';
+      Array.prototype.forEach.call(n.childNodes, parcourir);
+      if (n.className === 'cartes' || (n.parentNode && n.parentNode.className === 'cartes')) out += '\n';
+    })(d);
+    return out.replace(/[ \t]+\n/g, '\n').replace(/\n[ \t]+/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  var texteCache = {};
+  function texteFiche(f) { return texteCache[f.id] || (texteCache[f.id] = enTexte(f.contenu)); }
+
+  // ---------- Pages ----------
+
+  // Icônes dessinées des matières (traits, couleur de la matière) : dans icones.js.
+  function icone(id) { return Icone(id, 'carte-ico'); }
+
+  function accueil() {
+    document.title = 'Révisions BTS MCO';
+    var cartes = R.matieres.slice().sort(function (a, b) { return parseInt(a.code.slice(1), 10) - parseInt(b.code.slice(1), 10); }).map(function (m) {
+      var nf = fichesDe(m.id).length, nv = visuelsDe(m.id).length;
+      return '<a class="carte-matiere" href="#/' + m.id + '" style="--c:' + m.couleur + '">' +
+        icone(m.id) +
+        '<span class="code">' + esc(m.code) + '</span>' +
+        '<span class="nom">' + esc(m.nom) + '</span>' +
+        '<span class="long">' + esc(m.long) + '</span>' +
+        '<span class="compte">' + pluriel(nf, 'fiche') + (nv ? ' · ' + pluriel(nv, 'visuel') : '') + '</span>' +
+        Jeu.progression(fichesDe(m.id)) +
+        '</a>';
+    }).join('');
+
+    function lien(href, ico, titre, txt, cls) {
+      return '<a class="' + (cls || 'lien-profil') + '" href="' + href + '"><span class="ico">' + Icone(ico) + '</span><span><b>' + titre + '</b><span>' + txt + '</span></span></a>';
+    }
+    // Accueil simplifié : chercher, ouvrir une matière, puis la journée, puis les outils rangés en trois groupes.
+    app.innerHTML =
+      '<div class="recherche"><input id="q" type="search" placeholder="Chercher une notion, un cas, une formule" aria-label="Chercher dans les fiches, les cas et les formules" autocomplete="off"></div>' +
+      '<div id="resultats"></div>' +
+      '<h2 class="titre-section">Mes matières</h2>' +
+      '<div class="grille-matieres">' + cartes + '</div>' +
+      '<h2 class="titre-section">Aujourd’hui</h2>' +
+      Jeu.hero() +
+      '<h2 class="titre-section">Préparer l’examen</h2>' +
+      '<div class="raccourcis">' +
+        lien('#/pret', 'cible', 'Suis-je prêt ?', 'Épreuve par épreuve : jours restants, points faibles') +
+        lien('#/planning', 'calendrier', 'Mon planning', 'Dates d’examen et programme du jour') +
+        lien('#/cas', 'dossier', 'Sujets et études de cas', 'Sujets corrigés avec barème, annales') +
+        lien('#/oral', 'micro', 'Simulateur d’oral', 'E5 et E6 avec Claude, ou oral blanc chronométré') +
+        lien('#/methodo', 'boussole', 'Méthodologie', 'Écrits, oraux, calculs, pièges, jour J') +
+      '</div>' +
+      '<h2 class="titre-section">Réviser autrement</h2>' +
+      '<div class="raccourcis">' +
+        lien('#/express', 'chrono', 'L’essentiel en 1 minute', 'Les 3 points clés de chaque fiche') +
+        lien('#/ecoute', 'casque', 'Écouter les fiches', 'Voix naturelle, pour le bus ou en marchant') +
+        lien('#/calculs', 'calculatrice', 'Calculs à l’infini', 'Marge, Wilson, cadencier, paie… corrigés') +
+        lien('#/lexique', 'bibliotheque', 'Lexique', 'Toutes les notions de A à Z') +
+        (R.formules ? lien('#/formules', 'calculatrice', 'Formules à retenir', 'Tous les calculs d’examen sur une page') : '') +
+        lien('#/carnet', 'carnet', 'Mon carnet', 'Mes favoris et mes notes') +
+      '</div>' +
+      '<h2 class="titre-section">Jouer</h2>' +
+      '<div class="raccourcis">' +
+        lien('#/defi', 'eclair', 'Défi éclair', '10 questions chrono, à envoyer à un ami', 'lien-defi') +
+        lien('#/duel', 'epees', 'Duel', 'À deux sur le même téléphone') +
+        lien('#/profil', 'medaille', 'Mon profil', 'Niveau, badges et records') +
+      '</div>' +
+      '<p class="astuce">Cartes mémo, ordre, textes à trous, memory, chasse à l’erreur, boss et examen blanc : onglet <b>S’entraîner</b> de chaque matière.</p>' +
+      '<div id="installer"></div>';
+    afficherInstallation($('#installer'));
+    if (typeof Jeux !== 'undefined') Jeux.magasin($('#hero-magasin'), true);
+    Carnet.decorerAccueil(app); // compte à rebours et favoris
+    Bonus.decorerAccueil(app); // défi de la semaine
+
+    var q = $('#q');
+    q.addEventListener('input', function () { chercher(q.value.trim()); });
+  }
+
+  // Recherche sans tenir compte des majuscules ni des accents (« elasticite » trouve « élasticité »).
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' '); }
+  var indexRecherche = null;
+  function index() {
+    if (indexRecherche) return indexRecherche;
+    indexRecherche = {
+      cas: (R.cas || []).map(function (c) {
+        return { c: c, t: norm(c.titre + ' ' + c.resume + ' ' + enTexte(c.contexte + (c.annexes || '') + c.questions.map(function (x) { return '<p>' + x.q + '</p>' + x.corrige; }).join(''))) };
+      }),
+      lexique: typeof Carnet !== 'undefined' ? Carnet.entreesLexique().map(function (x) { return { x: x, t: norm(x.terme + ' ' + x.def) }; }) : [],
+      formules: R.formules ? norm(enTexte(R.formules)) : ''
+    };
+    return indexRecherche;
+  }
+
+  function chercher(brut) {
+    var out = $('#resultats'), q = norm(brut);
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var ix = index();
+    var fiches = R.fiches.filter(function (f) { return norm(f.titre + ' ' + (f.resume || '') + ' ' + texteFiche(f)).indexOf(q) >= 0; });
+    var cas = ix.cas.filter(function (x) { return x.t.indexOf(q) >= 0; });
+    var lex = ix.lexique.filter(function (x) { return x.t.indexOf(q) >= 0; }).slice(0, 6);
+    var formules = ix.formules.indexOf(q) >= 0;
+    var html = '';
+    if (fiches.length) html += '<h3 class="res-titre">Fiches</h3><div class="liste-fiches">' + fiches.map(carteFiche).join('') + '</div>';
+    if (lex.length) html += '<h3 class="res-titre">Lexique</h3><div class="res-lexique">' + lex.map(function (x) {
+      var e = x.x;
+      return '<a class="lex-entree" href="' + (e.f ? '#/' + e.f.matiere + '/' + e.f.id : '#/lexique') + '"><b>' + esc(e.terme) + '</b><span>' + esc(e.def) + '</span></a>';
+    }).join('') + '</div>';
+    if (cas.length) html += '<h3 class="res-titre">Études de cas</h3><div class="liste-fiches">' + cas.map(function (x) {
+      var m = matiere(x.c.matiere);
+      return '<a class="carte-fiche" href="#/cas/' + x.c.id + '" style="--c:' + m.couleur + '"><span class="tag">' + Icone('dossier') + ' ' + esc(m.nom) + '</span><span class="titre">' + esc(x.c.titre) + '</span><span class="resume">' + esc(x.c.resume) + '</span></a>';
+    }).join('') + '</div>';
+    if (formules) html += '<h3 class="res-titre">Formules</h3><a class="lien-formules" href="#/formules"><b>Formules à retenir</b><span>« ' + esc(brut) + ' » apparaît dans les calculs d’examen ›</span></a>';
+    out.innerHTML = html || '<p class="vide">Rien ne contient « ' + esc(brut) + ' » (fiches, lexique, études de cas, formules).</p>';
+  }
+
+  function carteFiche(f) {
+    var m = matiere(f.matiere);
+    return '<a class="carte-fiche" href="#/' + f.matiere + '/' + f.id + '" style="--c:' + m.couleur + '">' +
+      '<span class="tag">' + esc(m.nom) + '</span>' +
+      '<span class="titre">' + esc(f.titre) + '</span>' +
+      (f.resume ? '<span class="resume">' + esc(f.resume) + '</span>' : '') +
+      '<span class="carte-jeu">' + Jeu.etoiles(f.id) + '</span>' +
+      '</a>';
+  }
+
+  function pageMatiere(m, onglet) {
+    document.title = m.nom + ' · Révisions BTS MCO';
+    var fiches = fichesDe(m.id), visuels = visuelsDe(m.id);
+
+    var corps;
+    // Une matière qui a des contenus de 1re année : deux parties, « Année 2 » (cette année) puis « Année 1 ».
+    function parAnnee(liste, rendu) {
+      var a1 = liste.filter(function (x) { return x.annee === 1; }), a2 = liste.filter(function (x) { return x.annee !== 1; });
+      if (!a1.length) return rendu(liste);
+      return (a2.length ? '<h2 class="annee-titre"><b>Année 2</b><span>cette année</span></h2>' + rendu(a2) : '') +
+        '<h2 class="annee-titre"><b>Année 1</b><span>l’an dernier</span></h2>' + rendu(a1);
+    }
+    if (onglet === 'visuels') {
+      // Regroupés par document d'origine, dans l'ordre d'ajout.
+      corps = visuels.length
+        ? parAnnee(visuels, function (items) {
+            var groupes = [];
+            items.forEach(function (v) {
+              var g = groupes.filter(function (x) { return x.nom === (v.groupe || ''); })[0];
+              if (!g) groupes.push(g = { nom: v.groupe || '', pdf: v.pdf, items: [] });
+              g.items.push(v);
+            });
+            return groupes.map(function (g) {
+              return (g.nom ? '<div class="groupe-visuels"><h2>' + esc(g.nom) + '</h2>' +
+                  liensPdf(g.pdf) + '</div>' : '') +
+                lecteur(g.items);
+            }).join('');
+          })
+        : '<p class="vide">Pas encore de visuel pour cette matière.</p>';
+      // QCM de fin : questions de toutes les fiches de la matière, mélangées.
+      if (Jeu.questionsMatiere(m.id).length) corps += '<div id="qcm"></div>';
+    } else if (onglet === 'entrainement') {
+      corps = Activites.hub(m);
+    } else if (onglet === 'carte') {
+      corps = fiches.length ? Composants.carte(m, fiches) : '<p class="vide">Pas encore de fiche pour cette matière.</p>';
+    } else {
+      // Affichage au choix : liste (titre + résumé) ou carrés en grille pour en voir plus d'un coup.
+      var vue = 'liste';
+      try { vue = localStorage.getItem('vueFiches') || 'liste'; } catch (e) {}
+      corps = fiches.length
+        ? '<div class="choix-vue" role="group" aria-label="Affichage des fiches">' +
+            '<button type="button" data-vue="liste"' + (vue === 'liste' ? ' class="actif" aria-pressed="true"' : ' aria-pressed="false"') + '>☰ Liste</button>' +
+            '<button type="button" data-vue="carres"' + (vue === 'carres' ? ' class="actif" aria-pressed="true"' : ' aria-pressed="false"') + '>▦ Carrés</button>' +
+          '</div>' +
+          parAnnee(fiches, function (l) {
+            function bloc(x) { return '<div class="liste-fiches' + (vue === 'carres' ? ' carres' : '') + '">' + x.map(carteFiche).join('') + '</div>'; }
+            // Fiches classées par sous-matière (CEJM : économie, droit, management), si elles en ont une.
+            if (!l.some(function (f) { return f.sous; })) return bloc(l);
+            var ordre = ['Économie', 'Droit', 'Management'];
+            var noms = l.map(function (f) { return f.sous || 'Autres'; }).filter(function (n, i, a) { return a.indexOf(n) === i; });
+            noms.sort(function (a, b) { var ia = ordre.indexOf(a), ib = ordre.indexOf(b); return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib); });
+            return noms.map(function (n) {
+              return '<h3 class="sous-titre">' + esc(n) + '</h3>' + bloc(l.filter(function (f) { return (f.sous || 'Autres') === n; }));
+            }).join('');
+          })
+        : '<p class="vide">Pas encore de fiche pour cette matière.</p>';
+    }
+
+    app.innerHTML =
+      '<nav class="fil"><a href="#/">Matières</a> › ' + esc(m.nom) + '</nav>' +
+      '<header class="entete-matiere" style="--c:' + m.couleur + '"><div>' +
+        '<span class="code">' + esc(m.code) + '</span>' +
+        '<h1>' + esc(m.nom) + '</h1><p>' + esc(m.long) + '</p>' +
+      '</div>' + Composants.scene(m.id) + '</header>' +
+      '<div class="onglets" style="--c:' + m.couleur + '">' +
+        '<a href="#/' + m.id + '"' + (onglet === 'fiches' ? ' class="actif"' : '') + '>Fiches (' + fiches.length + ')</a>' +
+        '<a href="#/' + m.id + '/visuels"' + (onglet === 'visuels' ? ' class="actif"' : '') + '>Visuels (' + visuels.length + ')</a>' +
+        '<a href="#/' + m.id + '/carte"' + (onglet === 'carte' ? ' class="actif"' : '') + '>Carte<span class="o-long"> mentale</span></a>' +
+        '<a href="#/' + m.id + '/entrainement"' + (onglet === 'entrainement' ? ' class="actif"' : '') + '>S’entraîner</a>' +
+      '</div>' + corps;
+    activerLecteurs();
+    var ong = $('.onglets'), oa = ong && ong.querySelector('a.actif');
+    if (oa && ong.scrollWidth > ong.clientWidth) ong.scrollLeft = oa.offsetLeft - ong.offsetLeft - 16;
+    if (onglet === 'carte') Composants.activerCarte(app, fiches);
+    Array.prototype.forEach.call(app.querySelectorAll('.choix-vue button'), function (b) {
+      b.addEventListener('click', function () {
+        var v = b.dataset.vue;
+        try { localStorage.setItem('vueFiches', v); } catch (e) {}
+        Array.prototype.forEach.call(app.querySelectorAll('.choix-vue button'), function (x) {
+          x.classList.toggle('actif', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        Array.prototype.forEach.call(app.querySelectorAll('.liste-fiches'), function (l) { l.classList.toggle('carres', v === 'carres'); });
+      });
+    });
+    if ($('#qcm')) Composants.qcm($('#qcm'), Jeu.questionsMatiere(m.id), 8, 'matiere:' + m.id);
+  }
+
+  function liensPdf(pdf) {
+    if (!pdf) return '';
+    var liste = typeof pdf === 'string' ? [['PDF', pdf]] : pdf;
+    return '<span class="pdfs">' + liste.map(function (p) {
+      return '<a class="pdf" href="' + esc(p[1]) + '" target="_blank" rel="noopener">' + esc(p[0]) + ' ↓</a>';
+    }).join('') + '</span>';
+  }
+
+  // ---------- Lecteur de diapos (défilement horizontal, comme un diaporama) ----------
+
+  var lecteurs = [];
+  function lecteur(items) {
+    var k = lecteurs.push(items) - 1;
+    return '<div class="lecteur" tabindex="0" data-k="' + k + '" aria-label="Diaporama, flèches gauche et droite pour défiler">' +
+      '<div class="lecteur-scene">' +
+        '<div class="lecteur-piste">' + items.map(function (v, i) {
+          return '<figure class="diapo"><img src="' + esc(v.src) + '" alt="' + esc(v.legende || '') + '" decoding="async" draggable="false"' + (i > 1 ? ' loading="lazy"' : '') + '></figure>';
+        }).join('') + '</div>' +
+        '<button class="lecteur-nav prec" type="button" data-pas="-1" aria-label="Diapo précédente">‹</button>' +
+        '<button class="lecteur-nav suiv" type="button" data-pas="1" aria-label="Diapo suivante">›</button>' +
+      '</div>' +
+      '<div class="lecteur-barre"><span class="lecteur-legende"></span><span class="lecteur-compteur"></span>' +
+        '<button class="lecteur-plein" type="button">' + Icone('agrandir') + ' Plein écran</button></div>' +
+      (items.length > 1 ? '<div class="lecteur-miniatures">' + items.map(function (v, i) {
+          return '<button type="button" data-i="' + i + '" aria-label="' + esc(v.legende || 'Diapo ' + (i + 1)) + '">' +
+            '<img src="' + esc(v.mini || v.src) + '" alt="" loading="lazy" decoding="async"><span>' + (i + 1) + '</span></button>';
+        }).join('') + '</div>' : '') +
+      '</div>';
+  }
+
+  function activerLecteurs() {
+    Array.prototype.forEach.call(app.querySelectorAll('.lecteur'), function (L) {
+      var items = lecteurs[+L.dataset.k];
+      var piste = $('.lecteur-piste', L), minis = $('.lecteur-miniatures', L), cur = -1;
+      var imgs = piste.querySelectorAll('img'), cible = null, cadre = 0;
+      function index() { return Math.round(piste.scrollLeft / piste.clientWidth) || 0; }
+      function aller(i) {
+        i = Math.max(0, Math.min(items.length - 1, i));
+        cible = i; // pendant l'animation, on ne recalcule pas la diapo à chaque pixel
+        piste.scrollTo({ left: i * piste.clientWidth, behavior: 'smooth' });
+        maj(i);
+      }
+      // Charge à l'avance les diapos voisines pour qu'elles soient prêtes quand on arrive dessus.
+      function precharger(i) {
+        for (var j = i - 1; j <= i + 2; j++) if (imgs[j] && imgs[j].loading === 'lazy') imgs[j].loading = 'eager';
+      }
+      function maj(i) {
+        if (i === cur) return;
+        cur = i;
+        L.dataset.cur = i;
+        $('.lecteur-legende', L).textContent = items[i].legende || '';
+        $('.lecteur-compteur', L).textContent = (i + 1) + ' / ' + items.length;
+        $('.prec', L).disabled = i === 0;
+        $('.suiv', L).disabled = i === items.length - 1;
+        precharger(i);
+        if (minis) {
+          Array.prototype.forEach.call(minis.children, function (b, j) { b.classList.toggle('active', j === i); });
+          var b = minis.children[i];
+          minis.scrollTo({ left: b.offsetLeft - (minis.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+        }
+      }
+      // Au doigt, le compteur suit en direct (une fois par image affichée).
+      piste.addEventListener('scroll', function () {
+        if (cadre) return;
+        cadre = requestAnimationFrame(function () {
+          cadre = 0;
+          if (cible !== null) {
+            if (Math.abs(piste.scrollLeft - cible * piste.clientWidth) < 2) cible = null;
+            return;
+          }
+          maj(index());
+        });
+      }, { passive: true });
+      piste.addEventListener('scrollend', function () { cible = null; maj(index()); });
+      piste.addEventListener('touchstart', function () { cible = null; }, { passive: true });
+
+      // À la souris : on attrape la diapo et on la fait glisser, comme sur Canva.
+      var drag = null;
+      piste.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        drag = { x: e.clientX, left: piste.scrollLeft, bouge: false };
+        piste.setPointerCapture(e.pointerId);
+      });
+      piste.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        var dx = e.clientX - drag.x;
+        if (!drag.bouge && Math.abs(dx) > 4) { drag.bouge = true; piste.classList.add('glisse'); }
+        if (drag.bouge) piste.scrollLeft = drag.left - dx;
+      });
+      function lacher(e) {
+        if (!drag) return;
+        var dx = e.clientX - drag.x, depart = Math.round(drag.left / piste.clientWidth);
+        piste.classList.remove('glisse');
+        if (drag.bouge) aller(Math.abs(dx) > piste.clientWidth * 0.12 ? depart + (dx < 0 ? 1 : -1) : depart);
+        drag = null;
+      }
+      piste.addEventListener('pointerup', lacher);
+      piste.addEventListener('pointercancel', lacher);
+
+      L.addEventListener('click', function (e) {
+        var n = e.target.closest('[data-pas]'), m = e.target.closest('[data-i]');
+        if (n) aller(cur + +n.dataset.pas);
+        else if (m) aller(+m.dataset.i);
+        else if (e.target.closest('.lecteur-plein')) pleinEcran(L, items, cur);
+      });
+      L.addEventListener('keydown', function (e) {
+        if (!lb.hidden) return; // la visionneuse ouverte a la main sur les flèches
+        if (e.key === 'ArrowRight') { aller(cur + 1); e.preventDefault(); }
+        else if (e.key === 'ArrowLeft') { aller(cur - 1); e.preventDefault(); }
+      });
+      maj(0);
+    });
+  }
+  // Rotation du téléphone, plein écran : rester sur la même diapo. On ignore les changements de hauteur seuls
+  // (barre d'adresse du téléphone qui apparaît ou disparaît), qui feraient sauter le diaporama pendant un glissé.
+  var largeur = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === largeur && !document.fullscreenElement) return;
+    largeur = window.innerWidth;
+    Array.prototype.forEach.call(document.querySelectorAll('.lecteur'), function (L) {
+      var p = $('.lecteur-piste', L);
+      p.scrollLeft = (+L.dataset.cur || 0) * p.clientWidth;
+    });
+  });
+
+  function pleinEcran(L, items, i) {
+    if (L.requestFullscreen && document.fullscreenEnabled) {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else L.requestFullscreen().then(function () { $('.lecteur-piste', L).scrollLeft = i * $('.lecteur-piste', L).clientWidth; });
+    } else {
+      ouvrirVisionneuse(items, i); // iPhone : pas de plein écran sur un élément, on prend la visionneuse
+    }
+  }
+
+  // ---------- Poser une question à Claude ----------
+  // Ouvre claude.ai dans un nouvel onglet avec la fiche et la question déjà écrites : aucune clé d'API sur le site.
+
+  var MAX_URL = 7000; // au-delà, certains navigateurs ou serveurs refusent l'adresse
+
+  function boiteClaude() {
+    return '<section class="ia">' +
+      '<label class="ia-titre" for="iaQ">Une question sur cette fiche ?</label>' +
+      '<textarea id="iaQ" rows="2" placeholder="Ex. Tu peux me réexpliquer avec un exemple concret ?"></textarea>' +
+      '<div class="ia-actions"><button type="button" class="ia-btn">Demander à Claude ↗</button>' +
+      '<span class="ia-note">Claude s’ouvre dans un nouvel onglet avec la fiche. Il faut être connecté à ton compte.</span></div>' +
+      '</section>';
+  }
+
+  function activerClaude(titre, contexte, texte) {
+    var zone = $('#iaQ'), btn = $('.ia-btn');
+    if (!zone) return;
+    function envoyer() {
+      var question = zone.value.trim();
+      if (!question) { zone.focus(); zone.classList.add('ia-vide'); return; }
+      zone.classList.remove('ia-vide');
+      var corps = texte, url;
+      // On raccourcit la fiche jusqu'à ce que l'adresse passe.
+      for (var n = 0; n < 12; n++) {
+        url = 'https://claude.ai/new?q=' + encodeURIComponent(
+          'Je révise le BTS MCO (2e année). ' + contexte + '\n' +
+          'Voici ma fiche de révision « ' + titre + ' » :\n\n' + corps + '\n\n' +
+          'Réponds en français, simplement et brièvement, en t’appuyant sur cette fiche. ' +
+          'Si tu ajoutes une notion qui n’y est pas, dis-le.\n\nMa question : ' + question);
+        if (url.length <= MAX_URL) break;
+        corps = corps.slice(0, Math.floor(corps.length * 0.75)).replace(/\s+\S*$/, '') + ' […]';
+      }
+      window.open(url, '_blank', 'noopener');
+    }
+    btn.addEventListener('click', envoyer);
+    zone.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); envoyer(); }
+    });
+  }
+
+  // Une fiche compte comme « lue » quand on arrive à son QCM (donc à la fin du contenu).
+  var lecture = null;
+  function surveillerLecture(id) {
+    var cible = $('#qcm') || $('.suite');
+    if (!cible || !('IntersectionObserver' in window)) return;
+    lecture = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { Jeu.ficheLue(id); lecture.disconnect(); lecture = null; }
+    });
+    lecture.observe(cible);
+  }
+
+  function pageFiche(m, f) {
+    document.title = f.titre + ' · Révisions BTS MCO';
+    var liste = fichesDe(m.id), i = liste.indexOf(f);
+    var prec = liste[i - 1], suiv = liste[i + 1];
+    var visuels = R.visuels.filter(function (v) { return v.matiere === m.id && v.fiche === f.id; });
+
+    app.innerHTML =
+      '<nav class="fil"><a href="#/">Matières</a> › <a href="#/' + m.id + '">' + esc(m.nom) + '</a></nav>' +
+      '<article class="fiche" style="--c:' + m.couleur + '">' +
+        '<h1>' + esc(f.titre) + '</h1>' +
+        '<p class="meta">' + (f.date ? dateFr(f.date) + ' · ' : '') + '<button type="button" class="imprimer-btn">' + Icone('imprimante') + ' Imprimer / PDF</button></p>' +
+        Activites.encadreEssentiel(f) +
+        Bonus.lecteurFiche(f) +
+        '<div class="contenu">' + f.contenu + '</div>' +
+        (visuels.length ? '<h2>Les diapos de la fiche</h2>' + lecteur(visuels) : '') +
+      '</article>' +
+      (Jeu.questionsDe(f.id).length ? '<div id="qcm"></div>' : '') +
+      boiteClaude() +
+      '<nav class="suite">' +
+        (prec ? '<a href="#/' + m.id + '/' + prec.id + '">‹ ' + esc(prec.titre) + '</a>' : '<span></span>') +
+        (suiv ? '<a href="#/' + m.id + '/' + suiv.id + '">' + esc(suiv.titre) + ' ›</a>' : '<span></span>') +
+      '</nav>';
+    preparerContenu();
+    activerLecteurs();
+    $('.imprimer-btn').addEventListener('click', function () {
+      Composants.imprimer(esc(f.titre), esc(m.code + ' · ' + m.nom) + (f.date ? ' · ' + dateFr(f.date) : ''), Activites.encadreEssentiel(f) + f.contenu);
+    });
+    if ($('#qcm')) Composants.qcm($('#qcm'), Jeu.questionsDe(f.id), 5, 'fiche:' + f.id);
+    surveillerLecture(f.id);
+    activerClaude(f.titre, 'Matière : ' + m.code + ' ' + m.long + '.', texteFiche(f));
+    Carnet.decorerFiche(app, m, f); // favori ☆ et bloc « Mes notes »
+    Bonus.activerLecteur(app, f); // lecture audio de la fiche
+  }
+
+  // Les tableaux larges défilent dans leur cadre plutôt que la page entière,
+  // puis les composants interactifs (étapes, cartes, calculatrices…) sont activés.
+  function preparerContenu() {
+    Array.prototype.forEach.call(app.querySelectorAll('.contenu table'), function (t) {
+      var w = document.createElement('div');
+      w.className = 'table-wrap';
+      t.parentNode.insertBefore(w, t);
+      w.appendChild(t);
+    });
+    Composants.activer(app);
+  }
+
+  function pageFormules() {
+    document.title = 'Formules à retenir · Révisions BTS MCO';
+    app.innerHTML =
+      '<nav class="fil"><a href="#/">Matières</a> › Formules</nav>' +
+      '<article class="fiche" style="--c:var(--rouille)"><h1>Formules à retenir</h1>' +
+      '<p class="meta"><button type="button" class="imprimer-btn">' + Icone('imprimante') + ' Imprimer / PDF</button></p>' +
+      '<div class="contenu">' + R.formules + '</div></article>' +
+      boiteClaude();
+    $('.imprimer-btn').addEventListener('click', function () { Composants.imprimer('Formules à retenir', 'Avec les corrections', R.formules); });
+    preparerContenu();
+    activerClaude('Formules à retenir', 'Ce sont les formules de calcul pour l’examen.', enTexte(R.formules));
+    Array.prototype.forEach.call(app.querySelectorAll('details.correction'), function (d, i) {
+      d.addEventListener('toggle', function () { if (d.open) Jeu.correction(i); });
+    });
+  }
+
+  function introuvable() {
+    app.innerHTML = '<p class="vide">Page introuvable. <a href="#/">Retour aux matières</a></p>';
+  }
+
+  // ---------- Routage : #/matiere, #/matiere/visuels, #/matiere/fiche ----------
+
+  function route() {
+    var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    lecteurs = [];
+    Jeu.quitter(); // arrête le chrono du Défi éclair si on quitte la page
+    Activites.quitterTout(); // chronos de l'examen, du duel… et raccourcis clavier des jeux
+    if (lecture) { lecture.disconnect(); lecture = null; }
+    lb.hidden = true; // bouton retour du téléphone : on ne garde pas la visionneuse ouverte
+    if (document.fullscreenElement) document.exitFullscreen();
+    if (!parts.length) accueil();
+    else if (parts[0] === 'formules' && R.formules) pageFormules();
+    else if (parts[0] === 'defi') {
+      // #/defi/<graine>/<score>/<prénom> : défi envoyé par un ami
+      var adv = parts.length >= 4 && /^\d+$/.test(parts[1]) && /^\d+$/.test(parts[2])
+        ? { graine: +parts[1], score: +parts[2], nom: (function () { try { return decodeURIComponent(parts[3]).slice(0, 16); } catch (e) { return 'Un ami'; } })() }
+        : null;
+      Jeu.pageDefi(app, adv);
+    }
+    else if (parts[0] === 'profil') Jeu.pageProfil(app);
+    else if (parts[0] === 'revoir') Jeu.pageRevoir(app);
+    else if (parts[0] === 'express') Activites.pageExpress(app);
+    else if (Activites.pageGlobale(parts[0])) Activites.pageGlobale(parts[0])(app);
+    else {
+      var m = matiere(parts[0]);
+      var pages = { cartes: Activites.pageCartes, ordre: Activites.pageOrdre, trous: Activites.pageTrous, examen: Activites.pageExamen };
+      if (!m) introuvable();
+      else if (!parts[1]) pageMatiere(m, 'fiches');
+      else if (parts[1] === 'visuels' || parts[1] === 'entrainement' || parts[1] === 'carte') pageMatiere(m, parts[1]);
+      else if (Activites.page(parts[1])) Activites.page(parts[1])(app, m);
+      else if (pages[parts[1]]) pages[parts[1]](app, m);
+      else {
+        var f = fichesDe(m.id).filter(function (x) { return x.id === parts[1]; })[0];
+        if (f) pageFiche(m, f); else introuvable();
+      }
+    }
+    // Retour en arrière : on retrouve l'endroit où l'on était dans la page ; nouvelle page : en haut.
+    var st = history.state, y = st && st.k && positions[st.k];
+    if (!st || !st.k) { try { history.replaceState({ k: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) }, ''); } catch (e) {} }
+    if (y) {
+      Ambiance.entree(app, true);
+      window.scrollTo(0, y);
+      setTimeout(function () { if (Math.abs(window.scrollY - y) > 4) window.scrollTo(0, y); }, 250); // après le chargement des images
+    } else {
+      window.scrollTo(0, 0);
+      Ambiance.entree(app);
+    }
+    if (!parts.length) Ambiance.compteurXP();
+    navActive(parts[0] || '');
+  }
+
+  // Position de défilement de chaque entrée de l'historique (gardée pendant la session).
+  var positions = {};
+  try { positions = JSON.parse(sessionStorage.getItem('positions')) || {}; } catch (e) {}
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var minuteurPos = null;
+  window.addEventListener('scroll', function () {
+    if (minuteurPos) return;
+    minuteurPos = setTimeout(function () {
+      minuteurPos = null;
+      var st = history.state;
+      if (!st || !st.k) return;
+      positions[st.k] = Math.round(window.scrollY);
+      try { sessionStorage.setItem('positions', JSON.stringify(positions)); } catch (e) {}
+    }, 150);
+  }, { passive: true });
+
+  // Barre de navigation en bas de l'écran (téléphone) : les pages qu'on ouvre le plus.
+  var barre = document.createElement('nav');
+  barre.className = 'barre-nav';
+  barre.setAttribute('aria-label', 'Navigation principale');
+  barre.innerHTML = [['', 'maison', 'Accueil'], ['pret', 'cible', 'Prêt ?'], ['cas', 'dossier', 'Sujets'], ['ecoute', 'casque', 'Écouter'], ['profil', 'medaille', 'Profil']].map(function (x) {
+    return '<a href="#/' + x[0] + '" data-nav="' + x[0] + '">' + Icone(x[1]) + '<span>' + x[2] + '</span></a>';
+  }).join('');
+  document.body.appendChild(barre);
+  document.body.classList.add('avec-barre-nav');
+  function navActive(p) {
+    Array.prototype.forEach.call(barre.querySelectorAll('a'), function (a) {
+      var actif = a.dataset.nav === p;
+      a.classList.toggle('actif', actif);
+      if (actif) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  // ---------- Visionneuse d'images ----------
+
+  // Plein écran de secours (iPhone) : flèches, clavier et glisser du doigt.
+  var lb = document.getElementById('lightbox'), lbListe = [], lbI = 0;
+  function lbMontrer(i) {
+    lbI = (i + lbListe.length) % lbListe.length;
+    var v = lbListe[lbI];
+    $('img', lb).src = v.src;
+    $('img', lb).alt = v.legende || '';
+    $('.lb-caption', lb).textContent = (v.legende || '') + (lbListe.length > 1 ? '  ·  ' + (lbI + 1) + '/' + lbListe.length : '');
+    lb.classList.toggle('seule', lbListe.length < 2);
+  }
+  function ouvrirVisionneuse(items, i) {
+    lbListe = items;
+    lbMontrer(i);
+    lb.hidden = false;
+  }
+  lb.addEventListener('click', function (e) {
+    var nav = e.target.closest('[data-pas]');
+    if (nav) lbMontrer(lbI + +nav.dataset.pas);
+    else if (e.target.tagName !== 'IMG') lb.hidden = true;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') lb.hidden = true;
+    else if (e.key === 'ArrowRight') lbMontrer(lbI + 1);
+    else if (e.key === 'ArrowLeft') lbMontrer(lbI - 1);
+  });
+  var x0 = null;
+  lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) lbMontrer(lbI + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+
+  // ---------- Thème clair / sombre (le thème enregistré est déjà appliqué dans le <head>) ----------
+
+  var root = document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var sombre = root.dataset.theme
+      ? root.dataset.theme === 'dark'
+      : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = sombre ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+
+  // ---------- Application installable et hors-ligne ----------
+
+  var invite = null; // proposition d'installation de Chrome / Edge / Android
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    invite = e;
+    var c = $('#installer');
+    if (c) afficherInstallation(c);
+  });
+  window.addEventListener('appinstalled', function () { invite = null; Jeu.toast('Application installée', 'grand'); });
+
+  function installee() {
+    return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  }
+  function afficherInstallation(c) {
+    if (!c) return;
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var html = '<section class="installer"><div class="installer-ico">' + Icone('telephone') + '</div><div class="installer-txt">';
+    if (installee()) {
+      html += '<b>Application installée</b><span>Tu peux aussi télécharger les visuels pour réviser sans réseau.</span>';
+    } else if (invite) {
+      html += '<b>Installer l’application</b><span>Sur ton écran d’accueil, comme une vraie appli, et disponible sans réseau.</span>' +
+        '<button type="button" class="installer-btn" data-installer>Installer</button>';
+    } else if (ios) {
+      html += '<b>Installer sur iPhone</b><span>Dans Safari : bouton Partager <b>⎙</b>, puis « Sur l’écran d’accueil ».</span>';
+    } else {
+      html += '<b>Réviser sans réseau</b><span>Les pages déjà ouvertes restent disponibles hors-ligne. Télécharge aussi les visuels pour le bus ou la salle d’attente.</span>';
+    }
+    html += 'serviceWorker' in navigator ? '<button type="button" class="installer-btn secondaire" data-horsligne>Télécharger les visuels (≈ 12 Mo)</button>' : '';
+    html += '</div></section>';
+    c.innerHTML = html;
+    var bi = c.querySelector('[data-installer]');
+    if (bi) bi.addEventListener('click', function () {
+      invite.prompt();
+      invite.userChoice.then(function () { invite = null; afficherInstallation(c); });
+    });
+    var bh = c.querySelector('[data-horsligne]');
+    if (bh) bh.addEventListener('click', function () { toutTelecharger(bh); });
+  }
+  Jeu.surProfil(function (a) { afficherInstallation(a.querySelector('#installer')); });
+
+  // Charge chaque image et PDF une fois : le service worker les garde en cache.
+  function toutTelecharger(btn) {
+    var urls = [];
+    R.visuels.forEach(function (v) { urls.push(v.src); if (v.mini) urls.push(v.mini); });
+    R.visuels.forEach(function (v) {
+      (typeof v.pdf === 'string' ? [[0, v.pdf]] : v.pdf || []).forEach(function (p) { if (urls.indexOf(p[1]) < 0) urls.push(p[1]); });
+    });
+    var faits = 0;
+    btn.disabled = true;
+    function maj() { btn.textContent = 'Téléchargement… ' + Math.round(faits / urls.length * 100) + ' %'; }
+    maj();
+    var file = urls.slice();
+    function suivant() {
+      var u = file.shift();
+      if (!u) return;
+      fetch(u).catch(function () {}).then(function () {
+        faits++; maj();
+        // Message de fin une seule fois, quand le dernier téléchargement (pas le premier qui s'arrête) est terminé.
+        if (faits === urls.length) {
+          btn.textContent = '✓ Visuels disponibles hors-ligne';
+          Jeu.toast('✓ Tout est disponible hors-ligne', 'grand');
+        } else suivant();
+      });
+    }
+    for (var k = 0; k < 4; k++) suivant(); // 4 téléchargements en parallèle
+  }
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+
+  window.addEventListener('hashchange', route);
+  Jeu.majChip();
+  route();
+})();
 ;

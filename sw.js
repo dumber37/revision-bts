@@ -2,12 +2,12 @@
 // - Pages, scripts et styles : réseau d'abord (on a toujours la dernière version), cache si hors-ligne.
 // - Images et PDF : cache d'abord (ils ne changent pas), réseau sinon.
 // La version n’est écrite qu’ici : node scripts/publier.js l’augmente et met à jour index.html et la liste COEUR.
-var VERSION = 52;
+var VERSION = 53;
 var CACHE = 'revision-bts-v' + VERSION;
 var V = '?v=' + VERSION;
 // COEUR (généré par scripts/publier.js)
 var COEUR = [
-  './', 'index.html', 'manifest.webmanifest', 'icones/icon-192.png', 'icones/icon-512.png', 'icones/apple-touch-icon.png', 'icones/favicon-32.png', 'style.css' + V, 'data/tout.js' + V, 'icones.js' + V, 'jeu.js' + V, 'activites.js' + V, 'jeux.js' + V, 'outils.js' + V, 'carnet.js' + V, 'bonus.js' + V, 'ambiance.js' + V, 'composants.js' + V, 'app.js' + V
+  './', 'index.html', 'manifest.webmanifest', 'icones/icon-192.png', 'icones/icon-512.png', 'icones/apple-touch-icon.png', 'icones/favicon-32.png', 'style.css' + V, 'tout.js' + V
 ];
 // /COEUR
 

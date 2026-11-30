@@ -609,7 +609,7 @@ body.avec-lecteur .toasts { bottom: 86px; }
 @keyframes entree { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes surgit { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes pousse { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-#app.entree { animation: entree .32s var(--ease); }
+#app.entree { animation: entree .2s var(--ease); }
 #app.entree :is(.prog-barre, .mission-barre, .chip-barre) i { transform-origin: left; animation: pousse .6s .1s var(--ease) backwards; }
 .hero-grade small.monte { color: var(--or); font-weight: 700; opacity: 1; }
 @media (max-width: 420px) { .logo span { display: none; } }
@@ -1203,12 +1203,12 @@ body.avec-lecteur .toasts { bottom: 86px; }
 @keyframes sc-mot { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
 
 /* Entrée en cascade des cartes de matière et de fiche */
-#app.entree :is(.grille-matieres, .liste-fiches) > * { animation: entree .4s var(--ease) backwards; }
-#app.entree :is(.grille-matieres, .liste-fiches) > :nth-child(2) { animation-delay: .05s; }
-#app.entree :is(.grille-matieres, .liste-fiches) > :nth-child(3) { animation-delay: .1s; }
-#app.entree :is(.grille-matieres, .liste-fiches) > :nth-child(4) { animation-delay: .15s; }
-#app.entree :is(.grille-matieres, .liste-fiches) > :nth-child(5) { animation-delay: .2s; }
-#app.entree :is(.grille-matieres, .liste-fiches) > :nth-child(n+6) { animation-delay: .25s; }
+#app.entree :is(.grille-matieres, .liste-fiches) > * { animation: entree .26s var(--ease) backwards; }
+#app.entree :is(.grille-matieres, .liste-fiches) > :nth-child(2) { animation-delay: .02s; }
+#app.entree :is(.grille-matieres, .liste-fiches) > :nth-child(3) { animation-delay: .04s; }
+#app.entree :is(.grille-matieres, .liste-fiches) > :nth-child(4) { animation-delay: .06s; }
+#app.entree :is(.grille-matieres, .liste-fiches) > :nth-child(5) { animation-delay: .08s; }
+#app.entree :is(.grille-matieres, .liste-fiches) > :nth-child(n+6) { animation-delay: .1s; }
 
 @media (prefers-reduced-motion: reduce) {
   .scene *, .anim * { animation: none !important; }
@@ -1335,3 +1335,24 @@ body.avec-lecteur .toasts { bottom: 86px; }
 .pret-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
 .pret-actions a { font-size: .82rem; font-weight: 600; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--c); text-decoration: none; color: inherit; }
 @media (max-width: 440px) { .prets { grid-template-columns: 1fr; } }
+
+/* Barre de navigation en bas (téléphone et petite tablette) */
+.barre-nav { display: none; }
+@media (max-width: 760px) {
+  .barre-nav {
+    display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 44;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--bord);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, .08);
+  }
+  .barre-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px; border-radius: 10px;
+    font-size: .68rem; font-weight: 600; color: var(--doux); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .barre-nav a svg { width: 22px; height: 22px; }
+  .barre-nav a.actif { color: var(--texte); background: var(--bg); }
+  .barre-nav a.actif svg { color: var(--or); }
+  body.avec-barre-nav .page { padding-bottom: 84px; }
+  body.avec-barre-nav.avec-lecteur .page { padding-bottom: 170px; }
+  body.avec-barre-nav .mini-lecteur { bottom: calc(70px + env(safe-area-inset-bottom)); }
+  body.avec-barre-nav .toasts { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body.avec-barre-nav .bareme-total { bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
+@media print { .barre-nav { display: none !important; } }

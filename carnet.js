@@ -421,7 +421,7 @@ var Carnet = (function () {
       '<section class="express-tete"><div class="defi-eclair">' + Icone('cible') + '</div><h1>Suis-je prêt ?</h1>' +
       '<p>Une carte par épreuve, la plus proche en premier : jours restants, niveau de préparation, points faibles et fiches pas encore lues.</p></section>' +
       '<div class="prets">' + cartes.map(function (c) { return c.html; }).join('') + '</div>' +
-      '<p class="astuce">Préparation = moitié réussite aux QCM, un quart fiches lues, un quart fiches testées. Les dates se règlent dans <a href="#/planning">Mon planning</a>.</p>';
+      '<p class="astuce">Préparation = moitié réussite aux QCM, un quart fiches lues, un quart fiches testées. Les dates se règlent dans <a href="#/planning">Mon planning</a> ; le détail fiche par fiche est dans <a href="#/bilan">Mes points faibles</a>.</p>';
   }
 
   Activites.ajouterPageGlobale('pret', pagePret);

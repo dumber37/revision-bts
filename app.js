@@ -49,7 +49,7 @@
 
   function accueil() {
     document.title = 'Révisions BTS MCO';
-    var cartes = R.matieres.map(function (m) {
+    var cartes = R.matieres.slice().sort(function (a, b) { return parseInt(a.code.slice(1), 10) - parseInt(b.code.slice(1), 10); }).map(function (m) {
       var nf = fichesDe(m.id).length, nv = visuelsDe(m.id).length;
       return '<a class="carte-matiere" href="#/' + m.id + '" style="--c:' + m.couleur + '">' +
         icone(m.id) +
@@ -61,34 +61,41 @@
         '</a>';
     }).join('');
 
+    function lien(href, ico, titre, txt, cls) {
+      return '<a class="' + (cls || 'lien-profil') + '" href="' + href + '"><span class="ico">' + Icone(ico) + '</span><span><b>' + titre + '</b><span>' + txt + '</span></span></a>';
+    }
+    // Accueil simplifié : chercher, ouvrir une matière, puis la journée, puis les outils rangés en trois groupes.
     app.innerHTML =
-      Jeu.hero() +
       '<div class="recherche"><input id="q" type="search" placeholder="Chercher une notion, un cas, une formule" aria-label="Chercher dans les fiches, les cas et les formules" autocomplete="off"></div>' +
       '<div id="resultats"></div>' +
       '<h2 class="titre-section">Mes matières</h2>' +
       '<div class="grille-matieres">' + cartes + '</div>' +
-      '<h2 class="titre-section">Réviser</h2>' +
+      '<h2 class="titre-section">Aujourd’hui</h2>' +
+      Jeu.hero() +
+      '<h2 class="titre-section">Préparer l’examen</h2>' +
       '<div class="raccourcis">' +
-        '<a class="lien-profil" href="#/planning"><span class="ico">' + Icone('calendrier') + '</span><span><b>Mon planning</b><span>Compte à rebours et programme du jour</span></span></a>' +
-        '<a class="lien-profil" href="#/pret"><span class="ico">' + Icone('cible') + '</span><span><b>Suis-je prêt ?</b><span>Épreuve par épreuve : jours restants, points faibles</span></span></a>' +
-        '<a class="lien-profil" href="#/bilan"><span class="ico">' + Icone('cible') + '</span><span><b>Mes points faibles</b><span>Ce qu’il faut retravailler en priorité</span></span></a>' +
-        '<a class="lien-profil" href="#/express"><span class="ico">' + Icone('chrono') + '</span><span><b>L’essentiel en 1 minute</b><span>Les 3 points clés de chaque fiche</span></span></a>' +
-        '<a class="lien-profil" href="#/calculs"><span class="ico">' + Icone('calculatrice') + '</span><span><b>Calculs à l’infini</b><span>Marge, Wilson, cadencier, paie… 16 types corrigés</span></span></a>' +
-        '<a class="lien-profil" href="#/oral"><span class="ico">' + Icone('micro') + '</span><span><b>Simulateur d’oral</b><span>E5 et E6 avec Claude, ou oral blanc E6 chronométré</span></span></a>' +
-        '<a class="lien-profil" href="#/lexique"><span class="ico">' + Icone('bibliotheque') + '</span><span><b>Lexique</b><span>Toutes les notions de A à Z</span></span></a>' +
-        '<a class="lien-profil" href="#/carnet"><span class="ico">' + Icone('carnet') + '</span><span><b>Mon carnet</b><span>Mes favoris et mes notes</span></span></a>' +
-        '<a class="lien-profil" href="#/ecoute"><span class="ico">' + Icone('casque') + '</span><span><b>Écouter les fiches</b><span>Voix naturelle, pour le bus ou en marchant</span></span></a>' +
-        '<a class="lien-profil" href="#/methodo"><span class="ico">' + Icone('boussole') + '</span><span><b>Méthodologie</b><span>Écrits, oraux, calculs, pièges, jour J</span></span></a>' +
-        '<a class="lien-profil" href="#/cas"><span class="ico">' + Icone('dossier') + '</span><span><b>Études de cas</b><span>Comme à l’examen, avec corrigé</span></span></a>' +
+        lien('#/pret', 'cible', 'Suis-je prêt ?', 'Épreuve par épreuve : jours restants, points faibles') +
+        lien('#/planning', 'calendrier', 'Mon planning', 'Dates d’examen et programme du jour') +
+        lien('#/cas', 'dossier', 'Sujets et études de cas', 'Sujets corrigés avec barème, annales') +
+        lien('#/oral', 'micro', 'Simulateur d’oral', 'E5 et E6 avec Claude, ou oral blanc chronométré') +
+        lien('#/methodo', 'boussole', 'Méthodologie', 'Écrits, oraux, calculs, pièges, jour J') +
+      '</div>' +
+      '<h2 class="titre-section">Réviser autrement</h2>' +
+      '<div class="raccourcis">' +
+        lien('#/express', 'chrono', 'L’essentiel en 1 minute', 'Les 3 points clés de chaque fiche') +
+        lien('#/ecoute', 'casque', 'Écouter les fiches', 'Voix naturelle, pour le bus ou en marchant') +
+        lien('#/calculs', 'calculatrice', 'Calculs à l’infini', 'Marge, Wilson, cadencier, paie… corrigés') +
+        lien('#/lexique', 'bibliotheque', 'Lexique', 'Toutes les notions de A à Z') +
+        (R.formules ? lien('#/formules', 'calculatrice', 'Formules à retenir', 'Tous les calculs d’examen sur une page') : '') +
+        lien('#/carnet', 'carnet', 'Mon carnet', 'Mes favoris et mes notes') +
       '</div>' +
       '<h2 class="titre-section">Jouer</h2>' +
       '<div class="raccourcis">' +
-        '<a class="lien-defi" href="#/defi"><span class="ico">' + Icone('eclair') + '</span><span><b>Défi éclair</b><span>10 questions chrono, à envoyer à un ami</span></span></a>' +
-        '<a class="lien-profil" href="#/duel"><span class="ico">' + Icone('epees') + '</span><span><b>Duel</b><span>À deux sur le même téléphone</span></span></a>' +
-        '<a class="lien-profil" href="#/profil"><span class="ico">' + Icone('medaille') + '</span><span><b>Mon profil</b><span>Niveau, badges et records</span></span></a>' +
+        lien('#/defi', 'eclair', 'Défi éclair', '10 questions chrono, à envoyer à un ami', 'lien-defi') +
+        lien('#/duel', 'epees', 'Duel', 'À deux sur le même téléphone') +
+        lien('#/profil', 'medaille', 'Mon profil', 'Niveau, badges et records') +
       '</div>' +
       '<p class="astuce">Cartes mémo, ordre, textes à trous, memory, chasse à l’erreur, boss et examen blanc : onglet <b>S’entraîner</b> de chaque matière.</p>' +
-      (R.formules ? '<a class="lien-formules" href="#/formules"><b>Formules à retenir</b><span>Tous les calculs d’examen sur une page ›</span></a>' : '') +
       '<div id="installer"></div>';
     afficherInstallation($('#installer'));
     if (typeof Jeux !== 'undefined') Jeux.magasin($('#hero-magasin'), true);
@@ -520,9 +527,52 @@
         if (f) pageFiche(m, f); else introuvable();
       }
     }
-    window.scrollTo(0, 0);
-    Ambiance.entree(app);
+    // Retour en arrière : on retrouve l'endroit où l'on était dans la page ; nouvelle page : en haut.
+    var st = history.state, y = st && st.k && positions[st.k];
+    if (!st || !st.k) { try { history.replaceState({ k: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) }, ''); } catch (e) {} }
+    if (y) {
+      Ambiance.entree(app, true);
+      window.scrollTo(0, y);
+      setTimeout(function () { if (Math.abs(window.scrollY - y) > 4) window.scrollTo(0, y); }, 250); // après le chargement des images
+    } else {
+      window.scrollTo(0, 0);
+      Ambiance.entree(app);
+    }
     if (!parts.length) Ambiance.compteurXP();
+    navActive(parts[0] || '');
+  }
+
+  // Position de défilement de chaque entrée de l'historique (gardée pendant la session).
+  var positions = {};
+  try { positions = JSON.parse(sessionStorage.getItem('positions')) || {}; } catch (e) {}
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var minuteurPos = null;
+  window.addEventListener('scroll', function () {
+    if (minuteurPos) return;
+    minuteurPos = setTimeout(function () {
+      minuteurPos = null;
+      var st = history.state;
+      if (!st || !st.k) return;
+      positions[st.k] = Math.round(window.scrollY);
+      try { sessionStorage.setItem('positions', JSON.stringify(positions)); } catch (e) {}
+    }, 150);
+  }, { passive: true });
+
+  // Barre de navigation en bas de l'écran (téléphone) : les pages qu'on ouvre le plus.
+  var barre = document.createElement('nav');
+  barre.className = 'barre-nav';
+  barre.setAttribute('aria-label', 'Navigation principale');
+  barre.innerHTML = [['', 'maison', 'Accueil'], ['pret', 'cible', 'Prêt ?'], ['cas', 'dossier', 'Sujets'], ['ecoute', 'casque', 'Écouter'], ['profil', 'medaille', 'Profil']].map(function (x) {
+    return '<a href="#/' + x[0] + '" data-nav="' + x[0] + '">' + Icone(x[1]) + '<span>' + x[2] + '</span></a>';
+  }).join('');
+  document.body.appendChild(barre);
+  document.body.classList.add('avec-barre-nav');
+  function navActive(p) {
+    Array.prototype.forEach.call(barre.querySelectorAll('a'), function (a) {
+      var actif = a.dataset.nav === p;
+      a.classList.toggle('actif', actif);
+      if (actif) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
   }
 
   // ---------- Visionneuse d'images ----------

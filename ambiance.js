@@ -58,9 +58,10 @@ var Ambiance = (function () {
   // ---------- Animations ----------
 
   // Rejoue l'animation d'entrée de la page à chaque changement de route.
-  function entree(app) {
-    if (reduit) return;
+  // retour : page retrouvée par le bouton retour, sans animation (on reprend où on était).
+  function entree(app, retour) {
     app.classList.remove('entree');
+    if (reduit || retour) return;
     void app.offsetWidth;
     app.classList.add('entree');
   }

@@ -4,7 +4,7 @@
 // Ensuite : git add -A, git commit, git push.
 //
 // 1. Vérifie les données (scripts/verifier.js) : s'il y a une erreur, on s'arrête.
-// 2. Concatène les fichiers de données de scripts/liste.js dans data/tout.js (un seul téléchargement).
+// 2. Concatène les fichiers de données puis de code de scripts/liste.js dans tout.js (un seul téléchargement).
 // 3. Augmente la version (le seul endroit où elle est écrite : VERSION dans sw.js) et réécrit,
 //    entre les repères <!-- SCRIPTS --> de index.html et // COEUR de sw.js, la liste des fichiers.
 'use strict';
@@ -27,10 +27,11 @@ if (r.erreurs.length) {
 console.log('✓ Vérification : ' + r.R.fiches.length + ' fiches, ' + r.R.visuels.length + ' diapos, ' + r.alertes.length + ' alerte(s)');
 
 // 2. Paquet de données
-var paquet = '// Fichier généré par scripts/publier.js : ne pas modifier, modifier les fichiers data/*.js d’origine.\n' +
-  LISTE.donnees.map(function (f) { return '\n// ===== ' + f + ' =====\n' + lire(f).replace(/\s*$/, '') + '\n;'; }).join('\n') + '\n';
-ecrire('data/tout.js', paquet);
-console.log('✓ data/tout.js : ' + LISTE.donnees.length + ' fichiers, ' + Math.round(paquet.length / 1024) + ' Ko');
+var paquet = '// Fichier généré par scripts/publier.js : ne pas modifier, modifier les fichiers d’origine (data/*.js et code).\n' +
+  LISTE.donnees.concat(LISTE.code).map(function (f) { return '\n// ===== ' + f + ' =====\n' + lire(f).replace(/\s*$/, '') + '\n;'; }).join('\n') + '\n';
+ecrire('tout.js', paquet);
+try { fs.unlinkSync(path.join(RACINE, 'data/tout.js')); } catch (e) {}
+console.log('✓ tout.js : ' + (LISTE.donnees.length + LISTE.code.length) + ' fichiers, ' + Math.round(paquet.length / 1024) + ' Ko');
 
 // 3. Version
 var sw = lire('sw.js');
@@ -38,7 +39,7 @@ var m = /var VERSION = (\d+);/.exec(sw);
 if (!m) { console.log('✗ VERSION introuvable dans sw.js'); process.exit(1); }
 var v = +m[1] + (local ? 0 : 1);
 
-var scripts = ['data/tout.js'].concat(LISTE.code);
+var scripts = ['tout.js'];
 var balises = scripts.map(function (f) { return '  <script src="' + f + '?v=' + v + '"></script>'; }).join('\n');
 var html = lire('index.html');
 if (html.indexOf('<!-- SCRIPTS -->') < 0) { console.log('✗ Repère <!-- SCRIPTS --> introuvable dans index.html'); process.exit(1); }

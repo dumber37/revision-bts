@@ -41,8 +41,8 @@ La durée sert aussi de numéro de version dans l'adresse du MP3 (`?d=`) : l'anc
 Le WebP pèse environ deux fois moins que le JPG pour le même rendu ; un nouveau visuel doit être enregistré en `.webp` (le chemin est construit dans `data/matieres.js`).
 
 ## Mise en ligne
-1. `node scripts/publier.js` : vérifie les données (`scripts/verifier.js` : identifiants, QCM, trous, images, PDF, barèmes, audio…), regroupe les fichiers de données dans `data/tout.js`, augmente la version et met à jour `index.html` et `sw.js`. S’il y a une erreur, rien n’est modifié.
+1. `node scripts/publier.js` : vérifie les données (`scripts/verifier.js` : identifiants, QCM, trous, images, PDF, barèmes, audio…), regroupe les fichiers de données et de code dans `tout.js` (un seul téléchargement), augmente la version et met à jour `index.html` et `sw.js`. S’il y a une erreur, rien n’est modifié.
 2. `git add -A`, `git commit`, `git push`.
 
-La version n’est écrite qu’à un endroit (`VERSION` dans `sw.js`). La liste des fichiers est dans `scripts/liste.js` : un nouveau fichier de données s’ajoute là. Pour tester en local après une modification de `data/` : `node scripts/publier.js --local` (régénère `data/tout.js` sans changer de version).
+La version n’est écrite qu’à un endroit (`VERSION` dans `sw.js`). La liste des fichiers est dans `scripts/liste.js` : un nouveau fichier de données s’ajoute là. Pour tester en local après une modification de `data/` : `node scripts/publier.js --local` (régénère `tout.js` sans changer de version).
 La progression des joueurs est gardée dans leur navigateur (localStorage).
