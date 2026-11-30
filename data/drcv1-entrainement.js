@@ -26,7 +26,7 @@ Object.assign(R.qcm, {
     ['Une étude de concurrence se termine par…', ['Des préconisations', 'Une facture', 'Un recrutement', 'Un inventaire'], 'Ce que ton magasin va changer.']
   ],
   'd1-epreuve': [
-    ['Combien dure l’oral E41 ?', ['30 minutes', '10 minutes', '1 heure', '45 minutes'], '10 min de présentation, 20 min d’échanges.'],
+    ['Combien dure l’oral E5 ?', ['30 minutes', '10 minutes', '1 heure', '45 minutes'], '10 min de présentation, 20 min d’échanges.'],
     ['Combien de compétences doit-on illustrer en DRCV ?', ['4', '2', '6', '11'], 'Veille, études, vente omnicanale, relation client.'],
     ['Un objectif quantitatif est…', ['Chiffré', 'Une impression du client', 'Une qualité du vendeur', 'Toujours en euros'], 'Ex. analyser 3 concurrents, réaliser 20 ventes.'],
     ['Que faut-il éviter dans le diaporama ?', ['Des paragraphes à lire', 'Des logos', 'Un sommaire', 'Une charte graphique'], 'Le diaporama est visuel ; on regarde le jury.'],
@@ -51,7 +51,7 @@ Object.assign(R.essentiel, {
     'Une étude de concurrence se conclut par des préconisations pour son unité commerciale.'
   ],
   'd1-epreuve': [
-    'E41 (DRCV) et E42 (ADOC) : coefficient 3 chacune ; oral de 30 minutes, 10 de présentation et 20 d’échanges.',
+    'E5 (DRCV) et E6 (ADOC) : coefficient 3 chacune ; oral de 30 minutes, 10 de présentation et 20 d’échanges.',
     '4 compétences, au moins une fiche d’activité chacune : veille, études, vente omnicanale, relation client.',
     'Fiche : compétence, date et durée, contexte, objectifs quanti et quali, autonomie, méthode, résultats analysés.'
   ]
@@ -74,7 +74,7 @@ Object.assign(R.trous, {
     ['On remplit une grille de ___ chez chaque concurrent.', 'visite', ['salaire', 'stock', 'caisse']]
   ],
   'd1-epreuve': [
-    ['L’oral E41 dure ___ minutes.', '30', ['10', '20', '60']],
+    ['L’oral E5 dure ___ minutes.', '30', ['10', '20', '60']],
     ['Un objectif chiffré est un objectif ___.', 'quantitatif', ['qualitatif', 'personnel', 'collectif']],
     ['Chaque compétence est illustrée par au moins une fiche d’___.', 'activité', ['identité', 'inventaire', 'adhésion']]
   ]

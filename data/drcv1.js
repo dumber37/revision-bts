@@ -1,4 +1,4 @@
-// DRCV, 1re année (cours MCO 1) : veille informationnelle, PESTEL, étude de la concurrence, épreuve E41.
+// DRCV, 1re année (cours MCO 1) : veille informationnelle, PESTEL, étude de la concurrence, épreuve E5.
 
 R.fiche({
   id: 'd1-veille', annee: 1, matiere: 'drcv',
@@ -161,11 +161,11 @@ R.fiche({
 
 R.fiche({
   id: 'd1-epreuve', annee: 1, matiere: 'drcv',
-  titre: 'L’épreuve E41 et la fiche d’activité',
+  titre: 'L’épreuve E5 et la fiche d’activité',
   resume: 'Les 4 compétences du DRCV, l’oral de 30 minutes, les règles du diaporama, et les rubriques d’une fiche d’activité avec un exemple d’objectifs pour chaque compétence.',
   date: '2025-09-05',
   contenu: `
-    <div class="retenir">L’épreuve E4 a deux parties : <b>E41</b> (DRCV, relation client et vente conseil) et <b>E42</b> (ADOC, animation de l’offre). Chacune compte coefficient 3.</div>
+    <div class="retenir">Les deux oraux professionnels : <b>E5</b> (DRCV, relation client et vente conseil) et <b>E6</b> (ADOC, animation de l’offre). Chacun compte coefficient 3. (Avant la rénovation de 2024, ils s’appelaient E41 et E42.)</div>
 
     <h2>Les 4 compétences du DRCV</h2>
     <ol class="etapes">
@@ -224,6 +224,6 @@ R.diaporama({
     ['Le cas Auchan Saint-Herblain', 'd1-pestel'],
     ['Directs, indirects et critères', 'd1-concurrence'],
     ['Les outils d’analyse', 'd1-concurrence'],
-    ['L’épreuve E41', 'd1-epreuve']
+    ['L’épreuve E5', 'd1-epreuve']
   ]
 });

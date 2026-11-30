@@ -493,14 +493,14 @@ var Outils = (function () {
   // ---------- Simulateur d'oral avec Claude ----------
 
   var ORAUX = {
-    e41: { nom: 'E41 · Vente conseil (DRCV)', role: 'client', scenarios: [
+    e41: { nom: 'E5 · Vente conseil (DRCV)', role: 'client', scenarios: [
       ['Premier semi-marathon', 'Un client de 35 ans qui se met à la course. Il prépare son premier semi-marathon dans 3 mois, a parfois mal aux genoux, et pense à un budget d’environ 100 €.'],
       ['Cadeau pour un ado', 'Une mère qui cherche un cadeau d’anniversaire pour son fils de 14 ans, fan de foot. Elle n’y connaît rien et veut rester sous 60 €.'],
       ['Vélo d’appartement', 'Un retraité de 68 ans qui veut rester en forme chez lui. Il hésite entre deux modèles et a peur de se faire mal ou de mal l’utiliser.'],
       ['Le client qui a vu moins cher', 'Un client pressé qui veut une raquette de padel. Il a vu le même modèle 15 € moins cher sur Internet et le fait savoir.'],
       ['Réclamation', 'Un client énervé qui revient avec des chaussures décollées après deux mois d’utilisation. Il veut être remboursé tout de suite.']
     ] },
-    e42: { nom: 'E42 · Animation de l’offre (ADOC)', role: 'manager et jury', scenarios: [
+    e42: { nom: 'E6 · Animation de l’offre (ADOC)', role: 'manager et jury', scenarios: [
       ['Opération rentrée', 'Je dois proposer au manager une animation commerciale pour la rentrée (objectifs, cible, actions, budget, indicateurs de suivi).'],
       ['Rayon running en perte de vitesse', 'Les ventes du rayon running baissent de 12 % sur un an. Je dois faire un diagnostic et proposer un réaménagement et une mise en avant (merchandising, PLV).'],
       ['Lancement d’une marque de distributeur', 'Le magasin lance une gamme de textile de sport à sa marque. Je dois proposer comment la mettre en valeur en magasin et sur les réseaux sociaux.']
@@ -511,13 +511,13 @@ var Outils = (function () {
   function promptOral(ep, sc, niv) {
     var o = ORAUX[ep], s = o.scenarios[sc];
     if (ep === 'e41') {
-      return 'Simulation d’oral du BTS MCO, épreuve E41 (Développement de la relation client et vente conseil). Tu joues le CLIENT ; je suis le vendeur du magasin Sport’Tours, un magasin de sport indépendant à Tours.\n\n' +
+      return 'Simulation d’oral du BTS MCO, épreuve E5 (Développement de la relation client et vente conseil). Tu joues le CLIENT ; je suis le vendeur du magasin Sport’Tours, un magasin de sport indépendant à Tours.\n\n' +
         'Ton personnage et la situation : ' + s[1] + '\nNiveau de difficulté : ' + NIVEAUX_ORAL[niv] + '.\n\n' +
         'Règles : reste dans ton rôle ; une seule réplique courte à la fois, puis attends ma réponse ; ne m’aide pas ; fais des objections réalistes (prix, hésitation, concurrence) ; ne révèle tes besoins que si je te pose de bonnes questions.\n\n' +
         'Quand j’écris « FIN », sors du rôle et évalue-moi comme un jury : prise de contact, découverte des besoins (questions ouvertes, reformulation, mobiles SONCASE), argumentation (méthode CAP, adaptée aux besoins), traitement des objections (méthode REPO), conclusion et vente additionnelle, attitude. Donne une note sur 20, mes 3 points forts, mes 3 axes de progrès, et des exemples de phrases que j’aurais pu dire.\n\n' +
         'Commence : tu entres dans le magasin. Écris seulement ta première réplique.';
     }
-    return 'Simulation d’oral du BTS MCO, épreuve E42 (Animation et dynamisation de l’offre commerciale). Tu joues le MANAGER du magasin Sport’Tours (magasin de sport indépendant à Tours), puis le jury.\n\n' +
+    return 'Simulation d’oral du BTS MCO, épreuve E6 (Animation et dynamisation de l’offre commerciale). Tu joues le MANAGER du magasin Sport’Tours (magasin de sport indépendant à Tours), puis le jury.\n\n' +
       'Le sujet : ' + s[1] + '\nNiveau de difficulté : ' + NIVEAUX_ORAL[niv].replace('révèles vite tes besoins', 'acceptes facilement').replace('tu ne révèles tes besoins que si on te questionne bien', 'tu demandes des chiffres précis') + '.\n\n' +
       'Règles : je te présente mon projet ; pose-moi une seule question à la fois, comme un manager exigeant (diagnostic, cible, objectifs chiffrés, budget, rentabilité, indicateurs, faisabilité) ; ne fais pas le travail à ma place.\n\n' +
       'Quand j’écris « FIN », sors du rôle et évalue-moi comme un jury : qualité du diagnostic, pertinence et cohérence des propositions, chiffrage (budget, objectifs, indicateurs), argumentation, communication. Donne une note sur 20, mes 3 points forts et mes 3 axes de progrès, avec des exemples concrets.\n\n' +
@@ -528,7 +528,7 @@ var Outils = (function () {
     document.title = 'Simulateur d’oral · Révisions BTS MCO';
     app.innerHTML = fil('Simulateur d’oral') +
       '<section class="defi defi-accueil oral"><div class="defi-eclair">' + Icone('micro') + '</div><h1>Simulateur d’oral</h1>' +
-        '<p>Claude joue le client (E41) ou le manager (E42) au magasin Sport’Tours. Tu réponds comme le jour J. Écris <b>FIN</b> quand tu as terminé : Claude sort du rôle et te note sur 20 avec une grille d’évaluation.</p>' +
+        '<p>Claude joue le client (E5) ou le manager (E6) au magasin Sport’Tours. Tu réponds comme le jour J. Écris <b>FIN</b> quand tu as terminé : Claude sort du rôle et te note sur 20 avec une grille d’évaluation.</p>' +
         '<div class="duel-form">' +
           '<label><span>Épreuve</span><select id="oEp">' + Object.keys(ORAUX).map(function (k) { return '<option value="' + k + '">' + esc(ORAUX[k].nom) + '</option>'; }).join('') + '</select></label>' +
           '<label><span>Situation</span><select id="oSc"></select></label>' +
@@ -538,7 +538,7 @@ var Outils = (function () {
         '<p class="calc-boutons"><button type="button" class="defi-go secondaire" data-hasard>' + Icone('des') + ' Situation au hasard</button><button type="button" class="defi-go" data-lancer>Lancer l’oral avec Claude ↗</button></p>' +
         '<p class="astuce">Claude s’ouvre dans un nouvel onglet. Il faut être connecté à ton compte. Si la consigne n’est pas envoyée toute seule, appuie sur Entrée.</p>' +
       '</section>' +
-      '<a class="lien-profil ob-lien" href="#/oral/blanc"><span class="ico">' + Icone('chrono') + '</span><span><b>Oral blanc E42 chronométré</b><span>Sans Claude : questions du jury au hasard, chrono, enregistrement facultatif</span></span></a>' +
+      '<a class="lien-profil ob-lien" href="#/oral/blanc"><span class="ico">' + Icone('chrono') + '</span><span><b>Oral blanc E6 chronométré</b><span>Sans Claude : questions du jury au hasard, chrono, enregistrement facultatif</span></span></a>' +
       '<h2 class="titre-section">Ton mémo pendant l’oral</h2><div class="oral-memo"></div>';
     var ep = app.querySelector('#oEp'), sc = app.querySelector('#oSc'), niv = app.querySelector('#oNiv');
     function remplir() {
@@ -566,10 +566,10 @@ var Outils = (function () {
     remplir();
   }
 
-  // ---------- Oral blanc E42 en autonomie : chrono, questions de jury, enregistrement local ----------
+  // ---------- Oral blanc E6 en autonomie : chrono, questions de jury, enregistrement local ----------
 
   // [compétence, question, ce que le jury attend]
-  var JURY_E42 = [
+  var JURY_E6 = [
     ['Offre', 'Quels chiffres vous ont permis de poser votre diagnostic de départ ?', 'Des données datées : CA, évolution, panier moyen, trafic, taux de transformation, comparés à une période de référence.'],
     ['Offre', 'Comment avez-vous analysé la demande de vos clients ? Avec quelles sources ?', 'Ventes passées, tendances, enquête ou questionnaire clients, remontées des vendeurs, avis en ligne.'],
     ['Offre', 'Quels sont les points forts et les points faibles de l’offre existante ?', 'Produits qui tournent ou non, profondeur et largeur de gamme, prix face aux concurrents, ruptures.'],
@@ -599,16 +599,16 @@ var Outils = (function () {
     ['Posture', 'Quelles difficultés avez-vous rencontrées, et comment les avez-vous surmontées ?', 'Une difficulté réelle, la solution trouvée, ce que tu en retiens.'],
     ['Posture', 'Qu’est-ce que ce projet vous a appris pour votre futur métier ?', 'Une compétence précise du référentiel, reliée à un exemple vécu.']
   ];
-  var GRILLE_E42 = ['Diagnostic appuyé sur des chiffres', 'Actions cohérentes avec le diagnostic', 'Chiffrage : objectifs, budget, rentabilité', 'Évaluation : indicateurs et écarts', 'Expression : clarté, vocabulaire professionnel', 'Réponses aux questions du jury'];
+  var GRILLE_E6 = ['Diagnostic appuyé sur des chiffres', 'Actions cohérentes avec le diagnostic', 'Chiffrage : objectifs, budget, rentabilité', 'Évaluation : indicateurs et écarts', 'Expression : clarté, vocabulaire professionnel', 'Réponses aux questions du jury'];
   var NIVEAUX_GRILLE = ['Insuffisant', 'Fragile', 'Satisfaisant', 'Très bien'];
 
   function pageOralBlanc(app) {
-    document.title = 'Oral blanc E42 · Révisions BTS MCO';
+    document.title = 'Oral blanc E6 · Révisions BTS MCO';
     var micro = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
     var voix = 'speechSynthesis' in window;
-    app.innerHTML = '<nav class="fil"><a href="#/">Matières</a> › <a href="#/oral">Simulateur d’oral</a> › Oral blanc E42</nav>' +
+    app.innerHTML = '<nav class="fil"><a href="#/">Matières</a> › <a href="#/oral">Simulateur d’oral</a> › Oral blanc E6</nav>' +
       '<section class="defi oral-blanc">' +
-        '<div class="defi-haut"><span>' + Icone('chrono') + ' Oral blanc E42 · ADOC</span><span class="ob-phase">Réglages</span></div>' +
+        '<div class="defi-haut"><span>' + Icone('chrono') + ' Oral blanc E6 · ADOC</span><span class="ob-phase">Réglages</span></div>' +
         '<div class="ob-reglages">' +
           '<p>Tu présentes ton projet d’animation comme le jour J, puis le jury te pose des questions tirées au hasard. Le chrono tourne, tu réponds à voix haute.</p>' +
           '<div class="duel-form">' +
@@ -672,7 +672,7 @@ var Outils = (function () {
     function entretien() {
       phase = 'entretien'; $('.ob-phase').textContent = '2. Entretien';
       // Un tirage équilibré : on mélange, puis on alterne les compétences.
-      var pool = JURY_E42.slice().sort(function () { return Math.random() - 0.5; }), vus = {}, ordre = [];
+      var pool = JURY_E6.slice().sort(function () { return Math.random() - 0.5; }), vus = {}, ordre = [];
       while (pool.length) { var k = pool.findIndex(function (q) { return !vus[q[0]]; }); if (k < 0) { vus = {}; k = 0; } vus[pool[k][0]] = 1; ordre.push(pool.splice(k, 1)[0]); }
       questions = ordre; qi = -1;
       boutons('<button type="button" class="defi-go secondaire" data-pause>' + Icone('pause') + ' Pause</button><button type="button" class="defi-go secondaire" data-piste>Ce que le jury attend</button><button type="button" class="defi-go" data-question>Question suivante ›</button><button type="button" class="defi-go secondaire" data-fin>Terminer l’oral</button>');
@@ -693,21 +693,21 @@ var Outils = (function () {
       var b = $('.ob-bilan'); b.hidden = false;
       b.innerHTML = '<h2 class="defi-q">Ton auto-évaluation</h2><p>' + faites + ' question' + (faites > 1 ? 's' : '') + ' du jury. Réécoute-toi si tu t’es enregistré, puis évalue-toi honnêtement.</p>' +
         '<div class="ob-audio"></div>' +
-        '<form class="ob-grille">' + GRILLE_E42.map(function (c, i) {
+        '<form class="ob-grille">' + GRILLE_E6.map(function (c, i) {
           return '<fieldset><legend>' + esc(c) + '</legend>' + NIVEAUX_GRILLE.map(function (n, j) { return '<label><input type="radio" name="g' + i + '" value="' + j + '"> ' + n + '</label>'; }).join('') + '</fieldset>';
         }).join('') + '<p class="ob-note"></p></form>' +
         '<p class="calc-boutons"><a class="defi-go" href="#/oral/blanc" data-rejouer>Refaire un oral blanc</a><a class="defi-go secondaire" href="#/adoc">Revoir les fiches ADOC</a></p>';
       function noter() {
         var s = 0, manque = 0;
-        GRILLE_E42.forEach(function (c, i) { var r = b.querySelector('input[name="g' + i + '"]:checked'); if (r) s += +r.value; else manque++; });
+        GRILLE_E6.forEach(function (c, i) { var r = b.querySelector('input[name="g' + i + '"]:checked'); if (r) s += +r.value; else manque++; });
         if (manque) { b.querySelector('.ob-note').textContent = 'Coche un niveau pour chaque critère (' + manque + ' restant' + (manque > 1 ? 's' : '') + ') pour voir ta note indicative.'; return; }
-        var n = Math.round(s / (GRILLE_E42.length * 3) * 40) / 2;
+        var n = Math.round(s / (GRILLE_E6.length * 3) * 40) / 2;
         b.querySelector('.ob-note').innerHTML = 'Note indicative : <b>' + fr(n, n % 1 ? 1 : 0) + ' / 20</b>. ' + (n >= 14 ? 'Solide : garde ce niveau de chiffrage.' : n >= 10 ? 'C’est la moyenne : travaille les critères notés « fragile ».' : 'Reprends les fiches ADOC et recommence avec un projet bien chiffré.');
       }
       b.querySelector('.ob-grille').addEventListener('change', noter); noter();
       Activites.relancer(b, '#/oral/blanc');
       if (!enreg) montrerAudio(); // avec un enregistrement, l'audio s'affiche à l'arrêt du micro (onstop)
-      Activites.stat('oraux'); Jeu.compter('oral'); Jeu.debloquer('oral'); Jeu.gagner(20, 'oral blanc E42');
+      Activites.stat('oraux'); Jeu.compter('oral'); Jeu.debloquer('oral'); Jeu.gagner(20, 'oral blanc E6');
     }
 
     // Micro : MediaRecorder, en mémoire seulement.

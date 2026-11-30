@@ -1,4 +1,4 @@
-// ADOC (E42) : animation et dynamisation de l'offre commerciale
+// ADOC (E6) : animation et dynamisation de l'offre commerciale
 // Les 5 compétences du bloc 2, d'après les fiches de compétences du cours.
 // Chaque fiche reprend la fiche du prof, puis ajoute « Pour aller plus loin » (notions classiques du BTS MCO).
 

@@ -1,4 +1,4 @@
-// Gestion opérationnelle (E5)
+// Gestion opérationnelle (E7)
 
 R.fiche({
   id: 'fixation-prix',

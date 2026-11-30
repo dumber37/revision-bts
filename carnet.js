@@ -16,10 +16,10 @@ var Carnet = (function () {
   // ---------- Compte à rebours et planning ----------
 
   var EPREUVES = [
-    { id: 'e41', nom: 'E41 · DRCV (oral)', matieres: ['drcv'] },
-    { id: 'e42', nom: 'E42 · ADOC (oral)', matieres: ['adoc'] },
-    { id: 'e5', nom: 'E5 · Gestion opérationnelle (écrit)', matieres: ['gestion'] },
-    { id: 'e6', nom: 'E6 · Management (écrit)', matieres: ['management'] },
+    { id: 'e41', nom: 'E5 · DRCV (oral)', matieres: ['drcv'] },
+    { id: 'e42', nom: 'E6 · ADOC (oral)', matieres: ['adoc'] },
+    { id: 'e5', nom: 'E7 · Gestion opérationnelle (écrit)', matieres: ['gestion'] },
+    { id: 'e6', nom: 'E8 · Management (écrit)', matieres: ['management'] },
     { id: 'e2', nom: 'E2 · Anglais', matieres: ['anglais'] },
     { id: 'e3', nom: 'E3 · CEJM (écrit)', matieres: ['cejm'] },
     { id: 'e1', nom: 'E1 · Culture générale (écrit)', matieres: ['cultureg'] }

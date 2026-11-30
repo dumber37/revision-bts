@@ -1,13 +1,13 @@
-// Sujets complets type examen (écrits pour l'entraînement, sur le modèle des épreuves E5 et E6), corrigés pas à pas, avec barème détaillé.
+// Sujets complets type examen (écrits pour l'entraînement, sur le modèle des épreuves E7 et E8), corrigés pas à pas, avec barème détaillé.
 // Format : celui de R.cas, plus sujet (épreuve), duree (minutes) et, par question, bareme : [[critère, points], …].
 
 R.cas.push({
   id: 'sujet-e5-loire-evasion',
   matiere: 'gestion',
-  sujet: 'Sujet type E5',
+  sujet: 'Sujet type E7',
   duree: 180,
   exemple: true,
-  titre: 'Sujet type E5 : Cycles Loire Évasion',
+  titre: 'Sujet type E7 : Cycles Loire Évasion',
   resume: 'Analyser les ventes, fixer un prix, organiser les approvisionnements (Wilson, stock d’alerte), suivre le stock et la démarque.',
   contexte: `
     <p><b>Cycles Loire Évasion</b> est un magasin indépendant de vélos et d’accessoires installé à Saumur, au bord de la Loire à Vélo. Il emploie 6 salariés. Vous êtes assistant(e) de la gérante, Mme <b>Rocher</b>, qui prépare la saison et vous confie plusieurs dossiers.</p>
@@ -67,10 +67,10 @@ R.cas.push({
 R.cas.push({
   id: 'sujet-e6-panier-vert',
   matiere: 'management',
-  sujet: 'Sujet type E6',
+  sujet: 'Sujet type E8',
   duree: 150,
   exemple: true,
-  titre: 'Sujet type E6 : Le Panier Vert',
+  titre: 'Sujet type E8 : Le Panier Vert',
   resume: 'Diagnostiquer le climat social (turn-over, absentéisme), recruter, choisir une formation, calculer une paie, motiver l’équipe.',
   contexte: `
     <p><b>Le Panier Vert</b> est une supérette bio de centre-ville à Angers, membre d’un réseau de franchise. L’équipe compte en moyenne <b>9 salariés</b>. Depuis l’arrivée du nouveau manager, M. <b>Faure</b>, au style très directif, le climat s’est dégradé : trois salariés sont partis dans l’année et les absences augmentent.</p>
@@ -122,3 +122,24 @@ R.cas.push({
       bareme: [['Trois actions concrètes', 3], ['Un indicateur pertinent par action', 3], ['Lien avec les attentes de l’annexe 2', 1]] }
   ]
 });
+
+// Annales officielles en ligne (liens externes), affichées en haut de la page Études de cas.
+// [matière, libellé, lien, précision]
+R.annales = [
+  ['gestion', 'E7 Gestion opérationnelle 2025 : sujet 1 (Word)', 'https://crcm-tl.fr/index.php/sujets/sujets-et-cas/mercatique/bts-mco-1/bts-mco-gestion-operationnelle-bloc-3/bts-mco-gestion-operationnelle-sujets-2025/5869-bts-mco-go-2025-sujet-equi-dam-version-word/file', 'sujet seul'],
+  ['gestion', 'E7 Gestion opérationnelle 2025 : sujet 2 (Word)', 'https://crcm-tl.fr/index.php/sujets/sujets-et-cas/mercatique/bts-mco-1/bts-mco-gestion-operationnelle-bloc-3/bts-mco-gestion-operationnelle-sujets-2025/5906-bts-mco-go-2025-sujet-nc-manon-martin-version-word/file', 'sujet seul'],
+  ['gestion', 'Gestion opérationnelle 2022 : Librairie Banse', 'https://pedagogie.ac-lille.fr/ecogestion/wp-content/uploads/sites/53/2024/09/BTS_MCO_GO_2022_SUJET_Librairie_Banse.pdf', 'sujet seul'],
+  ['gestion', 'Gestion opérationnelle 2021 : GammVert', 'https://pedagogie.ac-lille.fr/ecogestion/wp-content/uploads/sites/53/2024/04/BTS_MCO_U5-GO_2021_NC_SUJET_GammVert.pdf', 'sujet seul'],
+  ['management', 'E8 Management 2025 : E.Leclerc Avermes', 'https://ecogestion-medias.discipline.ac-lille.fr/BTS/MCO/25MCOMEC-1_SUJET_v1.pdf', 'sujet seul'],
+  ['management', 'Management 2022 : Gémo', 'https://pedagogie.ac-lille.fr/ecogestion/wp-content/uploads/sites/53/2024/04/BTS_MCO-E6-Sujet_GEMO_Problematise.pdf', 'sujet seul'],
+  ['cejm', 'CEJM 2026 : sujet et corrigé', 'https://www.letudiant.fr/etudes/btsdut/sujets-corriges-bts-cejm-2026-culture-economique-juridique-et-manageriale.html', 'avec corrigé'],
+  ['cejm', 'CEJM 2025 : sujet et corrigé', 'https://www.letudiant.fr/etudes/btsdut/sujets-corriges-bts-cejm-2025-culture-economique-juridique-et-manageriale.html', 'avec corrigé'],
+  ['cejm', 'CEJM 2024 : sujet et corrigé', 'https://www.letudiant.fr/etudes/btsdut/sujets-corriges-bts-cejm-2024.html', 'avec corrigé'],
+  ['cejm', 'CEJM 2025 : sujet officiel (PDF)', 'https://ecogestion-medias.discipline.ac-lille.fr/BTS/CEJM/25CEJM_sujet_v1.pdf', 'sujet seul'],
+  ['cultureg', 'Culture G 2026 : sujet et corrigé', 'https://www.letudiant.fr/etudes/btsdut/sujets-corriges-bts-culture-generale-et-expression-2026.html', 'avec corrigé, nouvelle épreuve'],
+  ['cultureg', 'Culture G 2025 : sujet et corrigé', 'https://www.letudiant.fr/etudes/btsdut/sujets-corriges-bts-culture-generale-et-expression-2025.html', 'avec corrigé'],
+  ['cultureg', 'Culture G 2024 : sujet et corrigé', 'https://www.letudiant.fr/etudes/btsdut/sujets-corriges-bts-culture-generale-et-expression-2024.html', 'avec corrigé, ancien format'],
+  ['anglais', 'Anglais 2026 : sujets et corrigés', 'https://www.letudiant.fr/etudes/btsdut/sujets-corriges-bts-2026-lve-anglais-allemand-espagnol-italien.html', 'avec corrigé'],
+  ['anglais', 'Anglais 2025 : sujets et corrigés', 'https://www.letudiant.fr/etudes/btsdut/sujets-corriges-bts-2025-lve-anglais-allemand-espagnol-italien.html', 'avec corrigé'],
+  ['anglais', 'Anglais LVA 2025, BTS tertiaires (PDF)', 'https://www.pedagogie.ac-nantes.fr/medias/fichier/bts-tertiaires-2025-lva_1747386564999-pdf', 'sujet seul']
+];

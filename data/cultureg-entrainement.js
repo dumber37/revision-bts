@@ -25,8 +25,9 @@ Object.assign(R.qcm, {
   ],
   'cg-methode': [
     ['« Faut-il… ? » appelle plutôt un plan…', ['Dialectique', 'Thématique', 'Chronologique', 'Comparatif'], 'Oui / mais / dépassement.'],
-    ['La synthèse est notée sur…', ['40', '20', '10', '60'], 'L’écriture personnelle est notée sur 20.'],
-    ['Dans la synthèse, on…', ['Ne donne pas son avis', 'Donne son avis', 'Raconte sa vie', 'Recopie les documents'], 'On confronte les documents objectivement.'],
+    ['L’épreuve de culture générale dure…', ['3 heures', '4 heures', '2 heures', '1 heure'], 'Depuis la réforme de 2023 ; l’ancienne synthèse en 4 heures n’existe plus.'],
+    ['La partie 1 de l’épreuve, ce sont…', ['2 à 4 questions sur un corpus de documents', 'Une synthèse de documents', 'Un QCM', 'Une dissertation'], 'Notée sur 10, comme l’essai.'],
+    ['Dans l’essai, on…', ['Prend position et argumente avec ses exemples', 'Résume les documents sans avis', 'Recopie le corpus', 'Répond par oui ou non'], 'Un sujet au choix parmi deux.'],
     ['Une introduction commence par…', ['Une accroche', 'La conclusion', 'Un exemple personnel', 'La problématique'], 'Accroche, problématique, annonce du plan.']
   ],
   'cg1-art': [
@@ -77,7 +78,7 @@ Object.assign(R.essentiel, {
     'Vérifier : la source, 3 médias, la recherche d’image inversée, et dans le doute ne pas partager.'
   ],
   'cg-methode': [
-    'E1 : 4 heures, synthèse sur 40 (sans avis) puis écriture personnelle sur 20 (avec avis).',
+    'E1 : 3 heures, questions sur un corpus (sur 10) puis un essai argumenté (sur 10).',
     'Question fermée : plan dialectique ; question ouverte : plan thématique.',
     'Introduction : accroche, problématique, annonce du plan ; un paragraphe = idée, explication, exemple.'
   ],
@@ -115,7 +116,7 @@ Object.assign(R.trous, {
   ],
   'cg-methode': [
     ['Une question « Faut-il… ? » appelle un plan ___.', 'dialectique', ['thématique', 'chronologique', 'analytique']],
-    ['Dans la ___, on ne donne pas son avis.', 'synthèse', ['écriture personnelle', 'conclusion', 'dissertation']]
+    ['Dans l’___, on prend position et on argumente.', 'essai', ['corpus', 'annexe', 'index']]
   ],
   'an1-accueil': [
     ['Hold ___, please : ne quittez pas.', 'on', ['up', 'off', 'in']],
@@ -139,7 +140,7 @@ Object.assign(R.chasse, {
     ['Truman est le seul à ne pas être acteur.', 'Truman est un acteur qui joue son propre rôle.']
   ],
   'cg-methode': [
-    ['La synthèse est notée sur 40.', 'La synthèse est notée sur 20.']
+    ['L’épreuve de culture générale dure 3 heures.', 'L’épreuve de culture générale comporte une synthèse de 4 heures.']
   ],
   'an1-accueil': [
     ['Au téléphone : « This is Léa. »', 'Au téléphone : « I am Léa. »']

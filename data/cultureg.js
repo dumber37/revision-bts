@@ -106,17 +106,26 @@ R.fiche({
 
 R.fiche({
   id: 'cg-methode', matiere: 'cultureg',
-  titre: 'L’épreuve E1 : synthèse et écriture personnelle',
-  resume: 'Le déroulé de l’épreuve, les deux types de plans (dialectique et thématique), une introduction, des transitions ; exemple : les réseaux sociaux nous rapprochent-ils ?',
+  titre: 'L’épreuve E1 : questions sur corpus et essai',
+  resume: 'La nouvelle épreuve en 3 heures (questions sur un corpus, puis un essai), répondre à une question sur documents, les deux types de plans (dialectique et thématique), une introduction, des transitions ; exemple : les réseaux sociaux nous rapprochent-ils ?',
   date: '2026-11-04',
   contenu: `
     <div class="cartes">
-      <div><b>La synthèse</b><p>Confronter 3 ou 4 documents, objectivement, sans donner son avis. Notée sur 40.</p></div>
-      <div><b>L’écriture personnelle</b><p>Répondre à une question en donnant son avis argumenté, avec ses exemples. Notée sur 20.</p></div>
+      <div><b>Partie 1 : questions sur corpus</b><p>2 à 4 questions sur un corpus de 2 ou 3 documents. Notée sur 10.</p></div>
+      <div><b>Partie 2 : l’essai</b><p>Un sujet au choix parmi deux : prendre position et argumenter avec ses exemples. Noté sur 10.</p></div>
     </div>
-    <p>L’épreuve est écrite et dure <b>4 heures</b>. On gagne des points avec la culture du thème de l’année.</p>
+    <p>L’épreuve est écrite et dure <b>3 heures</b> : environ 1 h 15 par partie et 30 minutes pour lire le sujet et se relire. Les sources ne s’accordent pas tout à fait (certains guides parlent de 1 h 20 par partie) : demande la répartition exacte à ton prof.</p>
+    <div class="attention"><b>Attention, l’épreuve a changé</b> L’ancienne « synthèse de documents » (4 heures) a été supprimée par la réforme de 2023. Les vieilles annales avec une synthèse servent encore pour la culture du thème, pas pour la méthode.</div>
 
-    <h2>Choisir son plan</h2>
+    <h2>Répondre à une question sur le corpus</h2>
+    <ol class="etapes">
+      <li><b>Comprendre la question</b><p>Souligner le verbe (analysez, comparez, expliquez) et les mots clés.</p></li>
+      <li><b>Chercher dans les documents</b><p>Relever les passages utiles, dans chaque document concerné.</p></li>
+      <li><b>Rédiger</b><p>Une phrase de réponse directe, puis l’explication avec de courtes citations entre guillemets et la référence du document.</p></li>
+    </ol>
+    <div class="exemple"><b>Exemple</b> « Comment le film rend-il Seahaven crédible ? » Réponse directe (par des détails du quotidien), puis citation (« bonjour, bonsoir et bonne nuit ! »), puis le concept (l’effet de réel).</div>
+
+    <h2>L’essai : choisir son plan</h2>
     <table>
       <tr><th>Question</th><th>Plan</th><th>Exemple</th></tr>
       <tr><td>Fermée : « Faut-il… ? », « Peut-on… ? »</td><td><b>Dialectique</b> : oui / mais / dépassement</td><td>Faut-il voir dans les réseaux sociaux un vrai moyen de se rapprocher des autres ?</td></tr>

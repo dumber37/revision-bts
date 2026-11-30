@@ -14,7 +14,7 @@ En ligne : https://dumber37.github.io/revision-bts/ (installable sur téléphone
 - `formules.js` : la page « Formules à retenir » (fil rouge Sport'Tours).
 - `cultureg.js` (+ `cultureg-entrainement.js`, qui contient aussi l’entraînement de `anglais1.js`) : la matière Culture G (E1), thème « le vrai du faux ».
 - `anglais.js` : la matière Anglais (E2) ; le vocabulaire est en cartes, recto anglais, verso français. Pas d’udio pour l’instant (voix françaises).
-- `entrainement.js` contient aussi le lexique (`R.lexique`) ; `cas.js` : les études de cas ; `sujets.js` : sujets complets type E5 et E6 (champs `sujet`, `duree` et `bareme` par question, à cocher) ; `audio.js` : durées des fiches audio.
+- `entrainement.js` contient aussi le lexique (`R.lexique`) ; `cas.js` : les études de cas ; `sujets.js` : sujets complets type E7 et E8 (champs `sujet`, `duree` et `bareme` par question, à cocher) ; `audio.js` : durées des fiches audio.
 
 ## Audio
 `audio/<id-fiche>.mp3` (voix Piper « Siwis », par défaut) et `audio/tom/<id-fiche>.mp3` (voix « Tom ») : chaque fiche lue par une voix neuronale (générée hors-ligne, MP3 48 kbit/s).
@@ -25,7 +25,7 @@ La durée sert aussi de numéro de version dans l'adresse du MP3 (`?d=`) : l'anc
 - `jeu.js` : progression (XP, grades, flamme, étoiles, badges, missions du jour, révision des erreurs, Défi éclair).
 - `activites.js` : séries de questions, onglet S'entraîner (cartes mémo à répétition espacée, ordre, trous, examen blanc), cartes du jour toutes matières (#/cartes), l'essentiel en 1 minute.
 - `jeux.js` : magasin qui s'agrandit, boss, duel, chasse à l'erreur, memory.
-- `outils.js` : mes points faibles, calculs à l'infini (16 types, dont cadencier et fiche de stock en tableau), transfert de progression, simulateur d'oral et oral blanc E42 chronométré.
+- `outils.js` : mes points faibles, calculs à l'infini (16 types, dont cadencier et fiche de stock en tableau), transfert de progression, simulateur d'oral et oral blanc E6 chronométré.
 - `carnet.js` : planning d'examen (14 jours, points faibles, programme semaine par semaine jusqu'au BTS), lexique, notes, favoris, taille du texte.
 - `bonus.js` : écoute des fiches, méthodologie, études de cas, défi de la semaine.
 - `ambiance.js` : sons (désactivables) et animations.

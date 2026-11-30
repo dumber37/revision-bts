@@ -1,4 +1,4 @@
-// Management de l'équipe commerciale (E6)
+// Management de l'équipe commerciale (E8)
 
 R.fiche({
   id: 'formation',

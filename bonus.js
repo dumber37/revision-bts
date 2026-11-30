@@ -233,7 +233,7 @@ var Bonus = (function () {
   // ---------- Méthodologie d'examen ----------
 
   var METHODO = [
-    { id: 'ecrit', titre: 'Les écrits (E5, E6)', ico: Icone('plume'), html: `
+    { id: 'ecrit', titre: 'Les écrits (E7, E8)', ico: Icone('plume'), html: `
       <div class="retenir">Le jury note ta capacité à <b>utiliser les annexes</b> et à <b>justifier avec le cours</b>. Une bonne réponse = une notion + l’application au cas + une conclusion.</div>
       <h2>Méthode pour chaque question</h2>
       <ol class="etapes">
@@ -254,9 +254,9 @@ var Bonus = (function () {
         <li><b>Interpréter</b><p>Une phrase : « La demande est très élastique : une hausse de prix ferait perdre beaucoup de ventes. »</p></li>
       </ol>
       <p class="exemple">Entraîne-toi sur la page <a href="#/calculs">Calculs à l’infini</a> : chiffres différents à chaque fois, correction détaillée.</p>` },
-    { id: 'oral', titre: 'Les oraux (E41, E42)', ico: Icone('micro'), html: `
+    { id: 'oral', titre: 'Les oraux (E5, E6)', ico: Icone('micro'), html: `
       <div class="retenir">À l’oral, on évalue autant <b>la posture</b> que <b>le contenu</b> : sourire, regard, vocabulaire professionnel, écoute.</div>
-      <h2>E41 : la négociation vente</h2>
+      <h2>E5 : la négociation vente</h2>
       <ol class="etapes">
         <li><b>Prise de contact</b><p>Bonjour, sourire, se présenter, se rendre disponible. Les premières secondes comptent.</p></li>
         <li><b>Découverte des besoins</b><p>Questions ouvertes, écoute, reformulation. Repère les mobiles SONCASE.</p></li>
@@ -264,7 +264,7 @@ var Bonus = (function () {
         <li><b>Objections</b><p>REPO, sans jamais contredire frontalement le client.</p></li>
         <li><b>Conclusion</b><p>Proposer de conclure, vente additionnelle, prise de congé chaleureuse.</p></li>
       </ol>
-      <h2>E42 : présenter un projet d’animation</h2>
+      <h2>E6 : présenter un projet d’animation</h2>
       <ul><li><b>Diagnostic</b> chiffré (ventes, trafic, concurrence) avant toute proposition.</li><li><b>Objectifs</b> SMART : chiffrés et datés.</li><li><b>Actions</b> concrètes : offre, mise en avant, communication, planning.</li><li><b>Budget et rentabilité</b>, puis <b>indicateurs de suivi</b>.</li></ul>
       <p class="exemple">Entraîne-toi avec le <a href="#/oral">simulateur d’oral</a> : Claude joue le client ou le manager, puis te note sur 20.</p>` },
     { id: 'pieges', titre: 'Les pièges classiques', ico: Icone('alerte'), html: `
@@ -329,6 +329,13 @@ var Bonus = (function () {
     var cas = R.cas || [];
     app.innerHTML = fil('Études de cas') +
       '<section class="express-tete"><div class="defi-eclair">' + Icone('dossier') + '</div><h1>Études de cas</h1><p>Des cas comme à l’examen : contexte, annexes, questions. Réponds, puis compare avec le corrigé ou fais-toi corriger par Claude.</p></section>' +
+      (R.annales ? '<details class="annales"><summary>' + Icone('dossier') + ' Annales officielles en ligne (' + R.annales.length + ' liens)</summary>' +
+        '<p class="astuce">Les sujets propres au MCO (E7, E8) sont publiés sans corrigé : envoie-en un, il sera ajouté ici corrigé pas à pas avec barème.</p>' +
+        R.matieres.slice().sort(function (a, b) { return a.code.localeCompare(b.code); }).filter(function (m) { return R.annales.some(function (a) { return a[0] === m.id; }); }).map(function (m) {
+          return '<h3>' + esc(m.code + ' · ' + m.nom) + '</h3><ul>' + R.annales.filter(function (a) { return a[0] === m.id; }).map(function (a) {
+            return '<li><a href="' + esc(a[2]) + '" target="_blank" rel="noopener">' + esc(a[1]) + ' ↗</a> <span class="annale-tag">' + esc(a[3]) + '</span></li>';
+          }).join('') + '</ul>';
+        }).join('') + '</details>' : '') +
       (cas.some(function (c) { return c.sujet; }) ? '<h2 class="titre-section">Sujets complets corrigés, avec barème</h2>' : '') +
       (cas.length ? '<div class="activites">' + cas.slice().sort(function (a, b) { return (b.sujet ? 1 : 0) - (a.sujet ? 1 : 0); }).map(function (c) {
         var m = Activites.matiere(c.matiere);

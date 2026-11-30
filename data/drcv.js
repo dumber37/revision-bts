@@ -1,4 +1,4 @@
-// DRCV (E41) : développement de la relation client et vente conseil
+// DRCV (E5) : développement de la relation client et vente conseil
 
 R.fiche({
   id: 'vente-conseil',
@@ -18,8 +18,8 @@ R.fiche({
       <div><b>E</b><p><b>Écologie</b> : un achat responsable.</p></div>
     </div>
     <div class="retenir">
-      <b>En E42 (ADOC)</b> : SONCASE s'utilise en direct, avec le client.<br>
-      <b>En E41 (DRCV)</b> : il sert à analyser la clientèle et à justifier ses choix.
+      <b>En E6 (ADOC)</b> : SONCASE s'utilise en direct, avec le client.<br>
+      <b>En E5 (DRCV)</b> : il sert à analyser la clientèle et à justifier ses choix.
     </div>
 
     <h2>Le cycle de vente</h2>
